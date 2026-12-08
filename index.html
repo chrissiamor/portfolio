@@ -50,6 +50,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .modes{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:99px;backdrop-filter:blur(10px);background:rgba(12,11,10,.35)}
 .modes button{padding:8px 14px;border-radius:99px;letter-spacing:.14em;text-transform:uppercase;font:500 10.5px/1 var(--mono);color:var(--dim);transition:.4s var(--out)}
 .modes button.on{background:var(--paper);color:var(--ink)}
+.fsw{display:flex;justify-content:flex-end}
+.fs{display:inline-flex;gap:8px;align-items:center;height:34px;padding:0 13px;border:1px solid var(--line);border-radius:99px;color:var(--paper);text-decoration:none;backdrop-filter:blur(10px);background:rgba(12,11,10,.35);transition:.3s var(--out)}
+.fs:hover{background:var(--paper);color:var(--ink)}
+.fs svg{width:13px;height:13px;flex:none}
+.fs[hidden]{display:none}
 
 /* ---------- timeline scenes ---------- */
 .view{position:absolute;inset:0;transition:opacity .8s var(--ease),transform 1s var(--ease)}
@@ -178,8 +183,9 @@ h1.title em{font-style:italic;color:hsl(var(--hue),95%,70%)}
   .card,.card.big{grid-column:span 12}
   .lb-in{grid-template-columns:1fr}
   .hint{display:none}
-  .top{grid-template-columns:1fr auto;gap:10px}
-  .top>div:last-child{display:none}
+  .top{grid-template-columns:1fr auto auto;gap:8px}
+  .fs{width:34px;padding:0;justify-content:center}.fs span{display:none}
+  .modes button{padding:8px 11px}
   .brand .tag{display:none}
   .tick span{display:none}
   .tick::after{height:7px}
@@ -207,7 +213,7 @@ h1.title em{font-style:italic;color:hsl(var(--hue),95%,70%)}
       <button class="on" data-mode="story">The Story</button>
       <button data-mode="reel">The Reel</button>
     </nav>
-    <div></div>
+    <div class="fsw"><a class="fs" id="fs" href="https://chrissiamor.github.io/portfolio/" target="_blank" rel="noopener" aria-label="Watch full screen"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4"/></svg><span>Full screen</span></a></div>
   </header>
 
   <section class="view" id="storyView" aria-live="polite"></section>
@@ -400,6 +406,11 @@ sv.addEventListener("touchend",e=>{if(tx===null)return;const d=e.changedTouches[
 $("#who").innerHTML=STORY.name+`<span class="tag"> — ${STORY.tagline}</span>`;
 $("#introPre").textContent=STORY.name+" presents";$("#introTitle").textContent=STORY.introTitle;$("#introSub").textContent=STORY.introSub;$("#reelLede").textContent=STORY.reelLede;
 $("#play").innerHTML=ICON.play;
+{const fs=$("#fs"),framed=window.self!==window.top,de=document.documentElement;
+  if(!framed){const req=de.requestFullscreen||de.webkitRequestFullscreen;
+    if(!req){fs.hidden=true}else fs.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();
+      const doc=document;if(doc.fullscreenElement||doc.webkitFullscreenElement){(doc.exitFullscreen||doc.webkitExitFullscreen).call(doc)}else req.call(de)})}
+  else fs.addEventListener("click",e=>e.stopPropagation())}
 if(matchMedia("(hover:none)").matches)$("#countHint").textContent="TAP ANYWHERE TO BEGIN";
 function begin(){if($("#intro").classList.contains("gone"))return;$("#intro").classList.add("gone");$("#stage").classList.add("cinema");show(0,1);setTimeout(()=>setPlay(true),900)}
 $("#intro").onclick=begin;
