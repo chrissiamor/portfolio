@@ -6,7 +6,7 @@
 <title>Chrissi Powell</title>
 <meta name="claude:search" content="A cinematic, interactive portfolio timeline told as a short film in six scenes. Viewers press play or swipe through scenes, then browse a gallery of selected works with filters and a lightbox. Dark, filmic look with film grain, letterbox bars, large italic serif titles and colour-coded monogram title cards. A resume told as a story.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Cormorant+Garamond:ital,wght@1,500&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    EDIT YOUR STORY IN THE <script> AT THE BOTTOM (const STORY).
@@ -47,6 +47,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .top{position:absolute;top:0;left:0;right:0;z-index:40;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
   padding:clamp(14px,2.4vh,26px) clamp(18px,3vw,44px);font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
 .brand{display:flex;gap:10px;align-items:center}
+.brand span#who{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.brand .tag{font:400 13px/1 var(--sans);letter-spacing:0;text-transform:none;color:var(--dim)}
+@media (max-width:1180px){.brand .tag{display:none}}
 .modes{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:99px;backdrop-filter:blur(10px);background:rgba(12,11,10,.35)}
 .modes button{padding:8px 14px;border-radius:99px;letter-spacing:.14em;text-transform:uppercase;font:500 10.5px/1 var(--mono);color:var(--dim);transition:.4s var(--out)}
 .modes button.on{background:var(--paper);color:var(--ink)}
@@ -94,6 +97,7 @@ h1.title em{font-style:italic;color:hsl(var(--hue),95%,70%)}
 .notes{margin-top:26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden;max-width:560px}
 .note{background:rgba(12,11,10,.55);backdrop-filter:blur(6px);padding:14px 16px}
 .note .k{font:500 26px/1 var(--serif);font-style:italic;color:var(--paper)}
+.note .k.sm{font-size:clamp(16px,1.5vw,20px);line-height:1.1}
 .note .l{margin-top:6px;font:500 9.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
 .cta{margin-top:24px;display:inline-flex;gap:10px;align-items:center;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;
   padding:12px 16px;border:1px solid var(--line);border-radius:99px;transition:.4s var(--out)}
@@ -166,7 +170,7 @@ h1.title em{font-style:italic;color:hsl(var(--hue),95%,70%)}
 .intro{position:absolute;inset:0;z-index:50;background:#000;display:grid;place-items:center;text-align:center;transition:opacity 1.2s var(--ease),visibility 1.2s}
 .intro.gone{opacity:0;visibility:hidden}
 .intro .pre{font:500 11px/1 var(--mono);letter-spacing:.4em;text-transform:uppercase;color:var(--dim);opacity:0;animation:up 1.4s var(--out) .3s forwards}
-.intro h2{font:italic 400 clamp(40px,6.2vw,96px)/.95 var(--serif);letter-spacing:-.025em;margin:22px auto;max-width:17ch;text-wrap:balance;padding:0 20px;opacity:0;filter:blur(14px);animation:focus 2.2s var(--out) 1s forwards}
+.intro h2{font:italic 500 clamp(42px,6.4vw,100px)/1.04 "Cormorant Garamond",var(--serif);letter-spacing:0;margin:22px auto;max-width:17ch;text-wrap:balance;padding:0 20px;opacity:0;filter:blur(14px);animation:focus 2.2s var(--out) 1s forwards}
 .intro .sub{font:400 15px/1.5 var(--sans);text-wrap:balance;padding:0 20px;color:var(--dim);opacity:0;animation:up 1.2s var(--out) 2.2s forwards}
 .intro .begin{margin-top:38px;display:inline-flex;gap:12px;align-items:center;padding:16px 26px;border:1px solid rgba(243,238,229,.3);border-radius:99px;
   font:500 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;opacity:0;animation:up 1.2s var(--out) 2.8s forwards;transition:background .4s,color .4s}
@@ -210,8 +214,8 @@ h1.title em{font-style:italic;color:hsl(var(--hue),95%,70%)}
   <header class="top">
     <div class="brand"><span id="who"></span></div>
     <nav class="modes" role="tablist">
-      <button class="on" data-mode="story">The Story</button>
-      <button data-mode="reel">The Reel</button>
+      <button class="on" data-mode="story">Story</button>
+      <button data-mode="reel">Works</button>
     </nav>
     <div class="fsw"><a class="fs" id="fs" href="https://chrissiamor.github.io/portfolio/" target="_blank" rel="noopener" aria-label="Watch full screen"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4"/></svg><span>Full screen</span></a></div>
   </header>
@@ -243,7 +247,7 @@ h1.title em{font-style:italic;color:hsl(var(--hue),95%,70%)}
       <div class="pre" id="introPre"></div>
       <h2 id="introTitle"></h2>
       <div class="sub" id="introSub"></div>
-      <button class="begin" id="begin">▶&nbsp; Begin the story</button>
+      <button class="begin" id="begin">▶&nbsp; Encantada</button>
     </div>
     <div class="count" id="countHint">CLICK ANYWHERE · OR PRESS ENTER</div>
   </div>
@@ -256,14 +260,14 @@ h1.title em{font-style:italic;color:hsl(var(--hue),95%,70%)}
    ================================================================ */
 const STORY = {
   name: "Chrissi Powell",
-  tagline: "Author · Builder · Scientist",
+  tagline: "creating solutions for an easier life and more beautiful future",
   introTitle: "Practical solutions for an easy life and beautiful future",
   introSub: "Community · Author\u00a0|\u00a0Creator · Code\u00a0|\u00a0AI · Data\u00a0Analysis · Science",
   reelLede: "Research, writing, code and data: everything worth showing. Filter by medium, click to open.",
   acts: [
-    { year:"Community", ghost:"Community", title:"It starts with <em>people</em>", role:"Human rights advocate", where:"Voices for Children CASA · PHIM",
-      story:"Before the work, the people. Speaking up for children as a <b>CASA with Voices for Children</b>, advocating for human rights, and bringing future healers together in the <b>Pre-Health Integrative Medicine Club</b>.",
-      notes:[["CASA","Voices for Children"],["PHIM","pre-health club"],["∞","human rights"]], hue:95, art:"C", works:[] },
+    { year:"Community", ghost:"Community", title:"Life is about <em>life</em>", role:"Advocate · Mentor", where:"",
+      story:"Speaking up for children as a <b>Court Appointed Special Advocate</b>, advocating for human rights, bringing future healers together in the <b>Pre-Health Integrative Medicine Club at ASU</b>, and mentoring a future generation of leaders.",
+      notes:[["CASA","Voices for Children"],["President","Pre-Health Integrative Medicine Club"],["Team Lead Coordinator","Podium Education"]], hue:330, art:"C", works:[] },
     { year:"Author | Creator", ghost:"Author", title:"The <em>author</em>", role:"Author & co-author", where:"Book · Publication",
       story:"Then came the words. A published book, and a co-authored paper on <b>restitution for American slavery</b>: arguments built to carry weight.",
       notes:[["1","published book"],["1","co-authored paper"],["∞","drafts"]], hue:28, art:"A", works:["The Book","Restitution for American Slavery"] },
@@ -275,17 +279,17 @@ const STORY = {
       notes:[["1","intelligent dashboard"],["1","plant library & apothecary"],["SQL","+ Python"]], hue:150, art:"D", works:["Student Assessment Intelligent Dashboard","Miracle Herb Garden"] },
     { year:"Science", ghost:"Science", title:"The <em>scientist</em>", role:"Researcher", where:"Neuroscience & biochemistry",
       story:"The questions get smaller and deeper, down to the <b>mitochondria</b>. A research poster, and a paper drafted for XPRIZE.",
-      notes:[["1","research poster"],["1","XPRIZE paper"],["μm","scale of focus"]], hue:330, art:"S", works:["Mitochondria Poster","Mitochondria Paper"] },
+      notes:[["1","research poster"],["1","XPRIZE paper"],["μm","scale of focus"]], hue:95, art:"S", works:["Mitochondria Poster","Mitochondria Paper"] },
     { year:"Now", ghost:"Now", title:"Writing the <em>next</em> scene", role:"Open to what's next", where:"Research · Data · Writing",
       story:"Building practical solutions for a more beautiful future. <b>The best scene hasn't been written yet.</b> Maybe we write it together.",
       notes:[["9","works so far"],["4","disciplines"],["→","your move"]], hue:14, art:"N", works:[], cta:{label:"Start a conversation", href:"mailto:hello@example.com"} }
   ],
   works: [
-    { title:"Mitochondria Poster", type:"Research", year:"", art:"M", hue:330, size:"big", role:"Researcher", desc:"A research poster on mitochondria, presenting the question, the method and what the data showed.", link:"" },
+    { title:"Mitochondria Poster", type:"Research", year:"", art:"M", hue:95, size:"big", role:"Researcher", desc:"A research poster on mitochondria, presenting the question, the method and what the data showed.", link:"" },
     { title:"Restitution for American Slavery", type:"Writing", year:"", art:"R", hue:28, role:"Co-author with Scholz", desc:"A co-authored publication making the case for restitution for American slavery.", link:"" },
     { title:"Law-cite-buster", type:"Code", year:"", art:"L", hue:200, role:"Design & code", desc:"A live web tool for checking and busting legal citations.", link:"https://chrissiamor.github.io/law-cite-buster/" },
     { title:"Student Assessment Intelligent Dashboard", type:"Data", year:"", art:"D", hue:150, size:"big", role:"Creator · Podium Education", desc:"An intelligent dashboard that helps Podium Education see student assessment results clearly, and act on them.", link:"" },
-    { title:"Mitochondria Paper", type:"Research", year:"", art:"m", hue:330, role:"Author", desc:"A paper on mitochondria, drafted for XPRIZE.", link:"" },
+    { title:"Mitochondria Paper", type:"Research", year:"", art:"m", hue:95, role:"Author", desc:"A paper on mitochondria, drafted for XPRIZE.", link:"" },
     { title:"Posey", type:"Interactive", year:"", art:"P", hue:14, role:"Creator", desc:"An interactive artifact. Open it to play.", link:"https://claude.ai/artifact/8Y4uKrb41Zr2U7qk5iXLoK" },
     { title:"The Book", type:"Writing", year:"", art:"B", hue:28, role:"Author", desc:"A published book, available on Amazon.", link:"https://a.co/d/0bhf6EMQ" },
     { title:"Miracle Herb Garden", type:"Data", year:"", art:"H", hue:150, role:"Creator", desc:"An herb and plant library and apothecary store: my own live site at miracleherbgarden.com.", link:"https://miracleherbgarden.com" },
@@ -324,9 +328,9 @@ function sceneHTML(a,i){
     <div>
       <div class="eyebrow fade"><i></i><span>${a.year}</span></div>
       <h1 class="title">${lines(a.title)}</h1>
-      <div class="role fade" style="transition-delay:.25s"><span>${a.role}</span><span class="dot"></span><span class="where">${a.where}</span></div>
+      <div class="role fade" style="transition-delay:.25s"><span>${a.role}</span>${a.where?`<span class="dot"></span><span class="where">${a.where}</span>`:""}</div>
       <p class="story fade" style="transition-delay:.4s">${a.story}</p>
-      <div class="notes fade" style="transition-delay:.55s">${a.notes.map(n=>`<div class="note"><div class="k">${n[0]}</div><div class="l">${n[1]}</div></div>`).join("")}</div>
+      <div class="notes fade" style="transition-delay:.55s">${a.notes.map(n=>`<div class="note"><div class="k${n[0].length>6?" sm":""}">${n[0]}</div><div class="l">${n[1]}</div></div>`).join("")}</div>
       ${a.cta?`<a class="cta fade" style="transition-delay:.7s;text-decoration:none;color:inherit" href="${a.cta.href}" target="_blank">${a.cta.label}${ARROW}</a>`:""}
       <button class="cta fade" style="transition-delay:.75s${a.cta?";margin-left:8px":""}" data-jump="${i}">${hasW?"See this work":"See all the work"}${ARROW}</button>
     </div>
@@ -404,7 +408,7 @@ sv.addEventListener("touchend",e=>{if(tx===null)return;const d=e.changedTouches[
 
 /* intro ------------------------------------------------------------- */
 $("#who").innerHTML=STORY.name+`<span class="tag"> — ${STORY.tagline}</span>`;
-$("#introPre").textContent=STORY.name+" presents";$("#introTitle").textContent=STORY.introTitle;$("#introSub").textContent=STORY.introSub;$("#reelLede").textContent=STORY.reelLede;
+$("#introPre").textContent="Hello, I'm "+STORY.name;$("#introTitle").textContent=STORY.introTitle;$("#introSub").textContent=STORY.introSub;$("#reelLede").textContent=STORY.reelLede;
 $("#play").innerHTML=ICON.play;
 {const fs=$("#fs"),framed=window.self!==window.top,de=document.documentElement;
   if(!framed){const req=de.requestFullscreen||de.webkitRequestFullscreen;
