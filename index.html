@@ -268,9 +268,9 @@ const STORY = {
     { year:"Community", ghost:"Community", title:"Life is about <em>life</em>", role:"Advocate · Mentor", where:"",
       story:"Speaking up for children as a <b>Court Appointed Special Advocate</b>, advocating for human rights, bringing future healers together in the <b>Pre-Health Integrative Medicine Club at ASU</b>, and mentoring a future generation of leaders.",
       notes:[["CASA","Voices for Children"],["President","Pre-Health Integrative Medicine Club"],["Team Lead Coordinator","Podium Education"]], hue:330, art:"C", works:[], langs:["English","Spanish","Brazilian Portuguese"] },
-    { year:"Author | Creator", ghost:"Author", title:"Reading, Exploring, <em>Creating</em>", role:"Books | Words | Online Content", where:"",
-      story:"Reading to expand the imagination. Creating an easy, just, and playful world. Join me in the web.",
-      notes:[["Mama Pup","Adventure Dog Walks"],["Creator","The Reparations Handbook"],["Co-author","2 Publications"]], hue:28, art:"Ac", element:{num:89,name:"Author | Creator",mass:"227"}, cap:"", btn:"Check it out", works:["The Book","Restitution for American Slavery"] },
+    { year:"Author | Creator", ghost:"Author", title:"Reading, Exploring, <em>Creating</em>", role:"Books · Words · Online Content", where:"",
+      story:"Reading to <b>expand the imagination</b>. Creating an easy, just, and playful world. <b>Join me</b> in the web.",
+      notes:[["Mama Pup","Adventure Dog Walks"],["Creator","The Reparations Handbook"],["Co-author","2 Publications"]], hue:28, art:"A", sub:"c", cap:"", btn:"Check it out", works:["The Book","Restitution for American Slavery"] },
     { year:"Code | AI", ghost:"Code", title:"The <em>builder</em>", role:"Designer & developer", where:"Web tools & apps",
       story:"Then, making things that work. A tool that busts bad legal citations, a developer app, and Posey: <b>ideas turned into software</b> people can actually use.",
       notes:[["3","things built"],["1","live web tool"],["→","more coming"]], hue:200, art:"C", works:["Law-cite-buster","Developer App","Posey"] },
@@ -306,7 +306,7 @@ let cur=0, playing=false, timer=null, raf=null, t0=0, mode="story";
 const DUR=7000;
 
 /* monogram title-card art ------------------------------------------ */
-function art(mark,hue,seed){
+function art(mark,hue,seed,sub){
   const H=(s,l,a=1)=>`hsla(${hue},${s}%,${l}%,${a})`, id="a"+hue+(seed||"").replace(/\W/g,"");
   return `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet" overflow="visible" xmlns="http://www.w3.org/2000/svg"><defs>
   <linearGradient id="b${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${H(38,15)}"/><stop offset="1" stop-color="${H(45,5)}"/></linearGradient>
@@ -314,25 +314,10 @@ function art(mark,hue,seed){
   <linearGradient id="t${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${H(90,86)}"/><stop offset="1" stop-color="${H(80,52)}"/></linearGradient>
   <pattern id="l${id}" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#fff" opacity=".035"/></pattern></defs>
   <rect x="-800" y="-400" width="2000" height="1300" fill="url(#b${id})"/><rect x="-800" y="-400" width="2000" height="1300" fill="url(#g${id})"/><rect x="-800" y="-400" width="2000" height="1300" fill="url(#l${id})"/>
-  <text x="200" y="345" text-anchor="middle" font-family="Instrument Serif,Georgia,serif" font-style="italic" font-size="300" fill="url(#t${id})">${mark}</text>
+  <text x="200" y="345" text-anchor="middle" font-family="Instrument Serif,Georgia,serif" font-style="italic" font-size="300" fill="url(#t${id})">${mark}</text>${sub?`<text x="292" y="345" font-family="Instrument Serif,Georgia,serif" font-style="italic" font-size="120" fill="url(#t${id})">${sub}</text>`:""}
   <line x1="150" y1="378" x2="250" y2="378" stroke="${H(80,85,.35)}"/></svg>`;
 }
 
-function elementArt(e,sym,hue){
-  const H=(s,l,a=1)=>`hsla(${hue},${s}%,${l}%,${a})`, id="e"+hue+sym;
-  return `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet" overflow="visible" xmlns="http://www.w3.org/2000/svg"><defs>
-  <linearGradient id="b${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${H(38,15)}"/><stop offset="1" stop-color="${H(45,5)}"/></linearGradient>
-  <radialGradient id="g${id}" gradientUnits="userSpaceOnUse" cx="290" cy="150" r="420"><stop offset="0" stop-color="${H(95,60,.55)}"/><stop offset="1" stop-color="${H(95,50,0)}"/></radialGradient>
-  <linearGradient id="t${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${H(90,86)}"/><stop offset="1" stop-color="${H(80,52)}"/></linearGradient>
-  <pattern id="l${id}" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#fff" opacity=".035"/></pattern></defs>
-  <rect x="-800" y="-400" width="2000" height="1300" fill="url(#b${id})"/><rect x="-800" y="-400" width="2000" height="1300" fill="url(#g${id})"/><rect x="-800" y="-400" width="2000" height="1300" fill="url(#l${id})"/>
-  <rect x="70" y="80" width="260" height="310" rx="6" fill="${H(40,8,.35)}" stroke="${H(80,85,.55)}" stroke-width="1.5"/>
-  <text x="96" y="128" font-family="JetBrains Mono,Menlo,monospace" font-size="26" fill="${H(60,88)}">${e.num}</text>
-  <text x="304" y="128" text-anchor="end" font-family="JetBrains Mono,Menlo,monospace" font-size="17" fill="${H(40,80,.7)}">${e.mass}</text>
-  <text x="200" y="285" text-anchor="middle" font-family="Inter Tight,Helvetica,Arial,sans-serif" font-weight="600" font-size="150" letter-spacing="-4" fill="url(#t${id})">${sym}</text>
-  <line x1="110" y1="320" x2="290" y2="320" stroke="${H(80,85,.3)}"/>
-  <text x="200" y="356" text-anchor="middle" font-family="Inter Tight,Helvetica,Arial,sans-serif" font-size="21" fill="${H(50,88)}">${e.name}</text></svg>`;
-}
 
 /* build story scenes ------------------------------------------------ */
 const lines=(html)=>`<span class="rv"><span>${html}</span></span>`;
@@ -350,7 +335,7 @@ function sceneHTML(a,i){
       ${a.cta?`<a class="cta fade" style="transition-delay:.7s;text-decoration:none;color:inherit" href="${a.cta.href}" target="_blank">${a.cta.label}${ARROW}</a>`:""}
       ${a.langs?`<div class="cta fade langs" style="transition-delay:.75s">${a.langs.join('<i>|</i>')}</div>`:`<button class="cta fade" style="transition-delay:.75s${a.cta?";margin-left:8px":""}" data-jump="${i}">${a.btn||(hasW?"See this work":"See all the work")}${ARROW}</button>`}
     </div>
-    <div class="frame">${a.element?elementArt(a.element,a.art,a.hue):art(a.art,a.hue,a.year)}<div class="cap"><div><b>${a.cap!==undefined?a.cap:(hasW?a.works[0]:a.where)}</b></div><div>${a.year}</div></div><div class="clip"></div></div>
+    <div class="frame">${art(a.art,a.hue,a.year,a.sub)}<div class="cap"><div><b>${a.cap!==undefined?a.cap:(hasW?a.works[0]:a.where)}</b></div><div>${a.year}</div></div><div class="clip"></div></div>
   </div>`;
 }
 const sv=$("#storyView");
