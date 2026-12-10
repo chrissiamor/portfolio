@@ -102,6 +102,7 @@ h1.title em{font-style:italic;color:hsl(var(--hue),95%,70%)}
 .cta{margin-top:24px;display:inline-flex;gap:10px;align-items:center;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;
   padding:12px 16px;border:1px solid var(--line);border-radius:99px;transition:.4s var(--out)}
 .cta:hover{background:var(--paper);color:var(--ink)}
+.cta.langs{flex-wrap:wrap;row-gap:6px;cursor:default}.cta.langs:hover{background:none;color:inherit}.cta.langs i{font-style:normal;color:hsl(var(--hue),95%,70%)}
 .cta svg{width:14px;transition:transform .4s var(--out)}.cta:hover svg{transform:translateX(4px)}
 
 /* ---------- scrubber ---------- */
@@ -267,7 +268,7 @@ const STORY = {
   acts: [
     { year:"Community", ghost:"Community", title:"Life is about <em>life</em>", role:"Advocate · Mentor", where:"",
       story:"Speaking up for children as a <b>Court Appointed Special Advocate</b>, advocating for human rights, bringing future healers together in the <b>Pre-Health Integrative Medicine Club at ASU</b>, and mentoring a future generation of leaders.",
-      notes:[["CASA","Voices for Children"],["President","Pre-Health Integrative Medicine Club"],["Team Lead Coordinator","Podium Education"]], hue:330, art:"C", works:[] },
+      notes:[["CASA","Voices for Children"],["President","Pre-Health Integrative Medicine Club"],["Team Lead Coordinator","Podium Education"]], hue:330, art:"C", works:[], langs:["English","Spanish","Brazilian Portuguese"] },
     { year:"Author | Creator", ghost:"Author", title:"The <em>author</em>", role:"Author & co-author", where:"Book · Publication",
       story:"Then came the words. A published book, and a co-authored paper on <b>restitution for American slavery</b>: arguments built to carry weight.",
       notes:[["1","published book"],["1","co-authored paper"],["∞","drafts"]], hue:28, art:"A", works:["The Book","Restitution for American Slavery"] },
@@ -332,7 +333,7 @@ function sceneHTML(a,i){
       <p class="story fade" style="transition-delay:.4s">${a.story}</p>
       <div class="notes fade" style="transition-delay:.55s">${a.notes.map(n=>`<div class="note"><div class="k${n[0].length>6?" sm":""}">${n[0]}</div><div class="l">${n[1]}</div></div>`).join("")}</div>
       ${a.cta?`<a class="cta fade" style="transition-delay:.7s;text-decoration:none;color:inherit" href="${a.cta.href}" target="_blank">${a.cta.label}${ARROW}</a>`:""}
-      <button class="cta fade" style="transition-delay:.75s${a.cta?";margin-left:8px":""}" data-jump="${i}">${hasW?"See this work":"See all the work"}${ARROW}</button>
+      ${a.langs?`<div class="cta fade langs" style="transition-delay:.75s">${a.langs.join('<i>|</i>')}</div>`:`<button class="cta fade" style="transition-delay:.75s${a.cta?";margin-left:8px":""}" data-jump="${i}">${hasW?"See this work":"See all the work"}${ARROW}</button>`}
     </div>
     <div class="frame">${art(a.art,a.hue,a.year)}<div class="cap"><div><b>${hasW?a.works[0]:a.where}</b></div><div>${a.year}</div></div><div class="clip"></div></div>
   </div>`;
@@ -408,7 +409,7 @@ sv.addEventListener("touchend",e=>{if(tx===null)return;const d=e.changedTouches[
 
 /* intro ------------------------------------------------------------- */
 $("#who").innerHTML=STORY.name+`<span class="tag"> — ${STORY.tagline}</span>`;
-$("#introPre").textContent="Hello, I'm "+STORY.name;$("#introTitle").textContent=STORY.introTitle;$("#introSub").textContent=STORY.introSub;$("#reelLede").textContent=STORY.reelLede;
+$("#introPre").textContent=STORY.name;$("#introTitle").textContent=STORY.introTitle;$("#introSub").textContent=STORY.introSub;$("#reelLede").textContent=STORY.reelLede;
 $("#play").innerHTML=ICON.play;
 {const fs=$("#fs"),framed=window.self!==window.top,de=document.documentElement;
   if(!framed){const req=de.requestFullscreen||de.webkitRequestFullscreen;
