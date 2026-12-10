@@ -314,7 +314,7 @@ function art(mark,hue,seed,sub){
   <linearGradient id="t${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${H(90,86)}"/><stop offset="1" stop-color="${H(80,52)}"/></linearGradient>
   <pattern id="l${id}" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#fff" opacity=".035"/></pattern></defs>
   <rect x="-800" y="-400" width="2000" height="1300" fill="url(#b${id})"/><rect x="-800" y="-400" width="2000" height="1300" fill="url(#g${id})"/><rect x="-800" y="-400" width="2000" height="1300" fill="url(#l${id})"/>
-  <text x="200" y="345" text-anchor="middle" font-family="Instrument Serif,Georgia,serif" font-style="italic" font-size="300" fill="url(#t${id})">${mark}</text>${sub?`<text x="292" y="345" font-family="Instrument Serif,Georgia,serif" font-style="italic" font-size="120" fill="url(#t${id})">${sub}</text>`:""}
+  <text x="200" y="345" text-anchor="middle" font-family="Instrument Serif,Georgia,serif" font-style="italic" font-size="${sub?250:300}" fill="url(#t${id})">${mark}${sub?`<tspan font-size="105" dx="${mark==="C"?-4:-4}">${sub}</tspan>`:""}</text>
   <line x1="150" y1="378" x2="250" y2="378" stroke="${H(80,85,.35)}"/></svg>`;
 }
 
