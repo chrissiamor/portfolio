@@ -39,9 +39,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   animation:grain .9s steps(6) infinite}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,2%)}80%{transform:translate(5%,6%)}100%{transform:translate(0,0)}}
 .vignette{position:absolute;inset:0;z-index:19;pointer-events:none;background:radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.65))}
-.bar{position:absolute;left:0;right:0;height:0;background:#000;z-index:30;transition:height 1.2s var(--ease)}
-.bar.t{top:0}.bar.b{bottom:0}
-.cinema .bar{height:6vh}
 
 /* ---------- chrome ---------- */
 .top{position:absolute;top:0;left:0;right:0;z-index:40;display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;
@@ -118,6 +115,7 @@ h1.title em{font-style:italic;color:hsl(var(--hue),95%,70%)}
   font:500 10px/1 var(--mono);letter-spacing:.1em;color:var(--dim);transition:color .4s}
 .tick::after{content:"";width:1px;height:9px;background:currentColor;margin-top:4px}
 .tick.on,.tick:hover{color:var(--paper)}
+.tick:first-of-type{transform:none;align-items:flex-start}
 .minis{position:absolute;left:0;right:0;top:30px;height:9px}
 .minis i{position:absolute;width:1px;height:5px;top:2px;background:rgba(243,238,229,.18)}
 .prog{position:absolute;left:0;top:34px;height:1px;background:hsl(var(--hue),95%,62%);width:0;opacity:.9}
@@ -209,7 +207,6 @@ h1.title em{font-style:italic;color:hsl(var(--hue),95%,70%)}
 <div class="stage" id="stage">
   <div class="wash"></div><div class="leak"></div>
   <div class="vignette"></div><div class="grain"></div>
-  <div class="bar t"></div><div class="bar b"></div>
 
   <header class="top">
     <div class="brand"><span id="who"></span></div>
@@ -262,12 +259,16 @@ const STORY = {
   name: "Chrissi Powell",
   tagline: "practical solutions for an easier life and more beautiful future",
   introTitle: "Practical solutions for an easy life and beautiful future",
-  introSub: "Community · Author\u00a0|\u00a0Creator · Code\u00a0|\u00a0AI · Data\u00a0Analysis · Science",
+  introSub: "Leadership · Author\u00a0|\u00a0Creator · Code\u00a0|\u00a0AI · Data\u00a0Analysis · Science",
   reelLede: "Research, writing, code and data: everything worth showing. Filter by medium, click to open.",
-  acts: [
-    { year:"Community", ghost:"Community", title:"Life is about <em>life</em>", role:"Advocate · Mentor", where:"",
+  /* Community service, kept aside for a future About section (not shown) */
+  about: { year:"Community", ghost:"Community", title:"Life is about <em>life</em>", role:"Advocate · Mentor", where:"",
       story:"Speaking up for children as a <b>Court Appointed Special Advocate</b>, advocating for human rights, bringing future healers together in the <b>Pre-Health Integrative Medicine Club at ASU</b>, and mentoring a future generation of leaders.",
       notes:[["CASA","Voices for Children"],["President","Pre-Health Integrative Medicine Club"],["Team Lead Coordinator","Podium Education"]], hue:330, art:"C", works:[], langs:["English","Spanish","Brazilian Portuguese"] },
+  acts: [
+    { year:"Leadership | Systems Building", short:"Leadership", ghost:"Leadership", title:"Mission <em>driven</em>", role:"Programs · Leadership · Entrepreneurship", where:"",
+      story:"Building programs and leading the people who run them: the <b>Truth\u2011Telling Project</b>, grassroots campaigns, <b>Podium Education</b>, and my own ventures as an entrepreneur.",
+      notes:[["Team Lead Coordinator","Podium Education"],["President","Pre-Health Integrative Medicine Club"],["Creator","Miracle Herb Garden"]], hue:330, art:"L", works:[] },
     { year:"Author | Creator", ghost:"Author", title:"Reading, Exploring, <em>Creating</em>", role:"Books · Words · Online Content", where:"",
       story:"Reading to <b>expand the imagination</b>. Creating an easy, just, and playful world. <b>Join me</b> in the web.",
       notes:[["Mama Pup","Adventure Dog Walks"],["Creator","The Reparations Handbook"],["Co-author","2 Publications"]], hue:28, art:"A", sub:"c", cap:"", btn:"Check it out", works:["The Book","Restitution for American Slavery"] },
@@ -358,7 +359,7 @@ function show(i,dir=1){
 
 /* scrubber ---------------------------------------------------------- */
 const track=$("#track");
-A.forEach((a,i)=>{const t=document.createElement("button");t.className="tick";t.style.left=(N>1?i/(N-1)*100:0)+"%";t.innerHTML=`<span>${a.year}</span>`;
+A.forEach((a,i)=>{const t=document.createElement("button");t.className="tick";t.style.left=(N>1?i/(N-1)*100:0)+"%";t.innerHTML=`<span>${a.short||a.year}</span>`;
   t.onclick=e=>{e.stopPropagation();show(i,i>=cur?1:-1)};track.appendChild(t)});
 for(let k=0;k<=60;k++){const m=document.createElement("i");m.style.left=(k/60*100)+"%";$("#minis").appendChild(m)}
 track.addEventListener("click",e=>{const b=track.getBoundingClientRect();const i=Math.round((e.clientX-b.left)/b.width*(N-1));show(i,i>=cur?1:-1)});
