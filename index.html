@@ -310,10 +310,10 @@ const STORY = {
       notes:[["Team Lead Coordinator","Podium Education, Online"],["Consultant & Entrepreneur","Various Companies, USA"],["Lead Director","Grassroots Campaigns, San Diego"]], hue:330, art:"L", visual:"lead", tag:"Selected leadership totals", cap:"", btn:"Learn more", works:[] },
     { year:"Builder", ghost:"Builder", title:"Practical <em>Solutions</em>", role:"Systems Thinker · Designer · Developer · Prompt Engineer", where:"",
       story:"Designing <b>tools that make life easier</b>. Building with AI.<br><b>Having a bit of fun</b> along the way.",
-      notes:[["Python\u00a0/ Pyodide\u00a0/ Cloudflare\u00a0/\u00a0Claude","Law-Cite-Buster"],["ChatGPT\u00a0/ Notion\u00a0/ Tableau\u00a0/ Slack Workflow\u00a0Automation","Podium Education"],["Claude\u2011Code","Posey<br>Molecular Visualizer"]], hue:200, art:"C", visual:"builds", tag:"Projects", cap:"", btn:"Selected Projects", cols:"minmax(0,1.12fr) minmax(0,1.23fr) minmax(0,.75fr)", mcols:"minmax(0,1.2fr) minmax(0,1.5fr) minmax(0,.9fr)", tight:true, works:["Law-cite-buster","Student Assessment Intelligent Dashboard","Posey Molecular Visualizer"] },
+      notes:[["Python\u00a0/ Pyodide\u00a0/ Cloudflare\u00a0/\u00a0Claude","Law-Cite-Buster"],["Workflow\u00a0Automation ChatGPT\u00a0/ Notion\u00a0/ Tableau\u00a0/\u00a0Slack","Podium Education"],["Claude\u2011Code","Posey<br>Molecular Visualizer"]], hue:200, art:"C", visual:"builds", tag:"Projects", cap:"", btn:"Selected Projects", cols:"minmax(0,1.12fr) minmax(0,1.23fr) minmax(0,.75fr)", mcols:"minmax(0,1.2fr) minmax(0,1.5fr) minmax(0,.9fr)", tight:true, works:["Law-cite-buster","Student Assessment Intelligent Dashboard","Posey Molecular Visualizer"] },
     { year:"Data Analyst", ghost:"Data", title:"Data <em>Curious</em>", role:"Data Collection · Data Cleaning · Data Visuals", where:"",
       story:"Exploring and collecting data, creating <b>intelligent and interactive</b> data visuals that allow stakeholders to <b>understand and engage</b>.",
-      notes:[["Student Assessment Dashboard","Podium Education"],["Plant Library","Miracle Herb Garden"],["Molecular Docking","Dr. Klein-Seetharaman Lab at ASU"]], hue:150, art:"D", visual:"data", cap:"", btn:"Check it out", works:["Student Assessment Intelligent Dashboard","Miracle Herb Garden"] },
+      notes:[["Student Assessment Dashboard","Podium Education"],["Plant and Herb Library","Miracle Herb Garden"],["Molecular Docking","Dr. Klein-Seetharaman Lab at ASU"]], hue:150, art:"D", visual:"data", cap:"", btn:"Check it out", works:["Student Assessment Intelligent Dashboard","Miracle Herb Garden"] },
     { year:"Author | Creator", ghost:"Author", title:"Content <em>Creation</em>", role:"Books · Worlds · Online Content", where:"",
       story:"Creating an easy, just, and playful world. <b>Join me</b> in the web.",
       notes:[["Creator","Adventure Dog Walks"],["Author","The Reparations Handbook"],["Co-Author","2 Peer-Reviewed Publications"]], hue:28, visual:"author", cap:"", btn:"Take a look", works:["A Band For A Bird","The Reparations Handbook","Restitution for American Slavery: A forensic economics approach"] },
@@ -477,7 +477,7 @@ function dataArt(hue){
   ${cloud}${lanes}${filt}<g filter="url(#gl${id})">${p1}${p2}${p3}</g>${flow}
   <line x1="140" y1="386" x2="140" y2="444" stroke="${H(70,70,.15)}"/><line x1="260" y1="386" x2="260" y2="444" stroke="${H(70,70,.15)}"/>
   ${key(80,`<rect x="74.5" y="386" width="11" height="11" rx="2.5" fill="${C[0]}"/>`,["Assessment","Dashboard"],"PODIUM")}
-  ${key(200,`<path d="M200 398c-5-2.2-5-10 0-12c5 2.2 5 10 0 12z" fill="${C[1]}"/>`,["Plant Library"],"HERB GARDEN")}
+  ${key(200,`<path d="M200 398c-5-2.2-5-10 0-12c5 2.2 5 10 0 12z" fill="${C[1]}"/>`,["Plant and Herb","Library"],"HERB GARDEN")}
   ${key(320,`<polygon points="${[0,1,2,3,4,5].map(i=>`${(320+6*Math.cos(Math.PI/3*i)).toFixed(1)},${(391.5+6*Math.sin(Math.PI/3*i)).toFixed(1)}`).join(" ")}" fill="none" stroke="#f0a33c" stroke-width="1.8"/>`,["Molecular","Docking"],"ASU LAB")}</svg>`;
 }
 
