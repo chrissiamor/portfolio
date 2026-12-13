@@ -321,7 +321,7 @@ const DUR=7000;
 /* leadership totals visual ------------------------------------------ */
 function leadArt(hue){
   const H=(s,l,a=1)=>`hsla(${hue},${s}%,${l}%,${a})`, id="ld"+hue;
-  let dots="";for(let k=0;k<83;k++){const c=k%12,r=Math.floor(k/12);dots+=`<circle class="dot" style="animation-delay:${(.5+k*.018).toFixed(2)}s" cx="${178+c*15.5}" cy="${90+r*15.5}" r="4.2" fill="${H(90,72)}"/>`}
+  let dots="";for(let k=0;k<83;k++){const c=k%10,r=Math.floor(k/10);dots+=`<circle class="dot" style="animation-delay:${(.5+k*.018).toFixed(2)}s" cx="${218+c*13.5+(c>4?7:0)}" cy="${82+r*13.5}" r="4" fill="${H(90,72)}"/>`}
   const num=(x,y,size,to,pre="",anchor="start")=>`<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="Instrument Serif,Georgia,serif" font-style="italic" font-size="${size}" fill="url(#t${id})" data-to="${to}" data-pre="${pre}">${pre}${to.toLocaleString("en-US")}</text>`;
   const lab=(x,y,t,anchor="start")=>`<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="JetBrains Mono,Menlo,monospace" font-size="11" letter-spacing="1.6" fill="${H(40,82,.75)}">${t}</text>`;
   return `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet" overflow="visible" xmlns="http://www.w3.org/2000/svg"><defs>
