@@ -103,7 +103,8 @@ h1.title em{font-style:italic;color:hsl(var(--hue),95%,70%)}
 .frame .ring{transform-box:fill-box;transform-origin:center;animation:spin 40s linear infinite}
 @keyframes dotIn{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
 .frame .dot{transform-box:fill-box;transform-origin:center}
-@media (prefers-reduced-motion:reduce){.frame .dot,.frame .bcard,.frame .pop{opacity:1;animation:none!important}.frame .bbar,.frame .scan{transform:none;animation:none!important}.frame .float,.frame .hb,.frame .spin,.frame .atp,.frame .ring{animation:none!important}.frame .dock{opacity:1;animation:none!important}.frame .draw{stroke-dashoffset:0;animation:none!important}}
+.frame .turn{transform-box:view-box;transform-origin:196px 0;animation:turn 7s 2s ease-in-out infinite}@keyframes turn{0%,40%{transform:scaleX(1)}55%,85%{transform:scaleX(-1)}100%{transform:scaleX(1)}}.frame .paw{opacity:0;animation:paw 5s ease-in-out infinite}@keyframes paw{0%{opacity:0}8%,55%{opacity:.85}75%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.frame .paw{opacity:.85}.frame .turn,.frame .paw{animation:none!important}.frame .dot,.frame .bcard,.frame .pop{opacity:1;animation:none!important}.frame .bbar,.frame .scan{transform:none;animation:none!important}.frame .float,.frame .hb,.frame .spin,.frame .atp,.frame .ring{animation:none!important}.frame .dock{opacity:1;animation:none!important}.frame .draw{stroke-dashoffset:0;animation:none!important}}
 .frame::after,.art::after{content:"";position:absolute;inset:12px;border:1px solid rgba(243,238,229,.16);border-radius:3px;pointer-events:none}
 .frame .cap{z-index:1;position:absolute;left:0;right:0;bottom:0;padding:18px;display:flex;justify-content:space-between;align-items:flex-end;
   background:linear-gradient(transparent,rgba(0,0,0,.65));font:500 10px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase}
@@ -308,10 +309,10 @@ const STORY = {
       notes:[["Student Assessment Dashboard","Podium Education"],["Plant Library","Miracle Herb Garden"],["Molecular Docking","Dr. Klein-Seetharaman Lab at ASU"]], hue:150, art:"D", visual:"data", cap:"", btn:"Check it out", works:["Student Assessment Intelligent Dashboard","Miracle Herb Garden"] },
     { year:"Author | Creator", ghost:"Author", title:"Content <em>Creation</em>", role:"Books · Worlds · Online Content", where:"",
       story:"Creating an easy, just, and playful world. <b>Join me</b> in the web.",
-      notes:[["Creator","Adventure Dog Walks"],["Author","The Reparations Handbook"],["Co-Author","2 Peer-Reviewed Publications"]], hue:28, art:"A", sub:"c", cap:"", btn:"Take a look", works:["The Book","Restitution for American Slavery"] },
+      notes:[["Creator","Adventure Dog Walks"],["Author","The Reparations Handbook"],["Co-Author","2 Peer-Reviewed Publications"]], hue:28, visual:"author", cap:"", btn:"Take a look", works:["The Book","Restitution for American Slavery"] },
     { year:"Horizon", ghost:"Horizon", title:"<em>Connection</em>", role:"About me", where:"",
-      story:"I am an honors undergraduate plant and healthspan researcher, studying developmental biology and computational neuroscience at Arizona State University. I'm always looking to work on meaningful projects and am open to interdisciplinary collaborations.",
-      notes:[["Researcher","Dr. Klein-Seetharaman Lab at ASU"],["President","Pre-Health Integrative Medicine Club at ASU"],["Court Appointed Special Advocate","Voices for Children"]], hue:95, art:"H", visual:"research", cap:"", btn:"Explore the research", mail:true, works:["Mitochondria Poster","Mitochondria Paper"] }
+      story:"I am an honors undergraduate <b>plant and healthspan researcher</b>, studying <b>developmental biology</b> and <b>computational neuroscience</b> at Arizona State University. I'm always looking to work on <b>meaningful projects</b> and am open to interdisciplinary collaborations.",
+      notes:[["Researcher","Dr. Klein-Seetharaman Lab at ASU"],["President","Pre-Health Integrative Medicine Club at ASU"],["Court Appointed Special Advocate","Voices for Children"]], hue:48, art:"H", visual:"research", cap:"", btn:"Explore the research", mail:true, works:["Mitochondria Poster","Mitochondria Paper"] }
   ],
   works: [
     { title:"Mitochondria Poster", type:"Research", year:"", art:"M", hue:95, size:"big", role:"Researcher", desc:"A research poster on mitochondria, presenting the question, the method and what the data showed.", link:"" },
@@ -504,7 +505,58 @@ function researchArt(hue){
     ${atp}</g></g>
   ${lens}
   ${lab(34,300,"Mitochondria","PAPER · XPRIZE")}
-  ${lab(34,348,"Molecular","")}${lab(34,366,"Docking","KLEIN-SEETHARAMAN LAB")}</svg>`;
+  ${lab(34,358,"Molecular Docking","KLEIN-SEETHARAMAN LAB")}</svg>`;
+}
+
+/* content creation: an open book, a paw-print trail, two journal papers -- */
+function authorArt(hue){
+  const H=(s,l,a=1)=>`hsla(${hue},${s}%,${l}%,${a})`, id="au"+hue;
+  const mono='font-family="JetBrains Mono,Menlo,monospace"', serif='font-family="Instrument Serif,Georgia,serif" font-style="italic"';
+
+  /* two peer-reviewed papers, tilted, top right */
+  const paper=(x,y,rot,d,i)=>`<g class="bcard" style="animation-delay:${d}s"><g class="float${i?" f2":""}"><g transform="rotate(${rot} ${x+58} ${y+74})">
+    <rect x="${x}" y="${y}" width="116" height="148" rx="4" fill="${H(30,92)}" filter="url(#sh${id})"/>
+    <rect x="${x+12}" y="${y+14}" width="70" height="6" rx="3" fill="${H(30,30)}"/>
+    <rect x="${x+12}" y="${y+26}" width="48" height="4" rx="2" fill="${H(30,60)}"/>
+    ${[0,1,2,3,4,5,6,7].map(k=>`<rect x="${x+12}" y="${y+44+k*9}" width="${k%3===2?62:92}" height="3" rx="1.5" fill="${H(20,72)}"/>`).join("")}
+    <circle cx="${x+92}" cy="${y+124}" r="13" fill="none" stroke="${H(80,48)}" stroke-width="1.6"/><path d="M${x+86} ${y+124}l4 4 8-8" fill="none" stroke="${H(80,48)}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g></g></g>`;
+
+  /* open book with a page that keeps turning */
+  const bx=196,top=196,bot=318,w=128;
+  const L=`M${bx} ${top+14}Q${bx-w/2} ${top-8} ${bx-w} ${top+4}L${bx-w} ${bot}Q${bx-w/2} ${bot-12} ${bx} ${bot+8}Z`;
+  const R=`M${bx} ${top+14}Q${bx+w/2} ${top-8} ${bx+w} ${top+4}L${bx+w} ${bot}Q${bx+w/2} ${bot-12} ${bx} ${bot+8}Z`;
+  const lines=(sx,dir)=>[0,1,2,3,4].map(k=>`<path class="draw" style="animation-delay:${(1.1+k*.08+(dir>0?.5:0)).toFixed(2)}s" d="M${sx} ${top+66+k*10}q${dir*40} ${-6} ${dir*(k===4?60:96)} ${-2}" stroke="${H(60,80,.5)}" stroke-width="2" fill="none" stroke-linecap="round" pathLength="1"/>`).join("");
+  const book=`<g class="bcard" style="animation-delay:.3s"><g class="float f3">
+    <path d="M${bx-w-8} ${bot+6}Q${bx-w/2} ${bot-4} ${bx} ${bot+18}Q${bx+w/2} ${bot-4} ${bx+w+8} ${bot+6}L${bx+w+8} ${bot+12}Q${bx+w/2} ${bot+2} ${bx} ${bot+24}Q${bx-w/2} ${bot+2} ${bx-w-8} ${bot+12}Z" fill="${H(70,40)}"/>
+    <path d="${L}" fill="${H(40,14)}" stroke="${H(85,62)}" stroke-width="1.8" filter="url(#gl${id})"/>
+    <path d="${R}" fill="${H(40,14)}" stroke="${H(85,62)}" stroke-width="1.8" filter="url(#gl${id})"/>
+    <text x="${bx-w+16}" y="${top+32}" ${serif} font-size="15" fill="${H(80,80)}">The Reparations</text>
+    <text x="${bx-w+16}" y="${top+48}" ${serif} font-size="15" fill="${H(80,80)}">Handbook</text>
+    ${lines(bx-w+16,1)}${lines(bx+16,1)}
+    <path class="turn" d="${R}" fill="${H(40,20,.92)}" stroke="${H(85,70)}" stroke-width="1.4"/>
+    <line x1="${bx}" y1="${top+14}" x2="${bx}" y2="${bot+8}" stroke="${H(85,70)}" stroke-width="1.4"/>
+  </g></g>`;
+
+  /* paw-print trail walking out of the book and up the left side */
+  const paw=(x,y,a,k)=>`<g transform="translate(${x} ${y}) rotate(${a})"><g class="paw" style="animation-delay:${(k*.35).toFixed(2)}s">
+    <ellipse cx="0" cy="3" rx="5.2" ry="4.4" fill="${H(85,64)}"/>${[[-5.4,-3.4],[-1.9,-6.4],[1.9,-6.4],[5.4,-3.4]].map(([px,py])=>`<ellipse cx="${px}" cy="${py}" rx="1.8" ry="2.3" fill="${H(85,64)}"/>`).join("")}</g></g>`;
+  const steps=[[70,176,-20],[88,160,-10],[66,140,-25],[86,122,-12],[62,102,-28],[82,84,-15],[58,64,-30],[78,46,-18]];
+  const trail=steps.map(([x,y,a],k)=>paw(x,y,a,k)).join("");
+
+  const key=(x,lines,org)=>`<text x="${x}" y="${lines.length>1?404:412}" text-anchor="middle" ${serif} font-size="14" fill="${H(60,90)}">${lines.map((t,i)=>`<tspan x="${x}" dy="${i?15:0}">${t}</tspan>`).join("")}</text><text x="${x}" y="434" text-anchor="middle" ${mono} font-size="7.5" letter-spacing="1.3" fill="${H(40,80,.6)}">${org}</text>`;
+
+  return `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet" overflow="visible" xmlns="http://www.w3.org/2000/svg"><defs>
+  <linearGradient id="b${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${H(38,14)}"/><stop offset="1" stop-color="${H(45,5)}"/></linearGradient>
+  <radialGradient id="g${id}" gradientUnits="userSpaceOnUse" cx="200" cy="230" r="260"><stop offset="0" stop-color="${H(95,55,.45)}"/><stop offset="1" stop-color="${H(95,40,0)}"/></radialGradient>
+  <pattern id="l${id}" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#fff" opacity=".035"/></pattern>
+  <filter id="sh${id}" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#000" flood-opacity=".5"/></filter>
+  <filter id="gl${id}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <rect x="-800" y="-400" width="2000" height="1300" fill="url(#b${id})"/><rect x="-800" y="-400" width="2000" height="1300" fill="url(#g${id})"/><rect x="-800" y="-400" width="2000" height="1300" fill="url(#l${id})"/>
+  ${paper(228,40,9,.55,1)}${paper(196,58,-5,.75,0)}
+  ${trail}${book}
+  <line x1="140" y1="392" x2="140" y2="438" stroke="${H(70,70,.15)}"/><line x1="260" y1="392" x2="260" y2="438" stroke="${H(70,70,.15)}"/>
+  ${key(80,["Adventure","Dog Walks"],"CREATOR")}${key(200,["The Reparations","Handbook"],"AUTHOR")}${key(320,["2 Peer-Reviewed","Publications"],"CO-AUTHOR")}</svg>`;
 }
 
 function countUp(root){root.querySelectorAll("[data-to]").forEach(t=>{const to=+t.dataset.to,pre=t.dataset.pre||"",t0=performance.now(),d=1600;
@@ -540,7 +592,7 @@ function sceneHTML(a,i){
       ${a.langs?`<div class="cta fade langs" style="transition-delay:.75s">${a.langs.join('<i>|</i>')}</div>`:`<button class="cta fade" style="transition-delay:.75s${a.cta?";margin-left:8px":""}" data-jump="${i}">${a.btn||(hasW?"See this work":"See all the work")}${ARROW}</button>`}
       ${a.mail?`<a class="cta fade" style="transition-delay:.85s;text-decoration:none;color:inherit;margin-left:8px" href="#" data-mail>Send me an email${ARROW}</a>`:""}
     </div>
-    <div class="frame">${a.visual==="lead"?leadArt(a.hue):a.visual==="builds"?buildArt(a.hue):a.visual==="data"?dataArt(a.hue):a.visual==="research"?researchArt(a.hue):art(a.art,a.hue,a.year,a.sub)}<div class="cap"><div><b>${a.cap!==undefined?a.cap:(hasW?a.works[0]:a.where)}</b></div><div>${a.tag||a.year}</div></div><div class="clip"></div></div>
+    <div class="frame">${a.visual==="lead"?leadArt(a.hue):a.visual==="builds"?buildArt(a.hue):a.visual==="data"?dataArt(a.hue):a.visual==="research"?researchArt(a.hue):a.visual==="author"?authorArt(a.hue):art(a.art,a.hue,a.year,a.sub)}<div class="cap"><div><b>${a.cap!==undefined?a.cap:(hasW?a.works[0]:a.where)}</b></div><div>${a.tag||a.year}</div></div><div class="clip"></div></div>
   </div>`;
 }
 const sv=$("#storyView");
