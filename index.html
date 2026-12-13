@@ -59,7 +59,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .top{position:absolute;top:0;left:0;right:0;z-index:40;display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;
   padding:clamp(14px,2.4vh,26px) clamp(18px,3vw,44px);font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
 .brand{display:flex;gap:10px;align-items:center}
-.brand span#who{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.brand span#who{font:500 clamp(13px,1.15vw,16px)/1.4 var(--sans);letter-spacing:.03em;color:var(--paper);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 @media (max-width:1060px){.brand .tag{display:none}}@media (min-width:1061px){.brand .ln{display:none}}
 .modes{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:99px;backdrop-filter:blur(10px);background:rgba(12,11,10,.35)}
 .modes button{padding:8px 14px;border-radius:99px;letter-spacing:.14em;text-transform:uppercase;font:500 10.5px/1 var(--mono);color:var(--dim);transition:.4s var(--out)}
