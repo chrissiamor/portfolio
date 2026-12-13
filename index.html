@@ -165,6 +165,8 @@ h1.title em{font-style:italic;color:hsl(var(--hue),95%,70%)}
 .card{grid-column:span 4;position:relative;cursor:pointer;opacity:0;transform:translateY(30px);transition:opacity .8s var(--out),transform .8s var(--out)}
 
 .card.show{opacity:1;transform:none}
+.card{border:1px solid rgba(243,238,229,.14);border-radius:10px;padding:10px 10px 14px;background:rgba(255,255,255,.025);display:flex;flex-direction:column}.card .meta{padding:14px 4px 0}.card:hover{border-color:rgba(243,238,229,.32)}.card.show{transition:opacity .8s var(--out),transform .8s var(--out),border-color .4s}
+
 .card.out{display:none}
 .art{position:relative;aspect-ratio:4/3;border-radius:5px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
 
