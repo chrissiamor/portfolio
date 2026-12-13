@@ -211,9 +211,10 @@ h1.title em{font-style:italic;color:hsl(var(--hue),95%,70%)}
 /* ---------- intro ---------- */
 .intro{position:absolute;inset:0;z-index:50;background:#000;display:grid;place-items:center;text-align:center;transition:opacity 1.2s var(--ease),visibility 1.2s}
 .intro.gone{opacity:0;visibility:hidden}
+.intro .sub{font:400 clamp(14px,1.3vw,18px)/1.6 var(--sans);letter-spacing:.02em;color:rgba(243,238,229,.72);max-width:none;margin:0 auto 26px;padding:0 20px;text-wrap:balance;opacity:0;animation:up 1.4s var(--out) 1.9s forwards}
+.intro .sub br{display:none}@media(max-width:700px){.intro .sub br{display:inline}.intro .sub .sep{display:none}}
 .intro .pre{font:500 11px/1 var(--mono);letter-spacing:.4em;text-transform:uppercase;color:var(--dim);opacity:0;animation:up 1.4s var(--out) .3s forwards}
-.intro h2{font:italic 500 clamp(42px,6.4vw,100px)/1.04 "Cormorant Garamond",var(--serif);letter-spacing:0;margin:22px auto;max-width:17ch;text-wrap:balance;padding:0 20px;opacity:0;filter:blur(14px);animation:focus 2.2s var(--out) 1s forwards}
-.intro .sub{font:400 15px/1.5 var(--sans);text-wrap:balance;padding:0 20px;color:var(--dim);opacity:0;animation:up 1.2s var(--out) 2.2s forwards}
+.intro h2{font:italic 500 clamp(34px,4.6vw,72px)/1.08 "Cormorant Garamond",var(--serif);letter-spacing:0;margin:22px auto 18px;max-width:22ch;text-wrap:balance;padding:0 20px;opacity:0;filter:blur(14px);animation:focus 2.2s var(--out) 1s forwards}
 .intro .begin{margin-top:38px;display:inline-flex;gap:12px;align-items:center;padding:16px 26px;border:1px solid rgba(243,238,229,.3);border-radius:99px;
   font:500 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;opacity:0;animation:up 1.2s var(--out) 2.8s forwards;transition:background .4s,color .4s}
 .intro .begin:hover{background:var(--paper);color:#000}
@@ -288,9 +289,9 @@ h1.title em{font-style:italic;color:hsl(var(--hue),95%,70%)}
     <div>
       <div class="pre" id="introPre"></div>
       <h2 id="introTitle"></h2>
+      <div class="sub" id="introSub"></div>
       <button class="begin" id="begin">▶&nbsp; See my work</button>
     </div>
-    <div class="count" id="countHint">CLICK ANYWHERE · OR PRESS ENTER</div>
   </div>
 </div>
 
@@ -302,8 +303,8 @@ h1.title em{font-style:italic;color:hsl(var(--hue),95%,70%)}
 const STORY = {
   name: "Chrissi Powell",
   tagline: "practical solutions for an easier life",
-  introTitle: "Practical solutions for an easy life and beautiful future",
-  introSub: "Leadership · Builder · Data\u00a0Analyst · Author\u00a0|\u00a0Creator · Horizon",
+  introTitle: "Building intelligent systems that turn complex problems into practical solutions.",
+  introSub: "Applied AI · Data Analytics · Workflow Automation · Research",
   /* Community service, kept aside for a future About section (not shown) */
   about: { year:"Community", ghost:"Community", title:"Life is about <em>life</em>", role:"Advocate · Mentor", where:"",
       story:"Speaking up for children as a <b>Court Appointed Special Advocate</b>, advocating for human rights, bringing future healers together in the <b>Pre-Health Integrative Medicine Club at ASU</b>, and mentoring a future generation of leaders.",
@@ -758,14 +759,14 @@ sv.addEventListener("touchend",e=>{if(tx===null)return;const d=e.changedTouches[
 
 /* intro ------------------------------------------------------------- */
 $("#who").innerHTML=STORY.name+`<span class="tag"> — ${STORY.tagline}</span>`;
-$("#introPre").textContent=STORY.name;$("#introTitle").textContent=STORY.introTitle;
+$("#introPre").textContent=STORY.name;$("#introTitle").textContent=STORY.introTitle;$("#introSub").innerHTML=(STORY.introSub||"").split(" · ").map((t,i,A)=>i===Math.ceil(A.length/2)?`<span class="sep"> · </span><br>${t}`:(i?" · ":"")+t).join("");
 $("#play").innerHTML=ICON.play;
 {const fs=$("#fs"),framed=window.self!==window.top,de=document.documentElement;
   if(!framed){const req=de.requestFullscreen||de.webkitRequestFullscreen;
     if(!req){fs.hidden=true}else fs.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();
       const doc=document;if(doc.fullscreenElement||doc.webkitFullscreenElement){(doc.exitFullscreen||doc.webkitExitFullscreen).call(doc)}else req.call(de)})}
   else fs.addEventListener("click",e=>e.stopPropagation())}
-if(matchMedia("(hover:none)").matches)$("#countHint").textContent="TAP ANYWHERE TO BEGIN";
+
 function begin(){if($("#intro").classList.contains("gone"))return;$("#intro").classList.add("gone");$("#stage").classList.add("cinema");show(0,1);setTimeout(()=>setPlay(true),900)}
 $("#intro").onclick=begin;
 if(location.hash==="#skip"){$("#intro").classList.add("gone");show(+(new URLSearchParams(location.search).get("act")||0),1)}
