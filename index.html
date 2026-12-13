@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chrissi Powell</title>
-<meta name="claude:search" content="A cinematic, interactive portfolio timeline told as a short film in six scenes. Viewers press play or swipe through scenes, then browse a gallery of selected works with filters and a lightbox. Dark, filmic look with film grain, letterbox bars, large italic serif titles and colour-coded monogram title cards. A resume told as a story.">
+<meta name="claude:search" content="A cinematic, interactive portfolio timeline told as a short film in five scenes. Viewers press play or swipe through scenes, then browse a gallery of selected works with filters and a lightbox. Dark, filmic look with film grain, letterbox bars, large italic serif titles and colour-coded monogram title cards. A resume told as a story.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Cormorant+Garamond:ital,wght@1,500&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -116,6 +116,7 @@ h1.title em{font-style:italic;color:hsl(var(--hue),95%,70%)}
 .tick::after{content:"";width:1px;height:9px;background:currentColor;margin-top:4px}
 .tick.on,.tick:hover{color:var(--paper)}
 .tick:first-of-type{transform:none;align-items:flex-start}
+.tick:last-of-type{transform:translateX(-100%);align-items:flex-end}
 .minis{position:absolute;left:0;right:0;top:30px;height:9px}
 .minis i{position:absolute;width:1px;height:5px;top:2px;background:rgba(243,238,229,.18)}
 .prog{position:absolute;left:0;top:34px;height:1px;background:hsl(var(--hue),95%,62%);width:0;opacity:.9}
@@ -259,31 +260,37 @@ const STORY = {
   name: "Chrissi Powell",
   tagline: "practical solutions for an easier life and more beautiful future",
   introTitle: "Practical solutions for an easy life and beautiful future",
-  introSub: "Leadership · Author\u00a0|\u00a0Creator · Code\u00a0|\u00a0AI · Data\u00a0Analysis · Science",
+  introSub: "Leadership · Code\u00a0|\u00a0AI · Data\u00a0Analysis · Author\u00a0|\u00a0Creator · Horizon",
   reelLede: "Research, writing, code and data: everything worth showing. Filter by medium, click to open.",
   /* Community service, kept aside for a future About section (not shown) */
   about: { year:"Community", ghost:"Community", title:"Life is about <em>life</em>", role:"Advocate · Mentor", where:"",
       story:"Speaking up for children as a <b>Court Appointed Special Advocate</b>, advocating for human rights, bringing future healers together in the <b>Pre-Health Integrative Medicine Club at ASU</b>, and mentoring a future generation of leaders.",
       notes:[["CASA","Voices for Children"],["President","Pre-Health Integrative Medicine Club"],["Team Lead Coordinator","Podium Education"]], hue:330, art:"C", works:[], langs:["English","Spanish","Brazilian Portuguese"] },
-  acts: [
-    { year:"Leadership | Systems Building", short:"Leadership", ghost:"Leadership", title:"Mission <em>driven</em>", role:"Program Development · Leadership", where:"",
-      story:"Building programs and leading the people who run them: the <b>Truth\u2011Telling Project</b>, grassroots campaigns, <b>Podium Education</b>, and my own ventures as an entrepreneur.",
-      notes:[["Entrepreneur\u00a0/ Consultant","Various Businesses"],["Team Lead Coordinator","Podium Education"],["Lead Director","Grassroots Campaigns, San Diego"]], hue:330, art:"L", works:[] },
-    { year:"Author | Creator", ghost:"Author", title:"Reading, Exploring, <em>Creating</em>", role:"Books · Words · Online Content", where:"",
-      story:"Reading to <b>expand the imagination</b>. Creating an easy, just, and playful world. <b>Join me</b> in the web.",
-      notes:[["Mama Pup","Adventure Dog Walks"],["Creator","The Reparations Handbook"],["Co-author","2 Publications"]], hue:28, art:"A", sub:"c", cap:"", btn:"Check it out", works:["The Book","Restitution for American Slavery"] },
-    { year:"Code | AI", ghost:"Code", title:"Practical <em>Solutions</em>", role:"Designer · Developer · Systems Thinker", where:"",
-      story:"Designing <b>tools that make life easier</b>. Building AI-assisted workflows. <b>Having a bit of fun</b> along the way.",
-      notes:[["Python\u00a0/ Pyodide\u00a0/ Cloudflare","Law-Cite-Buster"],["ChatGPT\u00a0/ Notion\u00a0/ Tableau\u00a0/ Slack Workflow\u00a0Automation","Podium Education"],["Claude\u2011Code","Posey"]], hue:200, art:"C", sub:"Ai", cap:"", btn:"Take a look", cols:"minmax(0,.9fr) minmax(0,1.45fr) minmax(0,.75fr)", mcols:"minmax(0,.8fr) minmax(0,1.4fr) minmax(0,.8fr)", works:["Law-cite-buster","Developer App","Posey"] },
-    { year:"Data Analysis", ghost:"Data", title:"The <em>analyst</em>", role:"Data & dashboards", where:"Podium Education · Miracle Herb Garden",
-      story:"Learning to listen to data. An intelligent dashboard that helps educators <b>see how students are really doing</b>, and <b>Miracle Herb Garden</b>, my herb and plant library and apothecary store.",
-      notes:[["1","intelligent dashboard"],["1","plant library & apothecary"],["SQL","+ Python"]], hue:150, art:"D", works:["Student Assessment Intelligent Dashboard","Miracle Herb Garden"] },
+  /* Earlier scenes, kept aside (not shown) */
+  retired: [
     { year:"Science", ghost:"Science", title:"The <em>scientist</em>", role:"Researcher", where:"Neuroscience & biochemistry",
       story:"The questions get smaller and deeper, down to the <b>mitochondria</b>. A research poster, and a paper drafted for XPRIZE.",
       notes:[["1","research poster"],["1","XPRIZE paper"],["μm","scale of focus"]], hue:95, art:"S", works:["Mitochondria Poster","Mitochondria Paper"] },
     { year:"Now", ghost:"Now", title:"Writing the <em>next</em> scene", role:"Open to what's next", where:"Research · Data · Writing",
       story:"Building practical solutions for a more beautiful future. <b>The best scene hasn't been written yet.</b> Maybe we write it together.",
       notes:[["9","works so far"],["4","disciplines"],["→","your move"]], hue:14, art:"N", works:[], cta:{label:"Start a conversation", href:"mailto:hello@example.com"} }
+  ],
+  acts: [
+    { year:"Leadership | Systems Building", short:"Leadership", ghost:"Leadership", title:"Mission <em>driven</em>", role:"Program Development · Leadership", where:"",
+      story:"Building programs and leading the people who run them: the <b>Truth\u2011Telling Project</b>, grassroots campaigns, <b>Podium Education</b>, and my own ventures as an entrepreneur.",
+      notes:[["Entrepreneur\u00a0/ Consultant","Various Businesses"],["Team Lead Coordinator","Podium Education"],["Lead Director","Grassroots Campaigns, San Diego"]], hue:330, art:"L", works:[] },
+    { year:"Code | AI", ghost:"Code", title:"Practical <em>Solutions</em>", role:"Designer · Developer · Systems Thinker", where:"",
+      story:"Designing <b>tools that make life easier</b>. Building AI-assisted workflows. <b>Having a bit of fun</b> along the way.",
+      notes:[["Python\u00a0/ Pyodide\u00a0/ Cloudflare","Law-Cite-Buster"],["ChatGPT\u00a0/ Notion\u00a0/ Tableau\u00a0/ Slack Workflow\u00a0Automation","Podium Education"],["Claude\u2011Code","Posey"]], hue:200, art:"C", sub:"Ai", cap:"", btn:"Take a look", cols:"minmax(0,.9fr) minmax(0,1.45fr) minmax(0,.75fr)", mcols:"minmax(0,.8fr) minmax(0,1.4fr) minmax(0,.8fr)", works:["Law-cite-buster","Developer App","Posey"] },
+    { year:"Data Analysis", ghost:"Data", title:"The <em>analyst</em>", role:"Data & dashboards", where:"Podium Education · Miracle Herb Garden",
+      story:"Learning to listen to data. An intelligent dashboard that helps educators <b>see how students are really doing</b>, and <b>Miracle Herb Garden</b>, my herb and plant library and apothecary store.",
+      notes:[["1","intelligent dashboard"],["1","plant library & apothecary"],["SQL","+ Python"]], hue:150, art:"D", works:["Student Assessment Intelligent Dashboard","Miracle Herb Garden"] },
+    { year:"Author | Creator", ghost:"Author", title:"Reading, Exploring, <em>Creating</em>", role:"Books · Words · Online Content", where:"",
+      story:"Reading to <b>expand the imagination</b>. Creating an easy, just, and playful world. <b>Join me</b> in the web.",
+      notes:[["Mama Pup","Adventure Dog Walks"],["Creator","The Reparations Handbook"],["Co-author","2 Publications"]], hue:28, art:"A", sub:"c", cap:"", btn:"Check it out", works:["The Book","Restitution for American Slavery"] },
+    { year:"Horizon", ghost:"Horizon", title:"On the <em>horizon</em>", role:"About me", where:"",
+      story:"Right now I'm on the path to becoming a <b>plant and healthspan researcher</b>, studying <b>neuroscience and developmental biology</b> as an undergraduate.",
+      notes:[["Researcher","Plant & Healthspan"],["Undergraduate","Neuroscience"],["Undergraduate","Developmental Biology"]], hue:95, art:"H", cap:"", btn:"See the research", works:["Mitochondria Poster","Mitochondria Paper"] }
   ],
   works: [
     { title:"Mitochondria Poster", type:"Research", year:"", art:"M", hue:95, size:"big", role:"Researcher", desc:"A research poster on mitochondria, presenting the question, the method and what the data showed.", link:"" },
