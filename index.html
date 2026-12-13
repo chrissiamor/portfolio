@@ -27,6 +27,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* ---------- atmosphere ---------- */
 .stage{position:fixed;inset:0;overflow:hidden;isolation:isolate}
+#ptr{position:fixed;left:50%;top:0;z-index:80;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--paper);color:var(--ink);box-shadow:0 6px 20px rgba(0,0,0,.4);opacity:0;transform:translate(-50%,-60px);pointer-events:none}#ptr.ready{color:#000}#ptr.spin svg{animation:ptrspin .7s linear infinite}@keyframes ptrspin{to{transform:rotate(360deg)}}
+
 .wash{position:absolute;inset:-20%;z-index:-3;transition:background 1.6s var(--ease);
   background:radial-gradient(60% 55% at var(--lx,70%) var(--ly,40%),hsla(var(--hue),90%,55%,.30),transparent 70%),
              radial-gradient(50% 50% at 10% 100%,hsla(calc(var(--hue) + 40),80%,40%,.18),transparent 70%)}
@@ -701,9 +703,19 @@ addEventListener("keydown",e=>{
   if(e.key===" "){e.preventDefault();setPlay(!playing)}});
 let wheelLock=0;sv.addEventListener("wheel",e=>{const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(Math.abs(d)<18||Date.now()<wheelLock)return;
   wheelLock=Date.now()+1100;setPlay(false);show(cur+(d>0?1:-1),d>0?1:-1)},{passive:true});
-let tx=null;sv.addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});
+let tx=null,ty=null;sv.addEventListener("touchstart",e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
 $("#stage").addEventListener("click",e=>{if(mode!=="story"||!$("#intro").classList.contains("gone"))return;if(e.target.closest("a,button,input,select,.top,.scrub,.lb,#intro"))return;setPlay(!playing)});
-sv.addEventListener("touchend",e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50){setPlay(false);show(cur+(d<0?1:-1),d<0?1:-1)}tx=null});
+sv.addEventListener("touchend",e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx,dv=e.changedTouches[0].clientY-ty;if(Math.abs(d)>50&&Math.abs(d)>Math.abs(dv)){setPlay(false);show(cur+(d<0?1:-1),d<0?1:-1)}tx=null});
+
+/* pull down to refresh (touch screens) ----------------------------- */
+(()=>{const ind=document.createElement("div");ind.id="ptr";ind.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg>';document.body.appendChild(ind);
+  let y0=null,x0=0,pull=0;const MAX=90,GO=70;
+  const scroller=t=>{for(let n=t;n&&n!==document.body;n=n.parentElement){const cs=getComputedStyle(n);if(/(auto|scroll)/.test(cs.overflowY)&&n.scrollHeight>n.clientHeight+1)return n}return null};
+  addEventListener("touchstart",e=>{if(e.touches.length!==1||$("#lb").classList.contains("open")||e.target.closest(".scrub")){y0=null;return}const sc=scroller(e.target);if(sc&&sc.scrollTop>0){y0=null;return}y0=e.touches[0].clientY;x0=e.touches[0].clientX;pull=0},{passive:true});
+  addEventListener("touchmove",e=>{if(y0===null)return;const dy=e.touches[0].clientY-y0,dx=e.touches[0].clientX-x0;if(dy<=0||Math.abs(dx)>dy){if(pull){pull=0;ind.style.transition=".25s";ind.style.transform="translate(-50%,-60px)";ind.style.opacity=0}return}
+    pull=Math.min(MAX,dy*.5);ind.style.transition="none";ind.style.opacity=Math.min(1,pull/GO);ind.style.transform=`translate(-50%,${pull-50}px) rotate(${pull*4}deg)`;ind.classList.toggle("ready",pull>=GO)},{passive:true});
+  addEventListener("touchend",()=>{if(y0===null)return;y0=null;if(pull>=GO){ind.classList.add("spin");ind.style.transition=".2s";ind.style.transform=`translate(-50%,${GO-50}px)`;setTimeout(()=>location.reload(),350)}else{ind.style.transition=".25s";ind.style.transform="translate(-50%,-60px)";ind.style.opacity=0}pull=0},{passive:true});
+})();
 
 /* intro ------------------------------------------------------------- */
 $("#who").innerHTML=STORY.name+`<span class="tag"> — ${STORY.tagline}</span>`;
