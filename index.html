@@ -333,10 +333,10 @@ function leadArt(hue){
   ${lab(40,58,"SELECTED LEADERSHIP TOTALS")}
   ${num(40,150,84,83)}${lab(40,176,"STAFF LED")}${dots}
   <line x1="40" y1="204" x2="360" y2="204" stroke="${H(80,85,.22)}"/>
-  ${num(40,268,62,286715,"$")}${lab(40,294,"RAISED FOR NONPROFITS")}
-  <line x1="40" y1="320" x2="360" y2="320" stroke="${H(80,85,.22)}"/>
-  ${num(40,382,56,70500)}${lab(40,408,"EVALUATIONS COMPLETED")}
-  ${num(360,382,40,3162,"","end")}${lab(360,408,"STUDENTS","end")}</svg>`;
+  ${num(40,268,62,286715,"$")}${lab(40,294,"RAISED FOR NONPROFITS")}${lab(40,311,"IN 3 SEASONS").replace("0.75)","1)")}
+  <line x1="40" y1="330" x2="360" y2="330" stroke="${H(80,85,.22)}"/>
+  ${num(40,388,56,70500)}${lab(40,414,"EVALUATIONS COMPLETED")}${lab(40,431,"IN 1 SEASON").replace("0.75)","1)")}
+  ${num(360,388,40,3162,"","end")}${lab(360,414,"STUDENTS","end")}</svg>`;
 }
 function countUp(root){root.querySelectorAll("[data-to]").forEach(t=>{const to=+t.dataset.to,pre=t.dataset.pre||"",t0=performance.now(),d=1600;
   const step=n=>{const p=Math.min(1,(n-t0)/d),e=1-Math.pow(1-p,3);t.textContent=pre+Math.round(to*e).toLocaleString("en-US");if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
