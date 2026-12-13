@@ -301,7 +301,7 @@ const STORY = {
       notes:[["Python\u00a0/ Pyodide\u00a0/ Cloudflare\u00a0/\u00a0Claude","Law-Cite-Buster"],["ChatGPT\u00a0/ Notion\u00a0/ Tableau\u00a0/ Slack Workflow\u00a0Automation","Podium Education"],["Claude\u2011Code","Posey"]], hue:200, art:"C", visual:"builds", tag:"Projects", cap:"", btn:"Selected Projects", cols:"minmax(0,1.12fr) minmax(0,1.23fr) minmax(0,.75fr)", mcols:"minmax(0,1.2fr) minmax(0,1.5fr) minmax(0,.9fr)", tight:true, works:["Law-cite-buster","Student Assessment Intelligent Dashboard","Posey"] },
     { year:"Data Analyst", ghost:"Data", title:"Data <em>Curious</em>", role:"Data Collection · Data Cleaning · Data Visuals", where:"",
       story:"Exploring and collecting data, creating <b>intelligent and interactive</b> data visuals that allow stakeholders to <b>understand and engage</b>.",
-      notes:[["Team Lead Performance Studio","Podium Education"],["Plant Library","Miracle Herb Garden"],["Molecular Docking","Dr. Klein-Seetharaman Lab at ASU"]], hue:150, art:"D", visual:"data", cap:"", works:["Student Assessment Intelligent Dashboard","Miracle Herb Garden"] },
+      notes:[["Student Assessment Dashboard","Podium Education"],["Plant Library","Miracle Herb Garden"],["Molecular Docking","Dr. Klein-Seetharaman Lab at ASU"]], hue:150, art:"D", visual:"data", cap:"", works:["Student Assessment Intelligent Dashboard","Miracle Herb Garden"] },
     { year:"Author | Creator", ghost:"Author", title:"Reading, Exploring, <em>Creating</em>", role:"Books · Words · Online Content", where:"",
       story:"Reading to <b>expand the imagination</b>. Creating an easy, just, and playful world. <b>Join me</b> in the web.",
       notes:[["Mama Pup","Adventure Dog Walks"],["Creator","The Reparations Handbook"],["Co-author","2 Publications"]], hue:28, art:"A", sub:"c", cap:"", btn:"Check it out", works:["The Book","Restitution for American Slavery"] },
@@ -376,7 +376,7 @@ function buildArt(hue){
     const bars=hs.map((v,j)=>`<rect class="bbar" style="animation-delay:${.95+j*.06}s" x="${x+16+j*15}" y="${base-v}" width="9" height="${v}" rx="2" fill="${j===7?"#7ee0c3":"#2f8a76"}"/>`).join("");
     const pts=hs.map((v,j)=>`${x+20.5+j*15},${base-v-9}`).join(" ");
     return `<g class="bcard" style="animation-delay:.6s"><g class="float f2"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#0f1719" stroke="#22343a" filter="url(#sh${id})"/>
-    ${bar(x,y,w,"#152126","#2c4148","ASSESSMENT · DASHBOARD","#6f8d93")}
+    ${bar(x,y,w,"#152126","#2c4148","PERFORMANCE STUDIO","#6f8d93")}
     ${[0,1,2].map(i=>`<rect x="${x+150}" y="${y+32+i*36}" width="76" height="29" rx="5" fill="#15242a" stroke="#22343a"/><rect x="${x+158}" y="${y+39+i*36}" width="${[30,42,26][i]}" height="3.5" rx="1.75" fill="#4d6d74"/><rect x="${x+158}" y="${y+48+i*36}" width="${[52,38,58][i]}" height="5" rx="2.5" fill="${["#7ee0c3","#f0c46b","#8fb8ff"][i]}"/>`).join("")}
     <line x1="${x+12}" y1="${base}" x2="${x+140}" y2="${base}" stroke="#2c4148"/>${bars}
     <polyline class="draw" points="${pts}" fill="none" stroke="#f0c46b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" pathLength="1"/></g></g>`};
@@ -414,7 +414,7 @@ function dataArt(hue){
     return `M${x0} ${y0}A${r1} ${r1} 0 ${l} 1 ${x1} ${y1}L${x2} ${y2}A${r0} ${r0} 0 ${l} 0 ${x3} ${y3}Z`};
   const mono='font-family="JetBrains Mono,Menlo,monospace"', T=Math.PI*2, A0=-Math.PI/2;
 
-  /* outer ring: Performance Studio, a polar heatmap (3 tracks x 40 weeks) */
+  /* outer ring: Student Assessment Dashboard, a polar heatmap (3 tracks x 40 weeks) */
   let heat="";const N=40;
   for(let t=0;t<3;t++)for(let k=0;k<N;k++){const a0=A0+k/N*T+.012,a1=A0+(k+1)/N*T-.012,v=Math.min(1,.15+rnd()*.55+(k/N)*.35);
     heat+=`<path class="pop" style="animation-delay:${(.5+k*.025+t*.08).toFixed(2)}s" d="${arc(140+t*11,149+t*11,a0,a1)}" fill="${H(85,62,v.toFixed(2))}"/>`}
@@ -445,7 +445,7 @@ function dataArt(hue){
   <rect x="-800" y="-400" width="2000" height="1300" fill="url(#b${id})"/><rect x="-800" y="-400" width="2000" height="1300" fill="url(#g${id})"/><rect x="-800" y="-400" width="2000" height="1300" fill="url(#l${id})"/>
   ${guides}<g class="spin" filter="url(#gl${id})">${heat}</g><g filter="url(#gl${id})">${tree}${dock}</g>
   <line x1="140" y1="386" x2="140" y2="430" stroke="${H(70,70,.15)}"/><line x1="260" y1="386" x2="260" y2="430" stroke="${H(70,70,.15)}"/>
-  ${key(80,`<rect x="74.5" y="386" width="11" height="11" rx="2.5" fill="${H(85,62)}"/>`,"Performance Studio","PODIUM")}
+  ${key(80,`<rect x="74.5" y="386" width="11" height="11" rx="2.5" fill="${H(85,62)}"/>`,"Assessment Dashboard","PODIUM")}
   ${key(200,`<path d="M200 398c-5-2.2-5-10 0-12c5 2.2 5 10 0 12z" fill="${H(45,74)}"/>`,"Plant Library","HERB GARDEN")}
   ${key(320,`<polygon points="${[0,1,2,3,4,5].map(i=>`${(320+6*Math.cos(Math.PI/3*i)).toFixed(1)},${(391.5+6*Math.sin(Math.PI/3*i)).toFixed(1)}`).join(" ")}" fill="none" stroke="#f0a33c" stroke-width="1.8"/>`,"Molecular Docking","ASU LAB")}</svg>`;
 }
