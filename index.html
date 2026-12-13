@@ -435,7 +435,7 @@ function dataArt(hue){
   dock+=`<circle cx="${cx}" cy="${cy}" r="22" fill="${H(60,8,.9)}" stroke="${H(70,70,.3)}"/><polygon points="${hex}" fill="none" stroke="#f0a33c" stroke-width="2.2" stroke-linejoin="round"/>`;
 
   const guides=[58,128,176].map(r=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${H(70,70,.12)}" stroke-dasharray="2 4"/>`).join("");
-  const key=(x,y,sw,title,org)=>`<g>${sw}<text x="${x+18}" y="${y+4}" font-family="Instrument Serif,Georgia,serif" font-style="italic" font-size="13.5" fill="${H(60,90)}">${title}</text><text x="${x+18}" y="${y+17}" ${mono} font-size="7.5" letter-spacing="1.1" fill="${H(40,80,.6)}">${org}</text></g>`;
+  const key=(x,sw,title,org)=>`<g>${sw}<text x="${x}" y="414" text-anchor="middle" font-family="Instrument Serif,Georgia,serif" font-style="italic" font-size="14" fill="${H(60,90)}">${title}</text><text x="${x}" y="428" text-anchor="middle" ${mono} font-size="7.5" letter-spacing="1.3" fill="${H(40,80,.6)}">${org}</text></g>`;
 
   return `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet" overflow="visible" xmlns="http://www.w3.org/2000/svg"><defs>
   <linearGradient id="b${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${H(38,13)}"/><stop offset="1" stop-color="${H(45,4)}"/></linearGradient>
@@ -444,9 +444,10 @@ function dataArt(hue){
   <filter id="gl${id}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
   <rect x="-800" y="-400" width="2000" height="1300" fill="url(#b${id})"/><rect x="-800" y="-400" width="2000" height="1300" fill="url(#g${id})"/><rect x="-800" y="-400" width="2000" height="1300" fill="url(#l${id})"/>
   ${guides}<g class="spin" filter="url(#gl${id})">${heat}</g><g filter="url(#gl${id})">${tree}${dock}</g>
-  ${key(30,392,`<rect x="30" y="384" width="11" height="11" rx="2.5" fill="${H(85,62)}"/>`,"Performance Studio","PODIUM")}
-  ${key(160,392,`<path d="M${160+5.5} 395c-5-2.2-5-10 0-12c5 2.2 5 10 0 12z" fill="${H(55,70)}"/>`,"Plant Library","HERB GARDEN")}
-  ${key(270,392,`<polygon points="${[0,1,2,3,4,5].map(i=>`${(275.5+5.5*Math.cos(Math.PI/3*i)).toFixed(1)},${(389.5+5.5*Math.sin(Math.PI/3*i)).toFixed(1)}`).join(" ")}" fill="none" stroke="#f0a33c" stroke-width="1.8"/>`,"Molecular Docking","ASU LAB")}</svg>`;
+  <line x1="140" y1="386" x2="140" y2="430" stroke="${H(70,70,.15)}"/><line x1="260" y1="386" x2="260" y2="430" stroke="${H(70,70,.15)}"/>
+  ${key(80,`<rect x="74.5" y="386" width="11" height="11" rx="2.5" fill="${H(85,62)}"/>`,"Performance Studio","PODIUM")}
+  ${key(200,`<path d="M200 398c-5-2.2-5-10 0-12c5 2.2 5 10 0 12z" fill="${H(45,74)}"/>`,"Plant Library","HERB GARDEN")}
+  ${key(320,`<polygon points="${[0,1,2,3,4,5].map(i=>`${(320+6*Math.cos(Math.PI/3*i)).toFixed(1)},${(391.5+6*Math.sin(Math.PI/3*i)).toFixed(1)}`).join(" ")}" fill="none" stroke="#f0a33c" stroke-width="1.8"/>`,"Molecular Docking","ASU LAB")}</svg>`;
 }
 
 function countUp(root){root.querySelectorAll("[data-to]").forEach(t=>{const to=+t.dataset.to,pre=t.dataset.pre||"",t0=performance.now(),d=1600;
