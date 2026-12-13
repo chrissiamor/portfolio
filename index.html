@@ -105,7 +105,7 @@ h1.title em{font-style:italic;color:hsl(var(--hue),95%,70%)}
 .frame .dot{transform-box:fill-box;transform-origin:center}
 .frame .turn{transform-box:view-box;transform-origin:196px 0;animation:turn 7s 2s ease-in-out infinite}@keyframes turn{0%,40%{transform:scaleX(1)}55%,85%{transform:scaleX(-1)}100%{transform:scaleX(1)}}.frame .paw{opacity:0;animation:paw 5s ease-in-out infinite}@keyframes paw{0%{opacity:0}8%,55%{opacity:.85}75%,100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.frame .paw{opacity:.85}.frame .turn,.frame .paw{animation:none!important}.frame .dot,.frame .bcard,.frame .pop{opacity:1;animation:none!important}.frame .bbar,.frame .scan{transform:none;animation:none!important}.frame .float,.frame .hb,.frame .spin,.frame .atp,.frame .ring{animation:none!important}.frame .dock{opacity:1;animation:none!important}.frame .draw{stroke-dashoffset:0;animation:none!important}}
-.frame::after,.art::after{content:"";position:absolute;inset:12px;border:1px solid rgba(243,238,229,.16);border-radius:3px;pointer-events:none}
+.frame::after,.art::after{content:"";position:absolute;inset:12px;border:1px solid rgba(243,238,229,.16);border-radius:3px;pointer-events:none}.art:has(.ph)::after{display:none}
 .frame .cap{z-index:1;position:absolute;left:0;right:0;bottom:0;padding:18px;display:flex;justify-content:space-between;align-items:flex-end;
   background:linear-gradient(transparent,rgba(0,0,0,.65));font:500 10px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase}
 .frame .cap b{display:block;font:italic 400 22px/1.1 var(--serif);letter-spacing:0;text-transform:none;margin-top:2px}
@@ -168,6 +168,8 @@ h1.title em{font-style:italic;color:hsl(var(--hue),95%,70%)}
 
 .art svg{position:absolute;inset:0;width:100%;height:100%;transition:transform 1.2s var(--out),filter .6s}
 .card:hover .art svg{transform:scale(1.06)}
+.art .ph{position:absolute;inset:0}.art .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--out)}.art .ph img.fit{object-fit:contain;padding:14px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}.card:hover .art .ph img{transform:scale(1.06)}
+
 .art .ov{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-between;padding:16px;background:linear-gradient(transparent 50%,rgba(0,0,0,.6));opacity:0;transition:.5s var(--out)}
 .card:hover .ov{opacity:1}
 .ov span{font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:8px 10px;background:var(--paper);color:var(--ink);border-radius:99px}
@@ -315,14 +317,14 @@ const STORY = {
       notes:[["Researcher","Dr. Klein-Seetharaman Lab at ASU"],["President","Pre-Health Integrative Medicine Club at ASU"],["Court Appointed Special Advocate","Voices for Children"]], hue:48, art:"H", visual:"research", cap:"", btn:"Explore the research", mail:true, works:["Mitochondria Poster","Mitochondria Paper"] }
   ],
   works: [
-    { title:"Mitochondria Poster", type:"Research", year:"", art:"M", hue:95, size:"big", role:"Researcher", desc:"A research poster on mitochondria, presenting the question, the method and what the data showed.", link:"" },
+    { title:"Mitochondria Poster", img:"img/mitochondria-poster.jpg", pos:"50% 0%", type:"Research", year:"", art:"M", hue:95, size:"big", role:"Researcher", desc:"A research poster on mitochondria, presenting the question, the method and what the data showed.", link:"" },
     { title:"Restitution for American Slavery", type:"Writing", year:"", art:"R", hue:28, role:"Co-author with Scholz", desc:"A co-authored publication making the case for restitution for American slavery.", link:"" },
-    { title:"Law-cite-buster", type:"Code", year:"", art:"L", hue:200, role:"Design & code", desc:"A live web tool for checking and busting legal citations.", link:"https://chrissiamor.github.io/law-cite-buster/" },
+    { title:"Law-cite-buster", img:"img/law-cite-buster.jpg", pos:"0% 0%", type:"Code", year:"", art:"L", hue:200, role:"Design & code", desc:"A live web tool for checking and busting legal citations.", link:"https://chrissiamor.github.io/law-cite-buster/" },
     { title:"Student Assessment Intelligent Dashboard", type:"Data", year:"", art:"D", hue:150, size:"big", role:"Creator · Podium Education", desc:"An intelligent dashboard that helps Podium Education see student assessment results clearly, and act on them.", link:"" },
     { title:"Mitochondria Paper", type:"Research", year:"", art:"m", hue:95, role:"Author", desc:"A paper on mitochondria, drafted for XPRIZE.", link:"" },
-    { title:"Posey", type:"Interactive", year:"", art:"P", hue:14, role:"Creator", desc:"A molecular visualizer. Open it to explore.", link:"https://claude.ai/artifact/8Y4uKrb41Zr2U7qk5iXLoK" },
-    { title:"The Book", type:"Writing", year:"", art:"B", hue:28, role:"Author", desc:"A published book, available on Amazon.", link:"https://a.co/d/0bhf6EMQ" },
-    { title:"Miracle Herb Garden", type:"Data", year:"", art:"H", hue:150, role:"Creator", desc:"An herb and plant library and apothecary store: my own live site at miracleherbgarden.com.", link:"https://miracleherbgarden.com" },
+    { title:"Posey", img:"img/posey.jpg", pos:"12% 50%", type:"Interactive", year:"", art:"P", hue:14, role:"Creator", desc:"A molecular visualizer. Open it to explore.", link:"https://claude.ai/artifact/8Y4uKrb41Zr2U7qk5iXLoK" },
+    { title:"The Book", img:"img/reparations-handbook.jpg", fit:"contain", type:"Writing", year:"", art:"B", hue:28, role:"Author", desc:"A published book, available on Amazon.", link:"https://a.co/d/0bhf6EMQ" },
+    { title:"Miracle Herb Garden", img:"img/miracle-herb-garden.jpg", pos:"30% 50%", type:"Data", year:"", art:"H", hue:150, role:"Creator", desc:"An herb and plant library and apothecary store: my own live site at miracleherbgarden.com.", link:"https://miracleherbgarden.com" },
     { title:"Developer App", type:"Product", year:"", art:"A", hue:250, role:"Builder", desc:"A developer app, designed and built end to end.", link:"" }
   ]
 };
@@ -671,15 +673,16 @@ $("#play").onclick=e=>{e.stopPropagation();setPlay(!playing)};
 /* reel -------------------------------------------------------------- */
 const types=["All",...new Set(STORY.works.map(w=>w.type))];
 $("#filters").innerHTML=types.map((t,i)=>`<button class="${i?"":"on"}" data-f="${t}">${t}</button>`).join("");
+const pic=(w,lb)=>w.img?`<div class="ph" style="background:radial-gradient(120% 90% at 50% 30%,hsl(${w.hue},45%,22%),hsl(${w.hue},40%,7%))"><img src="${w.img}" alt="${w.title}" loading="lazy" class="${w.fit==="contain"||lb?"fit":""}" style="object-position:${w.pos||"50% 50%"}"></div>`:art(w.art,w.hue,w.title);
 $("#grid").innerHTML=STORY.works.map((w,i)=>`<article class="card ${w.size||""}" data-i="${i}" data-type="${w.type}">
-  <div class="art">${art(w.art,w.hue,w.title)}<div class="ov"><span>${w.type}</span><span>Open ↗</span></div></div>
+  <div class="art">${pic(w)}<div class="ov"><span>${w.type}</span><span>Open ↗</span></div></div>
   <div class="meta"><h3>${w.title}</h3><small>${w.year||w.type}</small></div></article>`).join("");
 function applyFilter(f,only){document.querySelectorAll("#filters button").forEach(b=>b.classList.toggle("on",b.dataset.f===f&&!only));
   let k=0;document.querySelectorAll(".card").forEach(c=>{const w=STORY.works[c.dataset.i];const vis=only?only.includes(w.title):(f==="All"||w.type===f);
     c.classList.toggle("out",!vis);c.classList.remove("show");if(vis)setTimeout(()=>c.classList.add("show"),80+k++*70)})}
 $("#filters").onclick=e=>{const b=e.target.closest("button");if(b)applyFilter(b.dataset.f)};
 $("#grid").onclick=e=>{const c=e.target.closest(".card");if(!c)return;const w=STORY.works[c.dataset.i];
-  $("#lbIn").innerHTML=`<div class="art">${art(w.art,w.hue,w.title)}</div><div><div class="eyebrow" style="color:hsl(${w.hue},95%,66%)"><span>${w.type}</span><i></i><span>${w.year||w.role}</span></div>
+  $("#lbIn").innerHTML=`<div class="art">${pic(w,1)}</div><div><div class="eyebrow" style="color:hsl(${w.hue},95%,66%)"><span>${w.type}</span><i></i><span>${w.year||w.role}</span></div>
   <h3>${w.title}</h3><p>${w.desc}</p><dl><dt>Role</dt><dd>${w.role}</dd>${w.year?`<dt>Year</dt><dd>${w.year}</dd>`:""}<dt>Medium</dt><dd>${w.type}</dd></dl>
   ${w.link?`<a class="cta" style="text-decoration:none;color:inherit" href="${w.link}" target="_blank">View project ↗</a>`:""}</div>`;$("#lb").classList.add("open")};
 $("#x").onclick=()=>$("#lb").classList.remove("open");$("#lb").onclick=e=>{if(e.target.id==="lb")$("#lb").classList.remove("open")};
