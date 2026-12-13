@@ -84,6 +84,10 @@ h1.title em{font-style:italic;color:hsl(var(--hue),95%,70%)}
 .frame:hover{transform:perspective(1200px) rotateY(0) rotateX(0) scale(1.01)}
 .frame svg{position:absolute;inset:0;width:100%;height:100%;transform:scale(1.08);transition:transform 6s linear}
 .in .frame svg{transform:scale(1)}
+.frame .dot{opacity:0}.in .frame .dot{animation:dotIn .5s var(--out) forwards}
+@keyframes dotIn{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+.frame .dot{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:reduce){.frame .dot{opacity:1;animation:none!important}}
 .frame::after,.art::after{content:"";position:absolute;inset:12px;border:1px solid rgba(243,238,229,.16);border-radius:3px;pointer-events:none}
 .frame .cap{z-index:1;position:absolute;left:0;right:0;bottom:0;padding:18px;display:flex;justify-content:space-between;align-items:flex-end;
   background:linear-gradient(transparent,rgba(0,0,0,.65));font:500 10px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase}
@@ -236,7 +240,7 @@ h1.title em{font-style:italic;color:hsl(var(--hue),95%,70%)}
       <div class="counter" id="counter"></div>
     </div>
   </div>
-  <div class="hint" id="hint"><kbd>←</kbd><kbd>→</kbd> scenes &nbsp;·&nbsp; <kbd>space</kbd> play</div>
+  <div class="hint" id="hint"><kbd>←</kbd><kbd>→</kbd> &nbsp;·&nbsp; <kbd>space</kbd> play</div>
 
   <div class="lb" id="lb"><button class="x" id="x">Close ✕</button><div class="lb-in" id="lbIn"></div></div>
 
@@ -258,7 +262,7 @@ h1.title em{font-style:italic;color:hsl(var(--hue),95%,70%)}
    ================================================================ */
 const STORY = {
   name: "Chrissi Powell",
-  tagline: "practical solutions for an easier life and more beautiful future",
+  tagline: "practical solutions for an easier life",
   introTitle: "Practical solutions for an easy life and beautiful future",
   introSub: "Leadership · Code\u00a0|\u00a0AI · Data\u00a0Analysis · Author\u00a0|\u00a0Creator · Horizon",
   reelLede: "Research, writing, code and data: everything worth showing. Filter by medium, click to open.",
@@ -277,8 +281,8 @@ const STORY = {
   ],
   acts: [
     { year:"Leadership | Systems Building", short:"Leadership", ghost:"Leadership", title:"Mission <em>driven</em>", role:"Program Development · Leadership", where:"",
-      story:"Building programs and leading the people who run them: the <b>Truth\u2011Telling Project</b>, grassroots campaigns, <b>Podium Education</b>, and my own ventures as an entrepreneur.",
-      notes:[["Entrepreneur\u00a0/ Consultant","Various Businesses"],["Team Lead Coordinator","Podium Education"],["Lead Director","Grassroots Campaigns, San Diego"]], hue:330, art:"L", works:[] },
+      story:"Helping companies stay rooted in their mission through intentional programming, workflow automation, and internal tool development.",
+      notes:[["Team Lead Coordinator","Podium Education, Online"],["Consultant & Entrepreneur","Various Companies, USA"],["Lead Director","Grassroots Campaigns, San Diego"]], hue:330, art:"L", visual:"lead", cap:"", works:[] },
     { year:"Code | AI", ghost:"Code", title:"Practical <em>Solutions</em>", role:"Designer · Developer · Systems Thinker", where:"",
       story:"Designing <b>tools that make life easier</b>. Building AI-assisted workflows. <b>Having a bit of fun</b> along the way.",
       notes:[["Python\u00a0/ Pyodide\u00a0/ Cloudflare","Law-Cite-Buster"],["ChatGPT\u00a0/ Notion\u00a0/ Tableau\u00a0/ Slack Workflow\u00a0Automation","Podium Education"],["Claude\u2011Code","Posey"]], hue:200, art:"C", sub:"Ai", cap:"", btn:"Take a look", cols:"minmax(0,.9fr) minmax(0,1.45fr) minmax(0,.75fr)", mcols:"minmax(0,.8fr) minmax(0,1.4fr) minmax(0,.8fr)", works:["Law-cite-buster","Developer App","Posey"] },
@@ -314,6 +318,29 @@ let cur=0, playing=false, timer=null, raf=null, t0=0, mode="story";
 const DUR=7000;
 
 /* monogram title-card art ------------------------------------------ */
+/* leadership totals visual ------------------------------------------ */
+function leadArt(hue){
+  const H=(s,l,a=1)=>`hsla(${hue},${s}%,${l}%,${a})`, id="ld"+hue;
+  let dots="";for(let k=0;k<83;k++){const c=k%12,r=Math.floor(k/12);dots+=`<circle class="dot" style="animation-delay:${(.5+k*.018).toFixed(2)}s" cx="${178+c*15.5}" cy="${90+r*15.5}" r="4.2" fill="${H(90,72)}"/>`}
+  const num=(x,y,size,to,pre="",anchor="start")=>`<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="Instrument Serif,Georgia,serif" font-style="italic" font-size="${size}" fill="url(#t${id})" data-to="${to}" data-pre="${pre}">${pre}${to.toLocaleString("en-US")}</text>`;
+  const lab=(x,y,t,anchor="start")=>`<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="JetBrains Mono,Menlo,monospace" font-size="11" letter-spacing="1.6" fill="${H(40,82,.75)}">${t}</text>`;
+  return `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet" overflow="visible" xmlns="http://www.w3.org/2000/svg"><defs>
+  <linearGradient id="b${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${H(38,15)}"/><stop offset="1" stop-color="${H(45,5)}"/></linearGradient>
+  <radialGradient id="g${id}" gradientUnits="userSpaceOnUse" cx="290" cy="150" r="420"><stop offset="0" stop-color="${H(95,60,.45)}"/><stop offset="1" stop-color="${H(95,50,0)}"/></radialGradient>
+  <linearGradient id="t${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${H(90,88)}"/><stop offset="1" stop-color="${H(80,62)}"/></linearGradient>
+  <pattern id="l${id}" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#fff" opacity=".035"/></pattern></defs>
+  <rect x="-800" y="-400" width="2000" height="1300" fill="url(#b${id})"/><rect x="-800" y="-400" width="2000" height="1300" fill="url(#g${id})"/><rect x="-800" y="-400" width="2000" height="1300" fill="url(#l${id})"/>
+  ${lab(40,58,"SELECTED LEADERSHIP TOTALS")}
+  ${num(40,150,84,83)}${lab(40,176,"STAFF LED")}${dots}
+  <line x1="40" y1="204" x2="360" y2="204" stroke="${H(80,85,.22)}"/>
+  ${num(40,268,62,286715,"$")}${lab(40,294,"RAISED FOR NONPROFITS")}
+  <line x1="40" y1="320" x2="360" y2="320" stroke="${H(80,85,.22)}"/>
+  ${num(40,382,56,70500)}${lab(40,408,"EVALUATIONS COMPLETED")}
+  ${num(360,382,40,3162,"","end")}${lab(360,408,"STUDENTS","end")}</svg>`;
+}
+function countUp(root){root.querySelectorAll("[data-to]").forEach(t=>{const to=+t.dataset.to,pre=t.dataset.pre||"",t0=performance.now(),d=1600;
+  const step=n=>{const p=Math.min(1,(n-t0)/d),e=1-Math.pow(1-p,3);t.textContent=pre+Math.round(to*e).toLocaleString("en-US");if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
+
 function art(mark,hue,seed,sub){
   const H=(s,l,a=1)=>`hsla(${hue},${s}%,${l}%,${a})`, id="a"+hue+(seed||"").replace(/\W/g,"");
   return `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet" overflow="visible" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -343,7 +370,7 @@ function sceneHTML(a,i){
       ${a.cta?`<a class="cta fade" style="transition-delay:.7s;text-decoration:none;color:inherit" href="${a.cta.href}" target="_blank">${a.cta.label}${ARROW}</a>`:""}
       ${a.langs?`<div class="cta fade langs" style="transition-delay:.75s">${a.langs.join('<i>|</i>')}</div>`:`<button class="cta fade" style="transition-delay:.75s${a.cta?";margin-left:8px":""}" data-jump="${i}">${a.btn||(hasW?"See this work":"See all the work")}${ARROW}</button>`}
     </div>
-    <div class="frame">${art(a.art,a.hue,a.year,a.sub)}<div class="cap"><div><b>${a.cap!==undefined?a.cap:(hasW?a.works[0]:a.where)}</b></div><div>${a.year}</div></div><div class="clip"></div></div>
+    <div class="frame">${a.visual==="lead"?leadArt(a.hue):art(a.art,a.hue,a.year,a.sub)}<div class="cap"><div><b>${a.cap!==undefined?a.cap:(hasW?a.works[0]:a.where)}</b></div><div>${a.year}</div></div><div class="clip"></div></div>
   </div>`;
 }
 const sv=$("#storyView");
@@ -361,6 +388,7 @@ function show(i,dir=1){
   $("#counter").innerHTML=`<b>${String(i+1).padStart(2,"0")}</b> / ${String(N).padStart(2,"0")}`;
   $("#nowName").textContent=A[i].year;$("#nowCount").textContent=`${String(i+1).padStart(2,"0")} / ${String(N).padStart(2,"0")} · swipe`;
   el.querySelector("[data-jump]")?.addEventListener("click",e=>{e.stopPropagation();const w=A[i].works;setMode("reel",w&&w.length?w:null)});
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setTimeout(()=>countUp(el),400);
   if(playing)restartClock();
 }
 
