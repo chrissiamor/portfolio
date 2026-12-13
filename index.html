@@ -252,7 +252,7 @@ h1.title em{font-style:italic;color:hsl(var(--hue),95%,70%)}
 
   <section class="view reel hide" id="reelView">
     <div class="reel-head">
-      <div><h2>Selected <em>works</em></h2><p id="reelLede"></p></div>
+      <div><h2>Selected <em>works</em></h2></div>
       <div class="filters" id="filters"></div>
     </div>
     <div class="grid" id="grid"></div>
@@ -289,7 +289,6 @@ const STORY = {
   tagline: "practical solutions for an easier life",
   introTitle: "Practical solutions for an easy life and beautiful future",
   introSub: "Leadership · Builder · Data\u00a0Analyst · Author\u00a0|\u00a0Creator · Horizon",
-  reelLede: "Research, writing, code and data: everything worth showing. Filter by medium, click to open.",
   /* Community service, kept aside for a future About section (not shown) */
   about: { year:"Community", ghost:"Community", title:"Life is about <em>life</em>", role:"Advocate · Mentor", where:"",
       story:"Speaking up for children as a <b>Court Appointed Special Advocate</b>, advocating for human rights, bringing future healers together in the <b>Pre-Health Integrative Medicine Club at ASU</b>, and mentoring a future generation of leaders.",
@@ -737,7 +736,7 @@ sv.addEventListener("touchend",e=>{if(tx===null)return;const d=e.changedTouches[
 
 /* intro ------------------------------------------------------------- */
 $("#who").innerHTML=STORY.name+`<span class="tag"> — ${STORY.tagline}</span>`;
-$("#introPre").textContent=STORY.name;$("#introTitle").textContent=STORY.introTitle;$("#reelLede").textContent=STORY.reelLede;
+$("#introPre").textContent=STORY.name;$("#introTitle").textContent=STORY.introTitle;
 $("#play").innerHTML=ICON.play;
 {const fs=$("#fs"),framed=window.self!==window.top,de=document.documentElement;
   if(!framed){const req=de.requestFullscreen||de.webkitRequestFullscreen;
