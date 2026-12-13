@@ -255,7 +255,6 @@ h1.title em{font-style:italic;color:hsl(var(--hue),95%,70%)}
       <div class="counter" id="counter"></div>
     </div>
   </div>
-  <div class="hint" id="hint"><kbd>←</kbd><kbd>→</kbd></div>
 
   <div class="lb" id="lb"><button class="x" id="x">Close ✕</button><div class="lb-in" id="lbIn"></div></div>
 
@@ -541,7 +540,7 @@ $("#x").onclick=()=>$("#lb").classList.remove("open");$("#lb").onclick=e=>{if(e.
 
 function setMode(m,only){mode=m;document.querySelectorAll(".modes button").forEach(b=>b.classList.toggle("on",b.dataset.mode===m));
   $("#storyView").classList.toggle("hide",m!=="story");$("#reelView").classList.toggle("hide",m!=="reel");
-  $("#scrub").style.opacity=$("#hint").style.opacity=m==="story"?1:0;$("#scrub").style.pointerEvents=m==="story"?"auto":"none";
+  $("#scrub").style.opacity=m==="story"?1:0;$("#scrub").style.pointerEvents=m==="story"?"auto":"none";
   if(m==="reel"){setPlay(false);$("#reelView").scrollTop=0;applyFilter("All",only)}}
 document.querySelector(".modes").onclick=e=>{const b=e.target.closest("button");if(b)setMode(b.dataset.mode)};
 
