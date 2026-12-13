@@ -262,7 +262,6 @@ h1.title em{font-style:italic;color:hsl(var(--hue),95%,70%)}
     <div>
       <div class="pre" id="introPre"></div>
       <h2 id="introTitle"></h2>
-      <div class="sub" id="introSub"></div>
       <button class="begin" id="begin">▶&nbsp; Encantada</button>
     </div>
     <div class="count" id="countHint">CLICK ANYWHERE · OR PRESS ENTER</div>
@@ -559,7 +558,7 @@ sv.addEventListener("touchend",e=>{if(tx===null)return;const d=e.changedTouches[
 
 /* intro ------------------------------------------------------------- */
 $("#who").innerHTML=STORY.name+`<span class="tag"> — ${STORY.tagline}</span>`;
-$("#introPre").textContent=STORY.name;$("#introTitle").textContent=STORY.introTitle;$("#introSub").textContent=STORY.introSub;$("#reelLede").textContent=STORY.reelLede;
+$("#introPre").textContent=STORY.name;$("#introTitle").textContent=STORY.introTitle;$("#reelLede").textContent=STORY.reelLede;
 $("#play").innerHTML=ICON.play;
 {const fs=$("#fs"),framed=window.self!==window.top,de=document.documentElement;
   if(!framed){const req=de.requestFullscreen||de.webkitRequestFullscreen;
