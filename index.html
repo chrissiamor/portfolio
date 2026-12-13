@@ -276,7 +276,7 @@ const STORY = {
   name: "Chrissi Powell",
   tagline: "practical solutions for an easier life",
   introTitle: "Practical solutions for an easy life and beautiful future",
-  introSub: "Leadership · Builder · Data\u00a0Analysis · Author\u00a0|\u00a0Creator · Horizon",
+  introSub: "Leadership · Builder · Data\u00a0Analyst · Author\u00a0|\u00a0Creator · Horizon",
   reelLede: "Research, writing, code and data: everything worth showing. Filter by medium, click to open.",
   /* Community service, kept aside for a future About section (not shown) */
   about: { year:"Community", ghost:"Community", title:"Life is about <em>life</em>", role:"Advocate · Mentor", where:"",
@@ -298,9 +298,9 @@ const STORY = {
     { year:"Builder", ghost:"Builder", title:"Practical <em>Solutions</em>", role:"Systems Thinker · Designer · Developer · Prompt Engineer", where:"",
       story:"Designing <b>tools that make life easier</b>. Building with AI. <b>Having a bit of fun</b> along the way.",
       notes:[["Python\u00a0/ Pyodide\u00a0/ Cloudflare\u00a0/\u00a0Claude","Law-Cite-Buster"],["ChatGPT\u00a0/ Notion\u00a0/ Tableau\u00a0/ Slack Workflow\u00a0Automation","Podium Education"],["Claude\u2011Code","Posey"]], hue:200, art:"C", visual:"builds", tag:"Projects", cap:"", btn:"Selected Projects", cols:"minmax(0,1.12fr) minmax(0,1.23fr) minmax(0,.75fr)", mcols:"minmax(0,1.2fr) minmax(0,1.5fr) minmax(0,.9fr)", tight:true, works:["Law-cite-buster","Student Assessment Intelligent Dashboard","Posey"] },
-    { year:"Data Analysis", ghost:"Data", title:"The <em>analyst</em>", role:"Data & dashboards", where:"Podium Education · Miracle Herb Garden",
-      story:"Learning to listen to data. An intelligent dashboard that helps educators <b>see how students are really doing</b>, and <b>Miracle Herb Garden</b>, my herb and plant library and apothecary store.",
-      notes:[["1","intelligent dashboard"],["1","plant library & apothecary"],["SQL","+ Python"]], hue:150, art:"D", works:["Student Assessment Intelligent Dashboard","Miracle Herb Garden"] },
+    { year:"Data Analyst", ghost:"Data", title:"Data <em>curious</em>", role:"Data Collection · Data Cleaning · Data Visuals", where:"",
+      story:"Exploring and collecting data, creating intelligent and interactive data visuals that allow stakeholders to understand and engage.",
+      notes:[["Team Lead Performance Studio","Podium Education"],["Plant Library","Miracle Herb Garden"],["Molecular Docking","Dr. Klein-Seetharaman Lab at ASU"]], hue:150, art:"D", visual:"data", cap:"", works:["Student Assessment Intelligent Dashboard","Miracle Herb Garden"] },
     { year:"Author | Creator", ghost:"Author", title:"Reading, Exploring, <em>Creating</em>", role:"Books · Words · Online Content", where:"",
       story:"Reading to <b>expand the imagination</b>. Creating an easy, just, and playful world. <b>Join me</b> in the web.",
       notes:[["Mama Pup","Adventure Dog Walks"],["Creator","The Reparations Handbook"],["Co-author","2 Publications"]], hue:28, art:"A", sub:"c", cap:"", btn:"Check it out", works:["The Book","Restitution for American Slavery"] },
@@ -404,6 +404,43 @@ function buildArt(hue){
   ${lcb(30,32)}${dsh(130,168)}${pos(36,300)}</svg>`;
 }
 
+/* data: one panel per piece of work, each drawn as its own kind of chart -- */
+function dataArt(hue){
+  const H=(s,l,a=1)=>`hsla(${hue},${s}%,${l}%,${a})`, id="dt"+hue;
+  let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+  const mono='font-family="JetBrains Mono,Menlo,monospace"';
+  const panel=(y,h,title,org,body,i)=>`<g class="bcard" style="animation-delay:${.35+i*.22}s"><g class="float${i?" f"+(i+1):""}">
+    <rect x="28" y="${y}" width="344" height="${h}" rx="9" fill="${H(40,6,.55)}" stroke="${H(70,70,.22)}"/>
+    <text x="46" y="${y+26}" font-family="Instrument Serif,Georgia,serif" font-style="italic" font-size="21" fill="${H(70,88)}">${title}</text>
+    <text x="354" y="${y+25}" text-anchor="end" ${mono} font-size="8.5" letter-spacing="1.3" fill="${H(40,80,.6)}">${org}</text>${body}</g></g>`;
+
+  /* Performance Studio: a heatmap of team-lead performance across weeks */
+  let heat="";for(let r=0;r<4;r++)for(let c=0;c<16;c++){const v=Math.min(1,.18+rnd()*.6+c*.025);
+    heat+=`<rect class="pop" style="animation-delay:${(.7+(r*16+c)*.012).toFixed(2)}s" x="${46+c*19.4}" y="${70+r*15}" width="16" height="12" rx="2.5" fill="${H(80,62,v.toFixed(2))}"/>`}
+
+  /* Plant Library: a small taxonomy tree, family to genus to plant */
+  const leaf=(x,y,d)=>`<g class="pop" style="animation-delay:${d}s"><path d="M${x} ${y+7}c-7-3-7-12 0-15c7 3 7 12 0 15z" fill="${H(70,64)}"/><line x1="${x}" y1="${y+7}" x2="${x}" y2="${y-6}" stroke="${H(50,20)}" stroke-width="1"/></g>`;
+  const tx=[[110,206],[200,206],[290,206]];let tree=`<circle cx="200" cy="176" r="4.5" fill="${H(70,80)}"/>`;
+  tx.forEach(([x,y],i)=>{tree+=`<path class="draw" d="M200 180C200 192 ${x} 188 ${x} ${y-4}" fill="none" stroke="${H(60,70,.7)}" stroke-width="1.4" pathLength="1" style="animation-delay:${1+i*.1}s"/><circle cx="${x}" cy="${y}" r="3.5" fill="${H(70,76)}"/>`;
+    [-30,0,30].forEach((dx,j)=>{const lx=x+dx,ly=y+30;tree+=`<path class="draw" d="M${x} ${y+3}L${lx} ${ly-10}" fill="none" stroke="${H(60,70,.5)}" stroke-width="1.1" pathLength="1" style="animation-delay:${1.25+i*.1+j*.05}s"/>${leaf(lx,ly,(1.5+i*.12+j*.06).toFixed(2))}`})});
+
+  /* Molecular Docking: ranked binding scores as a lollipop chart */
+  let dock="";const sc=[.95,.86,.8,.71,.64,.55,.47,.4];
+  sc.forEach((v,j)=>{const x=54+j*39,base=388,hgt=Math.round(v*58);
+    dock+=`<line class="bbar" style="animation-delay:${(1+j*.07).toFixed(2)}s" x1="${x}" y1="${base}" x2="${x}" y2="${base-hgt}" stroke="${H(60,70,.55)}" stroke-width="2"/>
+    <circle class="pop" style="animation-delay:${(1.3+j*.07).toFixed(2)}s" cx="${x}" cy="${base-hgt}" r="${j?5:7}" fill="${j?H(70,66):"#f0a33c"}"/>`});
+  dock+=`<line x1="44" y1="388" x2="356" y2="388" stroke="${H(70,70,.25)}"/><text x="354" y="402" text-anchor="end" ${mono} font-size="8" letter-spacing="1.2" fill="${H(40,80,.5)}">BEST POSE FIRST</text>`;
+
+  return `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet" overflow="visible" xmlns="http://www.w3.org/2000/svg"><defs>
+  <linearGradient id="b${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${H(38,15)}"/><stop offset="1" stop-color="${H(45,5)}"/></linearGradient>
+  <radialGradient id="g${id}" gradientUnits="userSpaceOnUse" cx="290" cy="150" r="420"><stop offset="0" stop-color="${H(95,60,.45)}"/><stop offset="1" stop-color="${H(95,50,0)}"/></radialGradient>
+  <pattern id="l${id}" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#fff" opacity=".035"/></pattern></defs>
+  <rect x="-800" y="-400" width="2000" height="1300" fill="url(#b${id})"/><rect x="-800" y="-400" width="2000" height="1300" fill="url(#g${id})"/><rect x="-800" y="-400" width="2000" height="1300" fill="url(#l${id})"/>
+  ${panel(28,112,"Performance Studio","PODIUM EDUCATION",heat,0)}
+  ${panel(150,104,"Plant Library","MIRACLE HERB GARDEN",tree,1)}
+  ${panel(264,148,"Molecular Docking","KLEIN-SEETHARAMAN LAB",dock,2)}</svg>`;
+}
+
 function countUp(root){root.querySelectorAll("[data-to]").forEach(t=>{const to=+t.dataset.to,pre=t.dataset.pre||"",t0=performance.now(),d=1600;
   const step=n=>{const p=Math.min(1,(n-t0)/d),e=1-Math.pow(1-p,3);t.textContent=pre+Math.round(to*e).toLocaleString("en-US");if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
 
@@ -436,7 +473,7 @@ function sceneHTML(a,i){
       ${a.cta?`<a class="cta fade" style="transition-delay:.7s;text-decoration:none;color:inherit" href="${a.cta.href}" target="_blank">${a.cta.label}${ARROW}</a>`:""}
       ${a.langs?`<div class="cta fade langs" style="transition-delay:.75s">${a.langs.join('<i>|</i>')}</div>`:`<button class="cta fade" style="transition-delay:.75s${a.cta?";margin-left:8px":""}" data-jump="${i}">${a.btn||(hasW?"See this work":"See all the work")}${ARROW}</button>`}
     </div>
-    <div class="frame">${a.visual==="lead"?leadArt(a.hue):a.visual==="builds"?buildArt(a.hue):art(a.art,a.hue,a.year,a.sub)}<div class="cap"><div><b>${a.cap!==undefined?a.cap:(hasW?a.works[0]:a.where)}</b></div><div>${a.tag||a.year}</div></div><div class="clip"></div></div>
+    <div class="frame">${a.visual==="lead"?leadArt(a.hue):a.visual==="builds"?buildArt(a.hue):a.visual==="data"?dataArt(a.hue):art(a.art,a.hue,a.year,a.sub)}<div class="cap"><div><b>${a.cap!==undefined?a.cap:(hasW?a.works[0]:a.where)}</b></div><div>${a.tag||a.year}</div></div><div class="clip"></div></div>
   </div>`;
 }
 const sv=$("#storyView");
