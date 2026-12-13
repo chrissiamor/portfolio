@@ -174,7 +174,7 @@ h1.title em{font-style:italic;color:hsl(var(--hue),95%,70%)}
 .card:hover .ov{opacity:1}
 .ov span{font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:8px 10px;background:var(--paper);color:var(--ink);border-radius:99px}
 .meta{display:flex;justify-content:space-between;gap:12px;padding:12px 2px 0;align-items:baseline}
-.meta h3{font:400 clamp(20px,1.8vw,26px)/1.1 var(--serif)}
+.meta h3{font:400 clamp(20px,1.8vw,26px)/1.1 var(--serif)}.meta h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .meta small{font:500 10px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
 
 /* ---------- lightbox ---------- */
@@ -294,7 +294,7 @@ const STORY = {
   retired: [
     { year:"Science", ghost:"Science", title:"The <em>scientist</em>", role:"Researcher", where:"Neuroscience & biochemistry",
       story:"The questions get smaller and deeper, down to the <b>mitochondria</b>. A research poster, and a paper drafted for XPRIZE.",
-      notes:[["1","research poster"],["1","XPRIZE paper"],["μm","scale of focus"]], hue:95, art:"S", works:["Mitochondria Poster","Mitochondria Paper"] },
+      notes:[["1","research poster"],["1","XPRIZE paper"],["μm","scale of focus"]], hue:95, art:"S", works:["Mitochondria Poster","Reserve Energy: A quantitative thermodynamic measure of intrinsic capacity and its application to healthspan improvement using synergistic hormetic interventions in humans"] },
     { year:"Now", ghost:"Now", title:"Writing the <em>next</em> scene", role:"Open to what's next", where:"Research · Data · Writing",
       story:"Building practical solutions for a more beautiful future. <b>The best scene hasn't been written yet.</b> Maybe we write it together.",
       notes:[["9","works so far"],["4","disciplines"],["→","your move"]], hue:14, art:"N", works:[], cta:{label:"Start a conversation", href:"mailto:hello@example.com"} }
@@ -314,15 +314,15 @@ const STORY = {
       notes:[["Creator","Adventure Dog Walks"],["Author","The Reparations Handbook"],["Co-Author","2 Peer-Reviewed Publications"]], hue:28, visual:"author", cap:"", btn:"Take a look", works:["The Reparations Handbook","Restitution for American Slavery"] },
     { year:"Horizon", ghost:"Horizon", title:"Chrissi <em>Powell</em>", role:"About me", where:"",
       story:"I am an honors undergraduate <b>plant and healthspan researcher</b>, studying <b>developmental biology</b> and <b>computational neuroscience</b> at Arizona State University. I'm always looking to work on <b>meaningful projects</b>, and am open to interdisciplinary collaborations.",
-      notes:[["Researcher","Dr. Klein-Seetharaman Lab at ASU"],["President","Pre-Health Integrative Medicine Club at ASU"],["Court Appointed Special Advocate","Voices for Children"]], hue:48, art:"H", visual:"research", cap:"", btn:"Explore the research", mail:true, works:["Mitochondria Poster","Mitochondria Paper"] }
+      notes:[["Researcher","Dr. Klein-Seetharaman Lab at ASU"],["President","Pre-Health Integrative Medicine Club at ASU"],["Court Appointed Special Advocate","Voices for Children"]], hue:48, art:"H", visual:"research", cap:"", btn:"Explore the research", mail:true, works:["Mitochondria Poster","Reserve Energy: A quantitative thermodynamic measure of intrinsic capacity and its application to healthspan improvement using synergistic hormetic interventions in humans"] }
   ],
   works: [
     { title:"Law-cite-buster", img:"img/law-cite-buster.jpg", pos:"0% 0%", type:"Code", year:"", art:"L", hue:200, role:"Design & code", desc:"A live web tool for checking and busting legal citations.", link:"https://chrissiamor.github.io/law-cite-buster/" },
     { title:"Miracle Herb Garden", img:"img/miracle-herb-garden.jpg", pos:"30% 50%", type:"Data", year:"", art:"H", hue:150, role:"Creator", desc:"An herb and plant library and apothecary store: my own live site at miracleherbgarden.com.", link:"https://miracleherbgarden.com" },
-    { title:"Mitochondria Paper", type:"Research", year:"", art:"m", hue:95, role:"Author", desc:"A paper on mitochondria, drafted for XPRIZE.", link:"" },
     { title:"Mitochondria Poster", img:"img/mitochondria-poster.jpg", pos:"50% 0%", type:"Research", year:"", art:"M", hue:95, size:"big", role:"Researcher", desc:"A research poster on mitochondria, presenting the question, the method and what the data showed.", link:"" },
     { title:"Posey", img:"img/posey.jpg", pos:"12% 50%", type:"Interactive", year:"", art:"P", hue:14, role:"Creator", desc:"A molecular visualizer. Open it to explore.", link:"https://claude.ai/artifact/8Y4uKrb41Zr2U7qk5iXLoK" },
     { title:"The Reparations Handbook", img:"img/reparations-handbook.jpg", pos:"50% 50%", type:"Writing", year:"", art:"B", hue:28, role:"Author", desc:"A published book, available on Amazon.", link:"https://a.co/d/0bhf6EMQ" },
+    { title:"Reserve Energy: A quantitative thermodynamic measure of intrinsic capacity and its application to healthspan improvement using synergistic hormetic interventions in humans", img:"img/reserve-energy-paper.jpg", pos:"50% 30%", type:"Research", year:"", art:"m", hue:95, role:"Co-author", desc:"A paper introducing Reserve Energy, a quantitative thermodynamic measure of intrinsic capacity, and applying it to healthspan improvement using synergistic hormetic interventions in humans.", link:"" },
     { title:"Restitution for American Slavery", type:"Writing", year:"", art:"R", hue:28, role:"Co-author with Scholz", desc:"A co-authored publication making the case for restitution for American slavery.", link:"" },
     { title:"Student Assessment Intelligent Dashboard", img:"img/student-assessment-dashboard.jpg", pos:"0% 0%", type:"Data", year:"", art:"D", hue:150, size:"big", role:"Creator · Podium Education", desc:"An intelligent dashboard that helps Podium Education see student assessment results clearly, and act on them.", link:"" }
   ]
@@ -675,14 +675,14 @@ $("#filters").innerHTML=types.map((t,i)=>`<button class="${i?"":"on"}" data-f="$
 const pic=(w,lb)=>w.img?`<div class="ph" style="background:radial-gradient(120% 90% at 50% 30%,hsl(${w.hue},45%,22%),hsl(${w.hue},40%,7%))"><img src="${w.img}" alt="${w.title}" loading="lazy" class="${w.fit==="contain"||lb?"fit":""}" style="object-position:${w.pos||"50% 50%"}"></div>`:art(w.art,w.hue,w.title);
 $("#grid").innerHTML=STORY.works.map((w,i)=>`<article class="card ${w.size||""}" data-i="${i}" data-type="${w.type}">
   <div class="art">${pic(w)}<div class="ov"><span>${w.type}</span><span>Open ↗</span></div></div>
-  <div class="meta"><h3>${w.title}</h3><small>${w.year||w.type}</small></div></article>`).join("");
+  <div class="meta"><h3 title="${w.title}">${w.title}</h3><small>${w.year||w.type}</small></div></article>`).join("");
 function applyFilter(f,only){document.querySelectorAll("#filters button").forEach(b=>b.classList.toggle("on",b.dataset.f===f&&!only));
   let k=0;document.querySelectorAll(".card").forEach(c=>{const w=STORY.works[c.dataset.i];const vis=only?only.includes(w.title):(f==="All"||w.type===f);
     c.classList.toggle("out",!vis);c.classList.remove("show");if(vis)setTimeout(()=>c.classList.add("show"),80+k++*70)})}
 $("#filters").onclick=e=>{const b=e.target.closest("button");if(b)applyFilter(b.dataset.f)};
 $("#grid").onclick=e=>{const c=e.target.closest(".card");if(!c)return;const w=STORY.works[c.dataset.i];
   $("#lbIn").innerHTML=`<div class="art">${pic(w,1)}</div><div><div class="eyebrow" style="color:hsl(${w.hue},95%,66%)"><span>${w.type}</span><i></i><span>${w.year||w.role}</span></div>
-  <h3>${w.title}</h3><p>${w.desc}</p><dl><dt>Role</dt><dd>${w.role}</dd>${w.year?`<dt>Year</dt><dd>${w.year}</dd>`:""}<dt>Medium</dt><dd>${w.type}</dd></dl>
+  <h3${w.title.length>60?` style="font-size:clamp(26px,2.6vw,36px);line-height:1.12"`:""}>${w.title}</h3><p>${w.desc}</p><dl><dt>Role</dt><dd>${w.role}</dd>${w.year?`<dt>Year</dt><dd>${w.year}</dd>`:""}<dt>Medium</dt><dd>${w.type}</dd></dl>
   ${w.link?`<a class="cta" style="text-decoration:none;color:inherit" href="${w.link}" target="_blank">View project ↗</a>`:""}</div>`;$("#lb").classList.add("open")};
 $("#x").onclick=()=>$("#lb").classList.remove("open");$("#lb").onclick=e=>{if(e.target.id==="lb")$("#lb").classList.remove("open")};
 
