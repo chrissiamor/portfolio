@@ -6,7 +6,7 @@
 <title>Chrissi Powell</title>
 <meta name="Chrissi Powell" content="Portfolio and Resume for Chrissi Powell">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Cormorant+Garamond:ital,wght@1,500&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Cormorant+Garamond:ital,wght@1,500&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Spectral:wght@500&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    EDIT YOUR STORY IN THE <script> AT THE BOTTOM (const STORY).
@@ -89,9 +89,16 @@ h1.title em{font-style:italic;color:hsl(var(--hue),95%,70%)}
 @keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .frame .bbar{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0)}.in .frame .bbar{animation:barIn .6s var(--out) forwards}
 @keyframes barIn{to{transform:scaleY(1)}}
+.frame .float{animation:floaty 7s ease-in-out infinite}.frame .float.f2{animation-delay:-2.3s}.frame .float.f3{animation-delay:-4.6s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.frame .scan{transform-box:fill-box;transform-origin:left;transform:scaleX(0)}.in .frame .scan{animation:barIn .5s var(--out) forwards}
+.frame .pop{opacity:0;transform-box:fill-box;transform-origin:center}.in .frame .pop{animation:dotIn .4s var(--out) forwards}
+.frame .draw{stroke-dasharray:1;stroke-dashoffset:1}.in .frame .draw{animation:drawIn 1.2s 1.3s var(--out) forwards}
+@keyframes drawIn{to{stroke-dashoffset:0}}
+.frame .hb{animation:march 1.4s linear infinite}@keyframes march{to{stroke-dashoffset:-12}}
 @keyframes dotIn{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
 .frame .dot{transform-box:fill-box;transform-origin:center}
-@media (prefers-reduced-motion:reduce){.frame .dot,.frame .bcard{opacity:1;animation:none!important}.frame .bbar{transform:none;animation:none!important}}
+@media (prefers-reduced-motion:reduce){.frame .dot,.frame .bcard,.frame .pop{opacity:1;animation:none!important}.frame .bbar,.frame .scan{transform:none;animation:none!important}.frame .float,.frame .hb{animation:none!important}.frame .draw{stroke-dashoffset:0;animation:none!important}}
 .frame::after,.art::after{content:"";position:absolute;inset:12px;border:1px solid rgba(243,238,229,.16);border-radius:3px;pointer-events:none}
 .frame .cap{z-index:1;position:absolute;left:0;right:0;bottom:0;padding:18px;display:flex;justify-content:space-between;align-items:flex-end;
   background:linear-gradient(transparent,rgba(0,0,0,.65));font:500 10px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase}
@@ -342,25 +349,58 @@ function leadArt(hue){
   ${num(40,388,56,70500)}${lab(40,414,"EVALUATIONS COMPLETED")}${lab(40,431,"IN 1 SEMESTER").replace("0.75)","1)")}
   ${num(360,388,40,3162,"","end")}${lab(360,414,"STUDENTS","end")}</svg>`;
 }
-/* builder: three selected projects ---------------------------------- */
+/* projects: three app windows, each in its own app's look ------------ */
 function buildArt(hue){
-  const H=(s,l,a=1)=>`hsla(${hue},${s}%,${l}%,${a})`, id="bd"+hue, ink=H(90,80), dim=H(40,82,.6);
-  const card=(y,title,kind,glyph,i)=>`<g class="bcard" style="animation-delay:${.45+i*.18}s"><rect x="36" y="${y}" width="328" height="112" rx="8" fill="${H(40,8,.38)}" stroke="${H(80,85,.28)}"/>
-    <g transform="translate(56 ${y+16})">${glyph}</g>
-    <text x="164" y="${y+52}" font-family="Instrument Serif,Georgia,serif" font-style="italic" font-size="30" fill="url(#t${id})">${title}</text>
-    <text x="164" y="${y+78}" font-family="JetBrains Mono,Menlo,monospace" font-size="10.5" letter-spacing="1.6" fill="${dim}">${kind}</text></g>`;
-  const mol=`<line x1="20" y1="58" x2="46" y2="30" stroke="${ink}" stroke-width="2"/><line x1="46" y1="30" x2="78" y2="44" stroke="${ink}" stroke-width="2"/><line x1="46" y1="30" x2="50" y2="4" stroke="${ink}" stroke-width="2"/><line x1="78" y1="44" x2="72" y2="72" stroke="${ink}" stroke-width="2"/>
-    <circle cx="20" cy="58" r="9" fill="${H(90,70)}"/><circle cx="46" cy="30" r="12" fill="${H(90,82)}"/><circle cx="78" cy="44" r="8" fill="${H(90,64)}"/><circle cx="50" cy="4" r="6" fill="${H(90,74)}"/><circle cx="72" cy="72" r="7" fill="${H(90,70)}"/>`;
-  const doc=`<rect x="6" y="0" width="64" height="80" rx="4" fill="none" stroke="${ink}" stroke-width="1.6"/>${[14,26,38,50,62].map((yy,j)=>`<line x1="16" y1="${yy}" x2="${j%2?48:58}" y2="${yy}" stroke="${H(60,80,j===2?.9:.45)}" stroke-width="2"/>`).join("")}
-    <circle cx="74" cy="64" r="13" fill="${H(90,70)}"/><path d="M67 64l5 5 9-10" fill="none" stroke="${H(45,8)}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
-  const bars=`<line x1="0" y1="80" x2="84" y2="80" stroke="${H(80,85,.4)}"/>${[34,52,28,66,48,74].map((h,j)=>`<rect class="bbar" style="animation-delay:${.7+j*.07}s" x="${4+j*14}" y="${80-h}" width="9" height="${h}" rx="1.5" fill="${H(90,j===5?82:62)}"/>`).join("")}`;
+  const H=(s,l,a=1)=>`hsla(${hue},${s}%,${l}%,${a})`, id="bd"+hue;
+  const mono='font-family="JetBrains Mono,Menlo,monospace"';
+  const bar=(x,y,w,fill,dots,label,lc)=>`<path d="M${x} ${y+22}V${y+8}a8 8 0 0 1 8-8H${x+w-8}a8 8 0 0 1 8 8V${y+22}z" fill="${fill}"/>
+    ${[0,1,2].map(i=>`<circle cx="${x+13+i*10}" cy="${y+11}" r="3" fill="${dots}"/>`).join("")}<text x="${x+w-10}" y="${y+14.5}" text-anchor="end" ${mono} font-size="8.5" letter-spacing="1.2" fill="${lc}">${label}</text>`;
+
+  /* Law-Cite-Buster: white brief, claret rule, Spectral wordmark, citations checked or flagged */
+  const lcb=(x,y)=>{const w=240,h=150,ws=[150,128,160,116];let rows="";
+    ["ok","ok","bad","ok"].forEach((st,k)=>{const yy=y+84+k*16,bad=st==="bad";
+      rows+=`<rect x="${x+16}" y="${yy-2}" width="${ws[k]}" height="4" rx="2" fill="#dedcd6"/>
+      <rect class="scan" style="animation-delay:${1+k*.22}s" x="${x+14}" y="${yy-5}" width="${ws[k]+4}" height="10" rx="3" fill="${bad?"#8e1f2f":"#2e5a32"}" opacity=".14"/>
+      <g class="pop" style="animation-delay:${1.15+k*.22}s"><circle cx="${x+w-24}" cy="${yy}" r="6.5" fill="${bad?"#8e1f2f":"#2e5a32"}"/>${bad
+        ?`<path d="M${x+w-26.6} ${yy-2.6}l5.2 5.2M${x+w-21.4} ${yy-2.6}l-5.2 5.2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>`
+        :`<path d="M${x+w-27} ${yy}l2.2 2.3 4.2-4.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`}</g>`});
+    return `<g class="bcard" style="animation-delay:.35s"><g class="float"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#ffffff" filter="url(#sh${id})"/>
+    ${bar(x,y,w,"#f1f0ec","#d3d1cb","LAW-CITE-BUSTER","#86847e")}<rect x="${x}" y="${y+22}" width="${w}" height="3" fill="#8e1f2f"/>
+    <rect x="${x+16}" y="${y+38}" width="22" height="22" rx="5" fill="#8e1f2f"/><path d="M${x+21.5} ${y+49.5}l3.8 4 6.6-8.4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="${x+46}" y="${y+55}" font-family="Spectral,Instrument Serif,Georgia,serif" font-size="18" font-weight="500" fill="#0a0a0a" letter-spacing="-.4">Law-Cite-<tspan fill="#8e1f2f">Buster</tspan></text>${rows}</g></g>`};
+
+  /* Student assessment dashboard: KPI tiles, bars and a trend line */
+  const dsh=(x,y)=>{const w=240,h=148,base=y+132,hs=[30,44,26,52,40,60,48,68];
+    const bars=hs.map((v,j)=>`<rect class="bbar" style="animation-delay:${.95+j*.06}s" x="${x+16+j*15}" y="${base-v}" width="9" height="${v}" rx="2" fill="${j===7?"#7ee0c3":"#2f8a76"}"/>`).join("");
+    const pts=hs.map((v,j)=>`${x+20.5+j*15},${base-v-9}`).join(" ");
+    return `<g class="bcard" style="animation-delay:.6s"><g class="float f2"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#0f1719" stroke="#22343a" filter="url(#sh${id})"/>
+    ${bar(x,y,w,"#152126","#2c4148","ASSESSMENT · DASHBOARD","#6f8d93")}
+    ${[0,1,2].map(i=>`<rect x="${x+150}" y="${y+32+i*36}" width="76" height="29" rx="5" fill="#15242a" stroke="#22343a"/><rect x="${x+158}" y="${y+39+i*36}" width="${[30,42,26][i]}" height="3.5" rx="1.75" fill="#4d6d74"/><rect x="${x+158}" y="${y+48+i*36}" width="${[52,38,58][i]}" height="5" rx="2.5" fill="${["#7ee0c3","#f0c46b","#8fb8ff"][i]}"/>`).join("")}
+    <line x1="${x+12}" y1="${base}" x2="${x+140}" y2="${base}" stroke="#2c4148"/>${bars}
+    <polyline class="draw" points="${pts}" fill="none" stroke="#f0c46b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" pathLength="1"/></g></g>`};
+
+  /* Posey: black viewport, console side panel, blue pocket arc, amber ligand, dashed contacts */
+  const pos=(x,y)=>{const w=240,h=150,cx=x+90,cy=y+84;
+    const hex=[0,1,2,3,4,5].map(i=>{const a=Math.PI/3*i-Math.PI/2;return `${(cx+15*Math.cos(a)).toFixed(1)},${(cy+15*Math.sin(a)).toFixed(1)}`}).join(" ");
+    return `<g class="bcard" style="animation-delay:.85s"><g class="float f3"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#000" stroke="#26262b" filter="url(#sh${id})"/>
+    ${bar(x,y,w,"#0d0d0f","#2a2a30","POSEY","#66666e")}
+    <path d="M${x+168} ${y+22}H${x+w}V${y+h-8}a8 8 0 0 1-8 8H${x+168}z" fill="#0d0d0f"/><line x1="${x+168}" y1="${y+22}" x2="${x+168}" y2="${y+h}" stroke="#26262b"/>
+    ${["#54b6ff","#52d2a0","#f0a33c","#b58cff"].map((c,i)=>`<circle cx="${x+180}" cy="${y+42+i*24}" r="3.2" fill="${c}"/><rect x="${x+188}" y="${y+40+i*24}" width="${[36,28,40,24][i]}" height="4" rx="2" fill="#2a2a30"/>`).join("")}
+    <path d="M${x+28} ${y+66}a62 62 0 0 0 124 0" fill="none" stroke="#54b6ff" stroke-width="7" stroke-linecap="round"/>
+    <path d="M${x+38} ${y+60}a52 52 0 0 0 104 0" fill="none" stroke="#54b6ff" stroke-width="1" opacity=".35"/>
+    <line class="hb" x1="${cx-13}" y1="${cy+8}" x2="${cx-40}" y2="${cy+30}" stroke="#52d2a0" stroke-width="1.6" stroke-dasharray="3 3"/>
+    <line class="hb" x1="${cx}" y1="${cy+15}" x2="${cx+3}" y2="${cy+43}" stroke="#52d2a0" stroke-width="1.6" stroke-dasharray="3 3"/>
+    <line class="hb" x1="${cx+37}" y1="${cy-20}" x2="${cx+54}" y2="${cy+22}" stroke="#ff8fc7" stroke-width="1.6" stroke-dasharray="3 3"/>
+    <polygon points="${hex}" fill="none" stroke="#f0a33c" stroke-width="2.6" stroke-linejoin="round"/>
+    <line x1="${cx+13}" y1="${cy-7.5}" x2="${cx+31}" y2="${cy-18}" stroke="#f0a33c" stroke-width="2.6" stroke-linecap="round"/><circle cx="${cx+36}" cy="${cy-21}" r="5" fill="#f0a33c"/></g></g>`};
+
   return `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet" overflow="visible" xmlns="http://www.w3.org/2000/svg"><defs>
   <linearGradient id="b${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${H(38,15)}"/><stop offset="1" stop-color="${H(45,5)}"/></linearGradient>
   <radialGradient id="g${id}" gradientUnits="userSpaceOnUse" cx="290" cy="150" r="420"><stop offset="0" stop-color="${H(95,60,.45)}"/><stop offset="1" stop-color="${H(95,50,0)}"/></radialGradient>
-  <linearGradient id="t${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${H(90,90)}"/><stop offset="1" stop-color="${H(80,66)}"/></linearGradient>
-  <pattern id="l${id}" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#fff" opacity=".035"/></pattern></defs>
+  <pattern id="l${id}" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#fff" opacity=".035"/></pattern>
+  <filter id="sh${id}" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="12" stdDeviation="11" flood-color="#000" flood-opacity=".55"/></filter></defs>
   <rect x="-800" y="-400" width="2000" height="1300" fill="url(#b${id})"/><rect x="-800" y="-400" width="2000" height="1300" fill="url(#g${id})"/><rect x="-800" y="-400" width="2000" height="1300" fill="url(#l${id})"/>
-  ${card(36,"Law-Cite-Buster","CITATION CHECKER",doc,0)}${card(162,"Assessment","STUDENT DASHBOARD",bars,1)}${card(288,"Posey","MOLECULAR VISUALIZER",mol,2)}</svg>`;
+  ${lcb(30,32)}${dsh(130,168)}${pos(36,300)}</svg>`;
 }
 
 function countUp(root){root.querySelectorAll("[data-to]").forEach(t=>{const to=+t.dataset.to,pre=t.dataset.pre||"",t0=performance.now(),d=1600;
@@ -466,6 +506,7 @@ addEventListener("keydown",e=>{
 let wheelLock=0;sv.addEventListener("wheel",e=>{const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(Math.abs(d)<18||Date.now()<wheelLock)return;
   wheelLock=Date.now()+1100;setPlay(false);show(cur+(d>0?1:-1),d>0?1:-1)},{passive:true});
 let tx=null;sv.addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});
+sv.addEventListener("click",e=>{if(playing&&!e.target.closest("a,button,input,select"))setPlay(false)});
 sv.addEventListener("touchend",e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50){setPlay(false);show(cur+(d<0?1:-1),d<0?1:-1)}tx=null});
 
 /* intro ------------------------------------------------------------- */
