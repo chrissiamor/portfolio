@@ -54,6 +54,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .fs:hover{background:var(--paper);color:var(--ink)}
 .fs svg{width:13px;height:13px;flex:none}
 .fs[hidden]{display:none}
+.fs{width:34px;padding:0;justify-content:center}.fs span{display:none}
 
 /* ---------- timeline scenes ---------- */
 .view{position:absolute;inset:0;transition:opacity .8s var(--ease),transform 1s var(--ease)}
@@ -138,6 +139,7 @@ h1.title em{font-style:italic;color:hsl(var(--hue),95%,70%)}
 .prog{position:absolute;left:0;top:34px;height:1px;background:hsl(var(--hue),95%,62%);width:0;opacity:.9}
 .counter{font:500 11px/1 var(--mono);letter-spacing:.12em;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
 .counter b{color:var(--paper);font-weight:500}
+.counter{display:none}
 .nowlab{display:none;justify-content:space-between;align-items:baseline;margin-bottom:10px;font:500 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
 .nowlab b{font-weight:500;color:hsl(var(--hue),95%,70%)}
 .hint{position:absolute;right:clamp(18px,3vw,44px);bottom:calc(clamp(16px,3vh,30px) + 70px);font:500 9.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);z-index:40;display:flex;gap:6px;align-items:center}
@@ -232,7 +234,7 @@ h1.title em{font-style:italic;color:hsl(var(--hue),95%,70%)}
       <button class="on" data-mode="story">Story</button>
       <button data-mode="reel">Works</button>
     </nav>
-    <div class="fsw"><a class="fs" id="fs" href="https://chrissiamor.github.io/portfolio/" target="_blank" rel="noopener" aria-label="Watch full screen"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4"/></svg><span>Full screen</span></a></div>
+    <div class="fsw"><a class="fs" id="fs" href="https://chrissiamor.github.io/portfolio/" target="_blank" rel="noopener" aria-label="Watch full screen" title="Full screen"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4"/></svg><span>Full screen</span></a></div>
   </header>
 
   <section class="view" id="storyView" aria-live="polite"></section>
@@ -253,7 +255,7 @@ h1.title em{font-style:italic;color:hsl(var(--hue),95%,70%)}
       <div class="counter" id="counter"></div>
     </div>
   </div>
-  <div class="hint" id="hint"><kbd>←</kbd><kbd>→</kbd> &nbsp;·&nbsp; <kbd>space</kbd> play</div>
+  <div class="hint" id="hint"><kbd>←</kbd><kbd>→</kbd></div>
 
   <div class="lb" id="lb"><button class="x" id="x">Close ✕</button><div class="lb-in" id="lbIn"></div></div>
 
@@ -302,9 +304,9 @@ const STORY = {
     { year:"Data Analyst", ghost:"Data", title:"Data <em>Curious</em>", role:"Data Collection · Data Cleaning · Data Visuals", where:"",
       story:"Exploring and collecting data, creating <b>intelligent and interactive</b> data visuals that allow stakeholders to <b>understand and engage</b>.",
       notes:[["Student Assessment Dashboard","Podium Education"],["Plant Library","Miracle Herb Garden"],["Molecular Docking","Dr. Klein-Seetharaman Lab at ASU"]], hue:150, art:"D", visual:"data", cap:"", btn:"Check it out", works:["Student Assessment Intelligent Dashboard","Miracle Herb Garden"] },
-    { year:"Author | Creator", ghost:"Author", title:"Reading, Exploring, <em>Creating</em>", role:"Books · Words · Online Content", where:"",
+    { year:"Author | Creator", ghost:"Author", title:"Content <em>Creation</em>", role:"Books · Worlds · Online Content", where:"",
       story:"Reading to <b>expand the imagination</b>. Creating an easy, just, and playful world. <b>Join me</b> in the web.",
-      notes:[["Mama Pup","Adventure Dog Walks"],["Creator","The Reparations Handbook"],["Co-author","2 Publications"]], hue:28, art:"A", sub:"c", cap:"", btn:"Check it out", works:["The Book","Restitution for American Slavery"] },
+      notes:[["Creator","Adventure Dog Walks"],["Author","The Reparations Handbook"],["Co-Author","2 Peer-Reviewed Publications"]], hue:28, art:"A", sub:"c", cap:"", btn:"Take a look", works:["The Book","Restitution for American Slavery"] },
     { year:"Horizon", ghost:"Horizon", title:"On the <em>horizon</em>", role:"About me", where:"",
       story:"Right now I'm on the path to becoming a <b>plant and healthspan researcher</b>, studying <b>neuroscience and developmental biology</b> as an undergraduate.",
       notes:[["Researcher","Plant & Healthspan"],["Undergraduate","Neuroscience"],["Undergraduate","Developmental Biology"]], hue:95, art:"H", cap:"", btn:"See the research", works:["Mitochondria Poster","Mitochondria Paper"] }
@@ -435,7 +437,7 @@ function dataArt(hue){
   dock+=`<circle cx="${cx}" cy="${cy}" r="22" fill="${H(60,8,.9)}" stroke="${H(70,70,.3)}"/><polygon points="${hex}" fill="none" stroke="#f0a33c" stroke-width="2.2" stroke-linejoin="round"/>`;
 
   const guides=[58,128,176].map(r=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${H(70,70,.12)}" stroke-dasharray="2 4"/>`).join("");
-  const key=(x,sw,title,org)=>`<g>${sw}<text x="${x}" y="414" text-anchor="middle" font-family="Instrument Serif,Georgia,serif" font-style="italic" font-size="14" fill="${H(60,90)}">${title}</text><text x="${x}" y="428" text-anchor="middle" ${mono} font-size="7.5" letter-spacing="1.3" fill="${H(40,80,.6)}">${org}</text></g>`;
+  const key=(x,sw,lines,org)=>{const y0=lines.length>1?412:420;return `<g>${sw}<text x="${x}" y="${y0}" text-anchor="middle" font-family="Instrument Serif,Georgia,serif" font-style="italic" font-size="14" fill="${H(60,90)}">${lines.map((t,i)=>`<tspan x="${x}" dy="${i?15:0}">${t}</tspan>`).join("")}</text><text x="${x}" y="442" text-anchor="middle" ${mono} font-size="7.5" letter-spacing="1.3" fill="${H(40,80,.6)}">${org}</text></g>`};
 
   return `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet" overflow="visible" xmlns="http://www.w3.org/2000/svg"><defs>
   <linearGradient id="b${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${H(38,13)}"/><stop offset="1" stop-color="${H(45,4)}"/></linearGradient>
@@ -444,10 +446,10 @@ function dataArt(hue){
   <filter id="gl${id}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
   <rect x="-800" y="-400" width="2000" height="1300" fill="url(#b${id})"/><rect x="-800" y="-400" width="2000" height="1300" fill="url(#g${id})"/><rect x="-800" y="-400" width="2000" height="1300" fill="url(#l${id})"/>
   ${guides}<g class="spin" filter="url(#gl${id})">${heat}</g><g filter="url(#gl${id})">${tree}${dock}</g>
-  <line x1="140" y1="386" x2="140" y2="430" stroke="${H(70,70,.15)}"/><line x1="260" y1="386" x2="260" y2="430" stroke="${H(70,70,.15)}"/>
-  ${key(80,`<rect x="74.5" y="386" width="11" height="11" rx="2.5" fill="${H(85,62)}"/>`,"Assessment Dashboard","PODIUM")}
-  ${key(200,`<path d="M200 398c-5-2.2-5-10 0-12c5 2.2 5 10 0 12z" fill="${H(45,74)}"/>`,"Plant Library","HERB GARDEN")}
-  ${key(320,`<polygon points="${[0,1,2,3,4,5].map(i=>`${(320+6*Math.cos(Math.PI/3*i)).toFixed(1)},${(391.5+6*Math.sin(Math.PI/3*i)).toFixed(1)}`).join(" ")}" fill="none" stroke="#f0a33c" stroke-width="1.8"/>`,"Molecular Docking","ASU LAB")}</svg>`;
+  <line x1="140" y1="386" x2="140" y2="444" stroke="${H(70,70,.15)}"/><line x1="260" y1="386" x2="260" y2="444" stroke="${H(70,70,.15)}"/>
+  ${key(80,`<rect x="74.5" y="386" width="11" height="11" rx="2.5" fill="${H(85,62)}"/>`,["Assessment","Dashboard"],"PODIUM")}
+  ${key(200,`<path d="M200 398c-5-2.2-5-10 0-12c5 2.2 5 10 0 12z" fill="${H(45,74)}"/>`,["Plant Library"],"HERB GARDEN")}
+  ${key(320,`<polygon points="${[0,1,2,3,4,5].map(i=>`${(320+6*Math.cos(Math.PI/3*i)).toFixed(1)},${(391.5+6*Math.sin(Math.PI/3*i)).toFixed(1)}`).join(" ")}" fill="none" stroke="#f0a33c" stroke-width="1.8"/>`,["Molecular","Docking"],"ASU LAB")}</svg>`;
 }
 
 function countUp(root){root.querySelectorAll("[data-to]").forEach(t=>{const to=+t.dataset.to,pre=t.dataset.pre||"",t0=performance.now(),d=1600;
@@ -478,7 +480,7 @@ function sceneHTML(a,i){
       <h1 class="title">${lines(a.title)}</h1>
       <div class="role fade" style="transition-delay:.25s"><span>${a.role}</span>${a.where?`<span class="dot"></span><span class="where">${a.where}</span>`:""}</div>
       <p class="story fade" style="transition-delay:.4s">${a.story}</p>
-      <div class="notes fade${a.tight?" tight":""}" style="transition-delay:.55s${a.cols?`;--cols:${a.cols}`:""}${a.mcols?`;--mcols:${a.mcols}`:""}">${a.notes.map(n=>`<div class="note"><div class="k${n[0].length>6?" sm":""}">${n[0]}</div><div class="l">${n[1]}</div></div>`).join("")}</div>
+      <div class="notes fade${a.tight?" tight":""}" style="transition-delay:.55s${a.cols?`;--cols:${a.cols}`:""}${a.mcols?`;--mcols:${a.mcols}`:""}">${a.notes.map(n=>`<div class="note"><div class="k${a.notes.some(m=>m[0].length>6)?" sm":""}">${n[0]}</div><div class="l">${n[1]}</div></div>`).join("")}</div>
       ${a.cta?`<a class="cta fade" style="transition-delay:.7s;text-decoration:none;color:inherit" href="${a.cta.href}" target="_blank">${a.cta.label}${ARROW}</a>`:""}
       ${a.langs?`<div class="cta fade langs" style="transition-delay:.75s">${a.langs.join('<i>|</i>')}</div>`:`<button class="cta fade" style="transition-delay:.75s${a.cta?";margin-left:8px":""}" data-jump="${i}">${a.btn||(hasW?"See this work":"See all the work")}${ARROW}</button>`}
     </div>
@@ -498,7 +500,7 @@ function show(i,dir=1){
   document.querySelectorAll(".tick").forEach((t,k)=>t.classList.toggle("on",k===i));
   $("#fill").style.width=(N>1?i/(N-1)*100:0)+"%";
   $("#counter").innerHTML=`<b>${String(i+1).padStart(2,"0")}</b> / ${String(N).padStart(2,"0")}`;
-  $("#nowName").textContent=A[i].year;$("#nowCount").textContent=`${String(i+1).padStart(2,"0")} / ${String(N).padStart(2,"0")} · swipe`;
+  $("#nowName").textContent=A[i].year;$("#nowCount").textContent="swipe";
   el.querySelector("[data-jump]")?.addEventListener("click",e=>{e.stopPropagation();const w=A[i].works;setMode("reel",w&&w.length?w:null)});
   if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setTimeout(()=>countUp(el),400);
   if(playing)restartClock();
@@ -553,7 +555,7 @@ addEventListener("keydown",e=>{
 let wheelLock=0;sv.addEventListener("wheel",e=>{const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(Math.abs(d)<18||Date.now()<wheelLock)return;
   wheelLock=Date.now()+1100;setPlay(false);show(cur+(d>0?1:-1),d>0?1:-1)},{passive:true});
 let tx=null;sv.addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});
-sv.addEventListener("click",e=>{if(playing&&!e.target.closest("a,button,input,select"))setPlay(false)});
+$("#stage").addEventListener("click",e=>{if(mode!=="story"||!$("#intro").classList.contains("gone"))return;if(e.target.closest("a,button,input,select,.top,.scrub,.lb,#intro"))return;setPlay(!playing)});
 sv.addEventListener("touchend",e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50){setPlay(false);show(cur+(d<0?1:-1),d<0?1:-1)}tx=null});
 
 /* intro ------------------------------------------------------------- */
