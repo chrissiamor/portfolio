@@ -303,7 +303,7 @@ const STORY = {
       notes:[["Team Lead Coordinator","Podium Education, Online"],["Consultant & Entrepreneur","Various Companies, USA"],["Lead Director","Grassroots Campaigns, San Diego"]], hue:330, art:"L", visual:"lead", tag:"Selected leadership totals", cap:"", btn:"Learn more", works:[] },
     { year:"Builder", ghost:"Builder", title:"Practical <em>Solutions</em>", role:"Systems Thinker · Designer · Developer · Prompt Engineer", where:"",
       story:"Designing <b>tools that make life easier</b>. Building with AI.<br><b>Having a bit of fun</b> along the way.",
-      notes:[["Python\u00a0/ Pyodide\u00a0/ Cloudflare\u00a0/\u00a0Claude","Law-Cite-Buster"],["ChatGPT\u00a0/ Notion\u00a0/ Tableau\u00a0/ Slack Workflow\u00a0Automation","Podium Education"],["Claude\u2011Code","Posey"]], hue:200, art:"C", visual:"builds", tag:"Projects", cap:"", btn:"Selected Projects", cols:"minmax(0,1.12fr) minmax(0,1.23fr) minmax(0,.75fr)", mcols:"minmax(0,1.2fr) minmax(0,1.5fr) minmax(0,.9fr)", tight:true, works:["Law-cite-buster","Student Assessment Intelligent Dashboard","Posey"] },
+      notes:[["Python\u00a0/ Pyodide\u00a0/ Cloudflare\u00a0/\u00a0Claude","Law-Cite-Buster"],["ChatGPT\u00a0/ Notion\u00a0/ Tableau\u00a0/ Slack Workflow\u00a0Automation","Podium Education"],["Claude\u2011Code","Posey<br>Molecular Visualizer"]], hue:200, art:"C", visual:"builds", tag:"Projects", cap:"", btn:"Selected Projects", cols:"minmax(0,1.12fr) minmax(0,1.23fr) minmax(0,.75fr)", mcols:"minmax(0,1.2fr) minmax(0,1.5fr) minmax(0,.9fr)", tight:true, works:["Law-cite-buster","Student Assessment Intelligent Dashboard","Posey"] },
     { year:"Data Analyst", ghost:"Data", title:"Data <em>Curious</em>", role:"Data Collection · Data Cleaning · Data Visuals", where:"",
       story:"Exploring and collecting data, creating <b>intelligent and interactive</b> data visuals that allow stakeholders to <b>understand and engage</b>.",
       notes:[["Student Assessment Dashboard","Podium Education"],["Plant Library","Miracle Herb Garden"],["Molecular Docking","Dr. Klein-Seetharaman Lab at ASU"]], hue:150, art:"D", visual:"data", cap:"", btn:"Check it out", works:["Student Assessment Intelligent Dashboard","Miracle Herb Garden"] },
@@ -311,7 +311,7 @@ const STORY = {
       story:"Creating an easy, just, and playful world. <b>Join me</b> in the web.",
       notes:[["Creator","Adventure Dog Walks"],["Author","The Reparations Handbook"],["Co-Author","2 Peer-Reviewed Publications"]], hue:28, visual:"author", cap:"", btn:"Take a look", works:["The Book","Restitution for American Slavery"] },
     { year:"Horizon", ghost:"Horizon", title:"Chrissi <em>Powell</em>", role:"About me", where:"",
-      story:"I am an honors undergraduate <b>plant and healthspan researcher</b>, studying <b>developmental biology</b> and <b>computational neuroscience</b> at Arizona State University. I'm always looking to work on <b>meaningful projects</b> and am open to interdisciplinary collaborations.",
+      story:"I am an honors undergraduate <b>plant and healthspan researcher</b>, studying <b>developmental biology</b> and <b>computational neuroscience</b> at Arizona State University. I'm always looking to work on <b>meaningful projects</b>, and am open to interdisciplinary collaborations.",
       notes:[["Researcher","Dr. Klein-Seetharaman Lab at ASU"],["President","Pre-Health Integrative Medicine Club at ASU"],["Court Appointed Special Advocate","Voices for Children"]], hue:48, art:"H", visual:"research", cap:"", btn:"Explore the research", mail:true, works:["Mitochondria Poster","Mitochondria Paper"] }
   ],
   works: [
@@ -413,45 +413,63 @@ function buildArt(hue){
 /* data: one radial "bloom", a ring per piece of work ------------------ */
 function dataArt(hue){
   const H=(s,l,a=1)=>`hsla(${hue},${s}%,${l}%,${a})`, id="dt"+hue;
-  let seed=11;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
-  const cx=200,cy=200,P=(r,a)=>[(cx+r*Math.cos(a)).toFixed(1),(cy+r*Math.sin(a)).toFixed(1)];
-  const arc=(r0,r1,a0,a1)=>{const [x0,y0]=P(r1,a0),[x1,y1]=P(r1,a1),[x2,y2]=P(r0,a1),[x3,y3]=P(r0,a0),l=a1-a0>Math.PI?1:0;
-    return `M${x0} ${y0}A${r1} ${r1} 0 ${l} 1 ${x1} ${y1}L${x2} ${y2}A${r0} ${r0} 0 ${l} 0 ${x3} ${y3}Z`};
-  const mono='font-family="JetBrains Mono,Menlo,monospace"', T=Math.PI*2, A0=-Math.PI/2;
+  let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+  const mono='font-family="JetBrains Mono,Menlo,monospace"', serif='font-family="Instrument Serif,Georgia,serif" font-style="italic"';
+  const still=typeof matchMedia!=="undefined"&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const C=[H(85,62),H(55,78),"#f0a33c"], CX=[80,200,320], SY=150;
+  const stage=(y,n,t)=>`<text x="22" y="${y}" ${mono} font-size="8" letter-spacing="1.6" fill="${H(40,80,.55)}">${n}</text><text x="22" y="${y+14}" ${mono} font-size="10" letter-spacing="1.8" fill="${H(60,88,.9)}">${t}</text>`;
 
-  /* outer ring: Student Assessment Dashboard, a polar heatmap (3 tracks x 40 weeks) */
-  let heat="";const N=40;
-  for(let t=0;t<3;t++)for(let k=0;k<N;k++){const a0=A0+k/N*T+.012,a1=A0+(k+1)/N*T-.012,v=Math.min(1,.15+rnd()*.55+(k/N)*.35);
-    heat+=`<path class="pop" style="animation-delay:${(.5+k*.025+t*.08).toFixed(2)}s" d="${arc(140+t*11,149+t*11,a0,a1)}" fill="${H(85,62,v.toFixed(2))}"/>`}
+  /* 01 collect: a messy cloud of raw records, some of them bad */
+  let cloud="",flow="";
+  for(let k=0;k<46;k++){const x=96+rnd()*262,y=34+rnd()*86,bad=rnd()<.16,sh=k%3,d=(.3+rnd()*.9).toFixed(2),f=["",' f2',' f3'][k%3];
+    const g=bad?`<path d="M${x-3} ${y-3}l6 6m0-6l-6 6" stroke="hsla(0,70%,66%,.75)" stroke-width="1.4" stroke-linecap="round"/>`
+      :sh===0?`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1.6+rnd()*1.8).toFixed(1)}" fill="${H(15,78,.55)}"/>`
+      :sh===1?`<rect x="${(x-2).toFixed(1)}" y="${(y-2).toFixed(1)}" width="4" height="4" fill="${H(15,78,.45)}" transform="rotate(${(rnd()*90).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`
+      :`<path d="M${x.toFixed(1)} ${(y-3).toFixed(1)}l3 5h-6z" fill="${H(15,78,.45)}"/>`;
+    cloud+=`<g class="pop" style="animation-delay:${d}s"><g class="float${f}">${g}</g></g>`;
+    /* moving records: bad ones stop at the filter, good ones drop into a lane */
+    if(!still&&k<30){const L=k%3,sx=150+L*50,dur=(3.4+rnd()*1.6).toFixed(1),beg=(1.6+rnd()*4).toFixed(1);
+      const path=bad?`M${x.toFixed(1)} ${y.toFixed(1)}L${(x*.6+sx*.4).toFixed(1)} ${SY-4}`:`M${x.toFixed(1)} ${y.toFixed(1)}L${sx} ${SY-4}L${sx} ${SY+8}C${sx} ${SY+46} ${CX[L]} ${SY+40} ${CX[L]} 236`;
+      flow+=`<circle r="${bad?2.4:2.6}" fill="${bad?"hsla(0,70%,66%,.9)":C[L]}" opacity="0"><animateMotion path="${path}" dur="${dur}s" begin="${beg}s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;${bad?"0;0":"1;0"}" keyTimes="0;.1;.6;.85;1" dur="${dur}s" begin="${beg}s" repeatCount="indefinite"/></circle>`}}
 
-  /* middle ring: Plant Library, a radial tree from families to plants */
-  let tree="";const fam=6,per=4;
-  for(let f=0;f<fam;f++){const af=A0+(f+.5)/fam*T,[fx,fy]=P(84,af);
-    tree+=`<path class="draw" style="animation-delay:${(1+f*.06).toFixed(2)}s" d="M${P(58,af).join(" ")}L${fx} ${fy}" stroke="${H(60,72,.55)}" stroke-width="1.2" fill="none" pathLength="1"/><circle cx="${fx}" cy="${fy}" r="3" fill="${H(70,80)}"/>`;
-    for(let j=0;j<per;j++){const ap=af+(j-1.5)*.16,[px,py]=P(116,ap),[mx,my]=P(100,(af+ap)/2);
-      tree+=`<path class="draw" style="animation-delay:${(1.2+f*.06+j*.03).toFixed(2)}s" d="M${fx} ${fy}Q${mx} ${my} ${px} ${py}" stroke="${H(60,72,.4)}" stroke-width="1" fill="none" pathLength="1"/>
-      <g transform="translate(${px} ${py}) rotate(${(ap*180/Math.PI+90).toFixed(1)})"><path class="pop" style="animation-delay:${(1.5+f*.06+j*.03).toFixed(2)}s" d="M0 4c-4.5-2-4.5-9 0-11c4.5 2 4.5 9 0 11z" fill="${H(45,74)}"/></g>`}}
+  /* 02 clean: a glowing filter and three lanes */
+  const mesh=Array.from({length:29},(_,i)=>`<line x1="${60+i*10}" y1="${SY-3}" x2="${60+i*10}" y2="${SY+3}" stroke="${H(70,78,.55)}" stroke-width="1"/>`).join("");
+  const filt=`<g filter="url(#gl${id})"><line x1="56" y1="${SY}" x2="344" y2="${SY}" stroke="${H(80,70,.8)}" stroke-width="1.6"/>${mesh}</g>`;
+  const lanes=[0,1,2].map(L=>{const sx=150+L*50;return `<path class="hb" d="M${sx} ${SY+8}C${sx} ${SY+46} ${CX[L]} ${SY+40} ${CX[L]} 236" stroke="${C[L]}" stroke-opacity=".45" stroke-width="1.2" stroke-dasharray="2 4" fill="none"/>`}).join("");
 
-  /* inner core: Molecular Docking, binding scores as radial spokes, best pose in amber */
-  let dock="";const S=18;
-  for(let k=0;k<S;k++){const a=A0+k/S*T,v=k===0?1:.35+rnd()*.5,[x0,y0]=P(26,a),[x1,y1]=P(26+v*28,a);
-    dock+=`<line class="draw" pathLength="1" style="animation-delay:${(1+k*.04).toFixed(2)}s" x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="${k?H(70,70,.75):"#f0a33c"}" stroke-width="${k?2:3}" stroke-linecap="round"/><circle class="pop" style="animation-delay:${(1.3+k*.04).toFixed(2)}s" cx="${x1}" cy="${y1}" r="${k?2.2:4}" fill="${k?H(70,82):"#f0a33c"}"/>`}
-  const hex=[0,1,2,3,4,5].map(i=>P(11,Math.PI/3*i).join(",")).join(" ");
-  dock+=`<circle cx="${cx}" cy="${cy}" r="22" fill="${H(60,8,.9)}" stroke="${H(70,70,.3)}"/><polygon points="${hex}" fill="none" stroke="#f0a33c" stroke-width="2.2" stroke-linejoin="round"/>`;
+  /* 03 visualize: one small chart per project */
+  const card=(x)=>`<rect x="${x-54}" y="240" width="108" height="124" rx="9" fill="${H(50,7,.82)}" stroke="${H(70,70,.18)}"/>`;
+  const by=350;
+  /* assessment dashboard: bars with a trend line */
+  const hs=[.38,.5,.45,.62,.58,.76,.9];
+  const bars=hs.map((v,j)=>`<rect class="bbar" style="animation-delay:${(1+j*.06).toFixed(2)}s" x="${36+j*13}" y="${(by-v*82).toFixed(1)}" width="9" height="${(v*82).toFixed(1)}" rx="2" fill="${C[0]}" fill-opacity="${(.45+j*.07).toFixed(2)}"/>`).join("");
+  const tl=`<path class="draw" style="animation-delay:1.5s" pathLength="1" d="M${hs.map((v,j)=>`${40.5+j*13} ${(by-v*82-9).toFixed(1)}`).join("L")}" stroke="${H(60,92)}" stroke-width="1.6" fill="none" stroke-linejoin="round"/>`;
+  const p1=`${card(80)}<line x1="32" y1="${by+.5}" x2="128" y2="${by+.5}" stroke="${H(60,80,.25)}"/>${bars}${tl}`;
+  /* plant library: a waffle of leaves, sorted by family */
+  let p2=card(200);
+  for(let r=0;r<5;r++)for(let c=0;c<5;c++){const fam=Math.min(2,Math.floor((r*5+c)/9)),x=164+c*18,y=258+r*19;
+    p2+=`<g transform="translate(${x} ${y+8}) rotate(${(c%2?18:-18)})"><path class="pop" style="animation-delay:${(1+(r*5+c)*.03).toFixed(2)}s" d="M0 6c-6-2.6-6-12 0-14c6 2.6 6 11.4 0 14z" fill="${[H(55,78),H(70,60),H(40,88)][fam]}" fill-opacity="${fam===1?.85:.95}"/></g>`}
+  /* molecular docking: poses by score, best pose ringed in amber */
+  let p3=card(320);const pts=[];
+  for(let k=0;k<18;k++){const t=.04+k/17*.92,q=1-t,x=274*q*q+604*t*q+360*t*t,y=262*q*q+720*t*q+286*t*t-4-rnd()*20;if(Math.abs(t-.57)>.06)pts.push([x,y])}
+  p3+=`<path class="draw" style="animation-delay:1.3s" pathLength="1" d="M274 262Q302 360 360 286" stroke="#f0a33c" stroke-opacity=".35" stroke-width="1.2" stroke-dasharray="3 3" fill="none"/>`;
+  p3+=pts.map(([x,y],k)=>`<circle class="pop" style="animation-delay:${(1.1+k*.04).toFixed(2)}s" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.4" fill="${H(60,82,.75)}"/>`).join("");
+  p3+=`<g transform="translate(316 318)"><circle class="pop" style="animation-delay:1.8s" r="4" fill="#f0a33c"/><circle class="ring" r="9" fill="none" stroke="#f0a33c" stroke-width="1.2" stroke-dasharray="3 3"/></g>`;
+  p3+=`<polygon points="${[0,1,2,3,4,5].map(i=>`${(348+7*Math.cos(Math.PI/3*i)).toFixed(1)},${(344+7*Math.sin(Math.PI/3*i)).toFixed(1)}`).join(" ")}" fill="none" stroke="#f0a33c" stroke-width="1.6"/><line x1="324" y1="323" x2="341" y2="339" stroke="#f0a33c" stroke-opacity=".6" stroke-dasharray="2 2"/>`;
 
-  const guides=[58,128,176].map(r=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${H(70,70,.12)}" stroke-dasharray="2 4"/>`).join("");
-  const key=(x,sw,lines,org)=>{const y0=lines.length>1?412:420;return `<g>${sw}<text x="${x}" y="${y0}" text-anchor="middle" font-family="Instrument Serif,Georgia,serif" font-style="italic" font-size="14" fill="${H(60,90)}">${lines.map((t,i)=>`<tspan x="${x}" dy="${i?15:0}">${t}</tspan>`).join("")}</text><text x="${x}" y="442" text-anchor="middle" ${mono} font-size="7.5" letter-spacing="1.3" fill="${H(40,80,.6)}">${org}</text></g>`};
+  const key=(x,sw,lines,org)=>{const y0=lines.length>1?412:420;return `<g>${sw}<text x="${x}" y="${y0}" text-anchor="middle" ${serif} font-size="14" fill="${H(60,90)}">${lines.map((t,i)=>`<tspan x="${x}" dy="${i?15:0}">${t}</tspan>`).join("")}</text><text x="${x}" y="442" text-anchor="middle" ${mono} font-size="7.5" letter-spacing="1.3" fill="${H(40,80,.6)}">${org}</text></g>`};
 
   return `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet" overflow="visible" xmlns="http://www.w3.org/2000/svg"><defs>
   <linearGradient id="b${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${H(38,13)}"/><stop offset="1" stop-color="${H(45,4)}"/></linearGradient>
-  <radialGradient id="g${id}" gradientUnits="userSpaceOnUse" cx="${cx}" cy="${cy}" r="230"><stop offset="0" stop-color="${H(95,55,.45)}"/><stop offset=".6" stop-color="${H(95,40,.12)}"/><stop offset="1" stop-color="${H(95,40,0)}"/></radialGradient>
+  <radialGradient id="g${id}" gradientUnits="userSpaceOnUse" cx="200" cy="170" r="250"><stop offset="0" stop-color="${H(95,55,.4)}"/><stop offset=".6" stop-color="${H(95,40,.1)}"/><stop offset="1" stop-color="${H(95,40,0)}"/></radialGradient>
   <pattern id="l${id}" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#fff" opacity=".035"/></pattern>
   <filter id="gl${id}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
   <rect x="-800" y="-400" width="2000" height="1300" fill="url(#b${id})"/><rect x="-800" y="-400" width="2000" height="1300" fill="url(#g${id})"/><rect x="-800" y="-400" width="2000" height="1300" fill="url(#l${id})"/>
-  ${guides}<g class="spin" filter="url(#gl${id})">${heat}</g><g filter="url(#gl${id})">${tree}${dock}</g>
+  ${stage(40,"01","COLLECT")}${stage(SY-16,"02","CLEAN")}${stage(206,"03","VISUALIZE")}
+  ${cloud}${lanes}${filt}<g filter="url(#gl${id})">${p1}${p2}${p3}</g>${flow}
   <line x1="140" y1="386" x2="140" y2="444" stroke="${H(70,70,.15)}"/><line x1="260" y1="386" x2="260" y2="444" stroke="${H(70,70,.15)}"/>
-  ${key(80,`<rect x="74.5" y="386" width="11" height="11" rx="2.5" fill="${H(85,62)}"/>`,["Assessment","Dashboard"],"PODIUM")}
-  ${key(200,`<path d="M200 398c-5-2.2-5-10 0-12c5 2.2 5 10 0 12z" fill="${H(45,74)}"/>`,["Plant Library"],"HERB GARDEN")}
+  ${key(80,`<rect x="74.5" y="386" width="11" height="11" rx="2.5" fill="${C[0]}"/>`,["Assessment","Dashboard"],"PODIUM")}
+  ${key(200,`<path d="M200 398c-5-2.2-5-10 0-12c5 2.2 5 10 0 12z" fill="${C[1]}"/>`,["Plant Library"],"HERB GARDEN")}
   ${key(320,`<polygon points="${[0,1,2,3,4,5].map(i=>`${(320+6*Math.cos(Math.PI/3*i)).toFixed(1)},${(391.5+6*Math.sin(Math.PI/3*i)).toFixed(1)}`).join(" ")}" fill="none" stroke="#f0a33c" stroke-width="1.8"/>`,["Molecular","Docking"],"ASU LAB")}</svg>`;
 }
 
