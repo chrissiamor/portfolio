@@ -60,7 +60,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   padding:clamp(14px,2.4vh,26px) clamp(18px,3vw,44px);font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
 .brand{display:flex;gap:10px;align-items:center}
 .brand span#who{font:400 clamp(11px,.95vw,13px)/1.4 var(--sans);letter-spacing:.08em;color:rgba(243,238,229,.62);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-@media (min-width:1061px){.brand .ln{display:none}}
 .mtag{display:none}
 @media (max-width:1060px){.brand{align-self:end;padding-bottom:2px}.brand .tag{display:none}.mtag{display:block;grid-column:1/-1;margin-top:-2px;font:400 9.5px/1.45 var(--sans);letter-spacing:.07em;color:rgba(243,238,229,.5);text-wrap:balance;max-width:52ch}}
 .modes{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:99px;backdrop-filter:blur(10px);background:rgba(12,11,10,.35)}
@@ -102,6 +101,26 @@ h1.title em{font-style:italic;color:hsl(var(--hue),95%,70%)}
 .slides img{opacity:0;transition:opacity .9s var(--out),transform 1.2s var(--out)}.slides img.on{opacity:1}.slides .dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px;z-index:2}.slides .dots button{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45);box-shadow:0 0 0 1px rgba(0,0,0,.25);padding:0}.slides .dots button.on{background:#fff}.slides .sl{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:36px;height:36px;border-radius:50%;background:rgba(10,10,10,.55);color:#fff;font-size:22px;line-height:1;display:grid;place-items:center}.slides .prev{left:10px}.slides .next{right:10px}
 
 /* frames: the real work, mounted like prints */
+.frame svg{position:absolute;inset:0;width:100%;height:100%;transform:scale(1.08);transition:transform 6s linear}
+.in .frame svg{transform:scale(1)}
+.frame .dot{opacity:0}.in .frame .dot{animation:dotIn .5s var(--out) forwards}
+.frame .bcard{opacity:0}.in .frame .bcard{animation:cardIn .7s var(--out) forwards}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.frame .bbar{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0)}.in .frame .bbar{animation:barIn .6s var(--out) forwards}
+@keyframes barIn{to{transform:scaleY(1)}}
+.frame .float{animation:floaty 7s ease-in-out infinite}.frame .float.f2{animation-delay:-2.3s}.frame .float.f3{animation-delay:-4.6s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.frame .scan{transform-box:fill-box;transform-origin:left;transform:scaleX(0)}.in .frame .scan{animation:barIn .5s var(--out) forwards}
+.frame .pop{opacity:0;transform-box:fill-box;transform-origin:center}.in .frame .pop{animation:dotIn .4s var(--out) forwards}
+.frame .draw{stroke-dasharray:1;stroke-dashoffset:1}.in .frame .draw{animation:drawIn 1.2s 1.3s var(--out) forwards}
+@keyframes drawIn{to{stroke-dashoffset:0}}
+.frame .hb{animation:march 1.4s linear infinite}@keyframes march{to{stroke-dashoffset:-12}}
+.frame .spin{transform-box:view-box;transform-origin:200px 200px;animation:spin 120s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.frame .ring{transform-box:fill-box;transform-origin:center;animation:spin 40s linear infinite}
+@keyframes dotIn{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+.frame .dot{transform-box:fill-box;transform-origin:center}
+.frame .turn{transform-box:view-box;transform-origin:196px 0;animation:turn 7s 2s ease-in-out infinite}@keyframes turn{0%,40%{transform:scaleX(1)}55%,85%{transform:scaleX(-1)}100%{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.frame .turn{animation:none!important}.frame .dot,.frame .bcard,.frame .pop{opacity:1;animation:none!important}.frame .bbar,.frame .scan{transform:none;animation:none!important}.frame .float,.frame .hb,.frame .spin,.frame .ring{animation:none!important}.frame .draw{stroke-dashoffset:0;animation:none!important}}
 .frame:has(.shots){aspect-ratio:4/3;max-width:560px}
 .frame .shots{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 20%,hsl(var(--hue) 22% 15%),hsl(var(--hue) 18% 6%));cursor:pointer}
 .frame .shots img{position:absolute;left:8%;top:7%;width:84%;height:61%;object-fit:contain;opacity:0;transform:scale(.985);transition:opacity 1.1s var(--out),transform 5s linear;filter:drop-shadow(0 18px 28px rgba(0,0,0,.55))}
@@ -334,25 +353,26 @@ h1.title em{font-style:italic;color:hsl(var(--hue),95%,70%)}
    ================================================================ */
 const STORY = {
   name: "Chrissi Powell",
+  headerName: "Chrissi Jackson",
   tagline: "Building intelligent systems that turn complex problems into practical solutions.",
   introTitle: "Practical solutions for an easier life and beautiful future",
   introSub: "Data Analytics · Workflow Automation · Research · Applied AI",
   acts: [
     { year:"Leadership | Systems Building", short:"Leadership", ghost:"Leadership", title:"Mission <em>Driven</em>", role:"Program Development · Leadership",
       story:"Helping companies stay <b>rooted in their mission</b> through <b>intentional</b> programming, <b>workflow</b> automation, and internal tool <b>development</b>. Metrics-driven and goal-oriented, with a strong ability to translate data into measurable results.",
-      notes:[["Team Lead Coordinator","Podium Education, Online"],["Consultant & Entrepreneur","Various Companies, USA"],["Lead Director","Grassroots Campaigns, San Diego"]], hue:330, stats:[["83","STAFF LED"],["$286,715","RAISED FOR NONPROFITS<br>GRASSROOTS CAMPAIGNS · 3 SEASONS"],["70,500","EVALUATIONS FOR 3,162 STUDENTS<br>PODIUM EDUCATION · 1 SEMESTER"]], tag:"Selected leadership totals", btn:"Learn more", works:["Leadership by the Numbers"] },
+      notes:[["Team Lead Coordinator","Podium Education, Online"],["Consultant & Entrepreneur","Various Companies, USA"],["Lead Director","Grassroots Campaigns, San Diego"]], hue:330, visual:"lead", cap:"", stats:[["83","STAFF LED"],["$286,715","RAISED FOR NONPROFITS<br>GRASSROOTS CAMPAIGNS · 3 SEASONS"],["70,500","EVALUATIONS FOR 3,162 STUDENTS<br>PODIUM EDUCATION · 1 SEMESTER"]], tag:"Selected leadership totals", btn:"Learn more", works:["Leadership by the Numbers"] },
     { year:"Builder", ghost:"Builder", title:"Practical <em>Solutions</em>", role:"Systems Thinker · Designer · Developer · Prompt Engineer",
       story:"Designing <b>tools that make life easier</b>. Building with AI.<br><b>Having a bit of fun</b> along the way.",
-      notes:[["Python\u00a0/ Pyodide\u00a0/ Cloudflare\u00a0/\u00a0Claude","Law-Cite-Buster"],["Workflow\u00a0Automation ChatGPT\u00a0/ Notion\u00a0/ Tableau\u00a0/\u00a0Slack","Podium Education"],["Claude\u00a0Code","Posey<br>Molecular Visualizer"]], hue:200, tag:"Projects", btn:"Selected Projects", cols:"minmax(0,1.12fr) minmax(0,1.23fr) minmax(0,.75fr)", mcols:"minmax(0,1.2fr) minmax(0,1.5fr) minmax(0,.9fr)", tight:true, works:["Law-Cite-Buster","Student Assessment Intelligent Dashboard","Posey Molecular Visualizer"] },
+      notes:[["Python\u00a0/ Pyodide\u00a0/ Cloudflare\u00a0/\u00a0Claude","Law-Cite-Buster"],["Workflow\u00a0Automation ChatGPT\u00a0/ Notion\u00a0/ Tableau\u00a0/\u00a0Slack","Podium Education"],["Claude\u00a0Code","Posey<br>Molecular Visualizer"]], hue:200, visual:"builds", tag:"Projects", btn:"Selected Projects", cols:"minmax(0,1.12fr) minmax(0,1.23fr) minmax(0,.75fr)", mcols:"minmax(0,1.2fr) minmax(0,1.5fr) minmax(0,.9fr)", tight:true, works:["Law-Cite-Buster","Student Assessment Intelligent Dashboard","Posey Molecular Visualizer"] },
     { year:"Data Analyst", ghost:"Data", title:"Data <em>In Action</em>", role:"Data Collection · Data Cleaning · Data Visuals",
       story:"Exploring and collecting data, creating <b>intelligent and interactive</b> data visuals that allow stakeholders to <b>understand and engage</b>.",
-      notes:[["Student Assessment Dashboard","Podium Education"],["Plant and Herb Library","Miracle Herb Garden"],["Molecular Docking","Dr. Klein-Seetharaman Lab at ASU"]], hue:150, btn:"Check it out", works:["Student Assessment Intelligent Dashboard","Miracle Herb Garden"] },
+      notes:[["Student Assessment Dashboard","Podium Education"],["Plant and Herb Library","Miracle Herb Garden"],["Molecular Docking","Dr. Klein-Seetharaman Lab at ASU"]], hue:150, visual:"data", cap:"", btn:"Check it out", works:["Student Assessment Intelligent Dashboard","Miracle Herb Garden"] },
     { year:"Author | Creator", ghost:"Author", title:"Content <em>Creation</em>", role:"Books · Worlds · Online Content",
       story:"Creating an easy, just, and playful world. <b>Join me</b> in the web.",
-      notes:[["Creator","Adventure Dog Walks"],["Author","The Reparations Handbook"],["Co-Author","2 Peer-Reviewed Publications"]], hue:28, btn:"Take a look", works:["Adventure Dog Walks","A Band For A Bird","The Reparations Handbook","Restitution for American Slavery: A forensic economics approach"] },
+      notes:[["Creator","Adventure Dog Walks"],["Author","The Reparations Handbook"],["Co-Author","2 Peer-Reviewed Publications"]], hue:28, visual:"author", cap:"", btn:"Take a look", works:["Adventure Dog Walks","A Band For A Bird","The Reparations Handbook","Restitution for American Slavery: A forensic economics approach"] },
     { year:"Horizon", ghost:"Horizon", title:"Chrissi <em>Powell</em>", role:"About me",
       story:"I am an honors undergraduate <b>plant and health span researcher</b>, studying <b>developmental biology</b> and <b>computational neuroscience</b> at Arizona State University. I'm always looking to work on <b>meaningful projects</b>, and am open to interdisciplinary collaborations.",
-      notes:[["Researcher","Dr. Klein-Seetharaman Lab at ASU"],["President","Pre-Health Integrative Medicine Club at ASU"],["Court Appointed Special Advocate","Voices for Children"]], hue:48, btn:"Explore the research", mail:true, works:["Multibaric Oxygen Exposure Induces Mitochondrial Adaptation","Reserve Energy: A quantitative thermodynamic measure of intrinsic capacity and its application to healthspan improvement using synergistic hormetic interventions in humans"] }
+      notes:[["Researcher","Dr. Klein-Seetharaman Lab at ASU"],["President","Pre-Health Integrative Medicine Club at ASU"],["Court Appointed Special Advocate","Voices for Children"]], hue:48, visual:"research", cap:"", btn:"Explore the research", mail:true, works:["Multibaric Oxygen Exposure Induces Mitochondrial Adaptation","Reserve Energy: A quantitative thermodynamic measure of intrinsic capacity and its application to healthspan improvement using synergistic hormetic interventions in humans"] }
   ],
   works: [
     { title:"Adventure Dog Walks", imgs:["img/adventure-dog-walks.jpg","img/adventure-dog-walks-ep1.jpg"], type:"Online Content", year:"", hue:180, role:"Creator", desc:"A bilingual adventure show for kids with Ruthie and Raja, Spanish first. New episodes on Saturdays. Shown here: the channel banner and the Episode 1 thumbnail.", link:"" },
@@ -378,8 +398,281 @@ const A=STORY.acts, N=A.length;
 let cur=0, playing=false, timer=null, raf=null, t0=0, mode="story";
 const DUR=7000;
 
+/* leadership totals visual ------------------------------------------ */
+function leadArt(hue){
+  const H=(s,l,a=1)=>`hsla(${hue},${s}%,${l}%,${a})`, id="ld"+hue;
+  const G=[49,34];let dots="",k=0;
+  G.forEach((n,g)=>{const x0=g?292:200;for(let j=0;j<n;j++,k++){const c=j%5,r=Math.floor(j/5);dots+=`<circle class="dot" style="animation-delay:${(.5+k*.018).toFixed(2)}s" cx="${x0+c*13}" cy="${70+r*12.6}" r="3.8" fill="${H(90,72,g?.7:1)}"/>`}});
+  const num=(x,y,size,to,pre="",anchor="start")=>`<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="Instrument Serif,Georgia,serif" font-style="italic" font-size="${size}" fill="url(#t${id})" data-to="${to}" data-pre="${pre}">${pre}${to.toLocaleString("en-US")}</text>`;
+  const lab=(x,y,t,anchor="start")=>`<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="JetBrains Mono,Menlo,monospace" font-size="11" letter-spacing="1.6" fill="${H(40,82,.75)}">${t}</text>`;
+  return `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet" overflow="visible" xmlns="http://www.w3.org/2000/svg"><defs>
+  <linearGradient id="b${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${H(38,15)}"/><stop offset="1" stop-color="${H(45,5)}"/></linearGradient>
+  <radialGradient id="g${id}" gradientUnits="userSpaceOnUse" cx="290" cy="150" r="420"><stop offset="0" stop-color="${H(95,60,.45)}"/><stop offset="1" stop-color="${H(95,50,0)}"/></radialGradient>
+  <linearGradient id="t${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${H(90,88)}"/><stop offset="1" stop-color="${H(80,62)}"/></linearGradient>
+  <pattern id="l${id}" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#fff" opacity=".035"/></pattern></defs>
+  <rect x="-800" y="-400" width="2000" height="1300" fill="url(#b${id})"/><rect x="-800" y="-400" width="2000" height="1300" fill="url(#g${id})"/><rect x="-800" y="-400" width="2000" height="1300" fill="url(#l${id})"/>
+  ${num(40,150,84,83)}${lab(40,176,"STAFF LED")}${dots}
+  <line x1="40" y1="204" x2="360" y2="204" stroke="${H(80,85,.22)}"/>
+  ${num(40,268,62,286715,"$")}${lab(40,294,"RAISED FOR NONPROFITS")}${lab(40,311,"GRASSROOTS CAMPAIGNS · 3 SEASONS").replace("0.75)","1)")}
+  <line x1="40" y1="330" x2="360" y2="330" stroke="${H(80,85,.22)}"/>
+  ${num(40,388,56,70500)}${lab(40,414,"EVALUATIONS COMPLETED")}${lab(40,431,"PODIUM EDUCATION · 1 SEMESTER").replace("0.75)","1)")}
+  ${num(360,388,40,3162,"","end")}${lab(360,414,"STUDENTS","end")}</svg>`;
+}
+/* projects: three app windows, each in its own app's look ------------ */
+function buildArt(hue){
+  const H=(s,l,a=1)=>`hsla(${hue},${s}%,${l}%,${a})`, id="bd"+hue;
+  const mono='font-family="JetBrains Mono,Menlo,monospace"';
+  const bar=(x,y,w,fill,dots,label,lc)=>`<path d="M${x} ${y+22}V${y+8}a8 8 0 0 1 8-8H${x+w-8}a8 8 0 0 1 8 8V${y+22}z" fill="${fill}"/>
+    ${[0,1,2].map(i=>`<circle cx="${x+13+i*10}" cy="${y+11}" r="3" fill="${dots}"/>`).join("")}<text x="${x+w-10}" y="${y+14.5}" text-anchor="end" ${mono} font-size="8.5" letter-spacing="1.2" fill="${lc}">${label}</text>`;
+
+  /* Law-Cite-Buster: white brief, claret rule, Spectral wordmark, citations checked or flagged */
+  const lcb=(x,y)=>{const w=240,h=150,ws=[150,128,160,116];let rows="";
+    ["ok","ok","bad","ok"].forEach((st,k)=>{const yy=y+84+k*16,bad=st==="bad";
+      rows+=`<rect x="${x+16}" y="${yy-2}" width="${ws[k]}" height="4" rx="2" fill="#dedcd6"/>
+      <rect class="scan" style="animation-delay:${1+k*.22}s" x="${x+14}" y="${yy-5}" width="${ws[k]+4}" height="10" rx="3" fill="${bad?"#8e1f2f":"#2e5a32"}" opacity=".14"/>
+      <g class="pop" style="animation-delay:${1.15+k*.22}s"><circle cx="${x+w-24}" cy="${yy}" r="6.5" fill="${bad?"#8e1f2f":"#2e5a32"}"/>${bad
+        ?`<path d="M${x+w-26.6} ${yy-2.6}l5.2 5.2M${x+w-21.4} ${yy-2.6}l-5.2 5.2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>`
+        :`<path d="M${x+w-27} ${yy}l2.2 2.3 4.2-4.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`}</g>`});
+    return `<g class="bcard" style="animation-delay:.35s"><g class="float"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#ffffff" filter="url(#sh${id})"/>
+    ${bar(x,y,w,"#f1f0ec","#d3d1cb","LAW-CITE-BUSTER","#86847e")}<rect x="${x}" y="${y+22}" width="${w}" height="3" fill="#8e1f2f"/>
+    <rect x="${x+16}" y="${y+38}" width="22" height="22" rx="5" fill="#8e1f2f"/><path d="M${x+21.5} ${y+49.5}l3.8 4 6.6-8.4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="${x+46}" y="${y+55}" font-family="Spectral,Instrument Serif,Georgia,serif" font-size="18" font-weight="500" fill="#0a0a0a" letter-spacing="-.4">Law-Cite-<tspan fill="#8e1f2f">Buster</tspan></text>${rows}</g></g>`};
+
+  /* Student assessment dashboard: KPI tiles, bars and a trend line */
+  const dsh=(x,y)=>{const w=240,h=148,base=y+132,hs=[30,44,26,52,40,60,48,68];
+    const bars=hs.map((v,j)=>`<rect class="bbar" style="animation-delay:${.95+j*.06}s" x="${x+16+j*15}" y="${base-v}" width="9" height="${v}" rx="2" fill="${j===7?"#7ee0c3":"#2f8a76"}"/>`).join("");
+    const pts=hs.map((v,j)=>`${x+20.5+j*15},${base-v-9}`).join(" ");
+    return `<g class="bcard" style="animation-delay:.6s"><g class="float f2"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#0f1719" stroke="#22343a" filter="url(#sh${id})"/>
+    ${bar(x,y,w,"#152126","#2c4148","PERFORMANCE STUDIO","#6f8d93")}
+    ${[0,1,2].map(i=>`<rect x="${x+150}" y="${y+32+i*36}" width="76" height="29" rx="5" fill="#15242a" stroke="#22343a"/><rect x="${x+158}" y="${y+39+i*36}" width="${[30,42,26][i]}" height="3.5" rx="1.75" fill="#4d6d74"/><rect x="${x+158}" y="${y+48+i*36}" width="${[52,38,58][i]}" height="5" rx="2.5" fill="${["#7ee0c3","#f0c46b","#8fb8ff"][i]}"/>`).join("")}
+    <line x1="${x+12}" y1="${base}" x2="${x+140}" y2="${base}" stroke="#2c4148"/>${bars}
+    <polyline class="draw" points="${pts}" fill="none" stroke="#f0c46b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" pathLength="1"/></g></g>`};
+
+  /* Posey: black viewport, console side panel, blue pocket arc, amber ligand, dashed contacts */
+  const pos=(x,y)=>{const w=240,h=150,cx=x+90,cy=y+84;
+    const hex=[0,1,2,3,4,5].map(i=>{const a=Math.PI/3*i-Math.PI/2;return `${(cx+15*Math.cos(a)).toFixed(1)},${(cy+15*Math.sin(a)).toFixed(1)}`}).join(" ");
+    return `<g class="bcard" style="animation-delay:.85s"><g class="float f3"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#000" stroke="#26262b" filter="url(#sh${id})"/>
+    ${bar(x,y,w,"#0d0d0f","#2a2a30","POSEY","#66666e")}
+    <path d="M${x+168} ${y+22}H${x+w}V${y+h-8}a8 8 0 0 1-8 8H${x+168}z" fill="#0d0d0f"/><line x1="${x+168}" y1="${y+22}" x2="${x+168}" y2="${y+h}" stroke="#26262b"/>
+    ${["#54b6ff","#52d2a0","#f0a33c","#b58cff"].map((c,i)=>`<circle cx="${x+180}" cy="${y+42+i*24}" r="3.2" fill="${c}"/><rect x="${x+188}" y="${y+40+i*24}" width="${[36,28,40,24][i]}" height="4" rx="2" fill="#2a2a30"/>`).join("")}
+    <path d="M${x+28} ${y+66}a62 62 0 0 0 124 0" fill="none" stroke="#54b6ff" stroke-width="7" stroke-linecap="round"/>
+    <path d="M${x+38} ${y+60}a52 52 0 0 0 104 0" fill="none" stroke="#54b6ff" stroke-width="1" opacity=".35"/>
+    <line class="hb" x1="${cx-13}" y1="${cy+8}" x2="${cx-40}" y2="${cy+30}" stroke="#52d2a0" stroke-width="1.6" stroke-dasharray="3 3"/>
+    <line class="hb" x1="${cx}" y1="${cy+15}" x2="${cx+3}" y2="${cy+43}" stroke="#52d2a0" stroke-width="1.6" stroke-dasharray="3 3"/>
+    <line class="hb" x1="${cx+37}" y1="${cy-20}" x2="${cx+54}" y2="${cy+22}" stroke="#ff8fc7" stroke-width="1.6" stroke-dasharray="3 3"/>
+    <polygon points="${hex}" fill="none" stroke="#f0a33c" stroke-width="2.6" stroke-linejoin="round"/>
+    <line x1="${cx+13}" y1="${cy-7.5}" x2="${cx+31}" y2="${cy-18}" stroke="#f0a33c" stroke-width="2.6" stroke-linecap="round"/><circle cx="${cx+36}" cy="${cy-21}" r="5" fill="#f0a33c"/></g></g>`};
+
+  return `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet" overflow="visible" xmlns="http://www.w3.org/2000/svg"><defs>
+  <linearGradient id="b${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${H(38,15)}"/><stop offset="1" stop-color="${H(45,5)}"/></linearGradient>
+  <radialGradient id="g${id}" gradientUnits="userSpaceOnUse" cx="290" cy="150" r="420"><stop offset="0" stop-color="${H(95,60,.45)}"/><stop offset="1" stop-color="${H(95,50,0)}"/></radialGradient>
+  <pattern id="l${id}" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#fff" opacity=".035"/></pattern>
+  <filter id="sh${id}" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="12" stdDeviation="11" flood-color="#000" flood-opacity=".55"/></filter></defs>
+  <rect x="-800" y="-400" width="2000" height="1300" fill="url(#b${id})"/><rect x="-800" y="-400" width="2000" height="1300" fill="url(#g${id})"/><rect x="-800" y="-400" width="2000" height="1300" fill="url(#l${id})"/>
+  ${lcb(30,32)}${dsh(130,168)}${pos(36,300)}</svg>`;
+}
+
+/* data: collect, clean, visualize ---------------------------------- */
+function dataArt(hue){
+  const H=(s,l,a=1)=>`hsla(${hue},${s}%,${l}%,${a})`, id="dt"+hue;
+  let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+  const mono='font-family="JetBrains Mono,Menlo,monospace"', serif='font-family="Instrument Serif,Georgia,serif" font-style="italic"';
+  const still=typeof matchMedia!=="undefined"&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const C=[H(85,62),H(55,78),"#f0a33c"], CX=[80,200,320], SY=150;
+  const stage=(y,n,t)=>`<text x="22" y="${y}" ${mono} font-size="8" letter-spacing="1.6" fill="${H(40,80,.55)}">${n}</text><text x="22" y="${y+14}" ${mono} font-size="10" letter-spacing="1.8" fill="${H(60,88,.9)}">${t}</text>`;
+
+  /* 01 collect: a messy cloud of raw records, some of them bad */
+  let cloud="",flow="";
+  for(let k=0;k<46;k++){const x=96+rnd()*262,y=34+rnd()*86,bad=rnd()<.16,sh=k%3,d=(.3+rnd()*.9).toFixed(2),f=["",' f2',' f3'][k%3];
+    const g=bad?`<path d="M${x-3} ${y-3}l6 6m0-6l-6 6" stroke="hsla(0,70%,66%,.75)" stroke-width="1.4" stroke-linecap="round"/>`
+      :sh===0?`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1.6+rnd()*1.8).toFixed(1)}" fill="${H(15,78,.55)}"/>`
+      :sh===1?`<rect x="${(x-2).toFixed(1)}" y="${(y-2).toFixed(1)}" width="4" height="4" fill="${H(15,78,.45)}" transform="rotate(${(rnd()*90).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`
+      :`<path d="M${x.toFixed(1)} ${(y-3).toFixed(1)}l3 5h-6z" fill="${H(15,78,.45)}"/>`;
+    cloud+=`<g class="pop" style="animation-delay:${d}s"><g class="float${f}">${g}</g></g>`;
+    /* moving records: bad ones stop at the filter, good ones drop into a lane */
+    if(!still&&k<30){const L=k%3,sx=150+L*50,dur=(3.4+rnd()*1.6).toFixed(1),beg=(1.6+rnd()*4).toFixed(1);
+      const path=bad?`M${x.toFixed(1)} ${y.toFixed(1)}L${(x*.6+sx*.4).toFixed(1)} ${SY-4}`:`M${x.toFixed(1)} ${y.toFixed(1)}L${sx} ${SY-4}L${sx} ${SY+8}C${sx} ${SY+46} ${CX[L]} ${SY+40} ${CX[L]} 236`;
+      flow+=`<circle r="${bad?2.4:2.6}" fill="${bad?"hsla(0,70%,66%,.9)":C[L]}" opacity="0"><animateMotion path="${path}" dur="${dur}s" begin="${beg}s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;${bad?"0;0":"1;0"}" keyTimes="0;.1;.6;.85;1" dur="${dur}s" begin="${beg}s" repeatCount="indefinite"/></circle>`}}
+
+  /* 02 clean: a glowing filter and three lanes */
+  const mesh=Array.from({length:29},(_,i)=>`<line x1="${60+i*10}" y1="${SY-3}" x2="${60+i*10}" y2="${SY+3}" stroke="${H(70,78,.55)}" stroke-width="1"/>`).join("");
+  const filt=`<g filter="url(#gl${id})"><line x1="56" y1="${SY}" x2="344" y2="${SY}" stroke="${H(80,70,.8)}" stroke-width="1.6"/>${mesh}</g>`;
+  const lanes=[0,1,2].map(L=>{const sx=150+L*50;return `<path class="hb" d="M${sx} ${SY+8}C${sx} ${SY+46} ${CX[L]} ${SY+40} ${CX[L]} 236" stroke="${C[L]}" stroke-opacity=".45" stroke-width="1.2" stroke-dasharray="2 4" fill="none"/>`}).join("");
+
+  /* 03 visualize: one small chart per project */
+  const card=(x)=>`<rect x="${x-54}" y="240" width="108" height="124" rx="9" fill="${H(50,7,.82)}" stroke="${H(70,70,.18)}"/>`;
+  const by=350;
+  /* assessment dashboard: bars with a trend line */
+  const hs=[.38,.5,.45,.62,.58,.76,.9];
+  const bars=hs.map((v,j)=>`<rect class="bbar" style="animation-delay:${(1+j*.06).toFixed(2)}s" x="${36+j*13}" y="${(by-v*82).toFixed(1)}" width="9" height="${(v*82).toFixed(1)}" rx="2" fill="${C[0]}" fill-opacity="${(.45+j*.07).toFixed(2)}"/>`).join("");
+  const tl=`<path class="draw" style="animation-delay:1.5s" pathLength="1" d="M${hs.map((v,j)=>`${40.5+j*13} ${(by-v*82-9).toFixed(1)}`).join("L")}" stroke="${H(60,92)}" stroke-width="1.6" fill="none" stroke-linejoin="round"/>`;
+  const p1=`${card(80)}<line x1="32" y1="${by+.5}" x2="128" y2="${by+.5}" stroke="${H(60,80,.25)}"/>${bars}${tl}`;
+  /* plant library: a waffle of leaves, sorted by family */
+  let p2=card(200);
+  for(let r=0;r<5;r++)for(let c=0;c<5;c++){const fam=Math.min(2,Math.floor((r*5+c)/9)),x=164+c*18,y=258+r*19;
+    p2+=`<g transform="translate(${x} ${y+8}) rotate(${(c%2?18:-18)})"><path class="pop" style="animation-delay:${(1+(r*5+c)*.03).toFixed(2)}s" d="M0 6c-6-2.6-6-12 0-14c6 2.6 6 11.4 0 14z" fill="${[H(55,78),H(70,60),H(40,88)][fam]}" fill-opacity="${fam===1?.85:.95}"/></g>`}
+  /* molecular docking: poses by score, best pose ringed in amber */
+  let p3=card(320);const pts=[];
+  for(let k=0;k<18;k++){const t=.04+k/17*.92,q=1-t,x=274*q*q+604*t*q+360*t*t,y=262*q*q+720*t*q+286*t*t-4-rnd()*20;if(Math.abs(t-.57)>.06)pts.push([x,y])}
+  p3+=`<path class="draw" style="animation-delay:1.3s" pathLength="1" d="M274 262Q302 360 360 286" stroke="#f0a33c" stroke-opacity=".35" stroke-width="1.2" stroke-dasharray="3 3" fill="none"/>`;
+  p3+=pts.map(([x,y],k)=>`<circle class="pop" style="animation-delay:${(1.1+k*.04).toFixed(2)}s" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.4" fill="${H(60,82,.75)}"/>`).join("");
+  p3+=`<g transform="translate(316 318)"><circle class="pop" style="animation-delay:1.8s" r="4" fill="#f0a33c"/><circle class="ring" r="9" fill="none" stroke="#f0a33c" stroke-width="1.2" stroke-dasharray="3 3"/></g>`;
+  p3+=`<polygon points="${[0,1,2,3,4,5].map(i=>`${(348+7*Math.cos(Math.PI/3*i)).toFixed(1)},${(344+7*Math.sin(Math.PI/3*i)).toFixed(1)}`).join(" ")}" fill="none" stroke="#f0a33c" stroke-width="1.6"/><line x1="324" y1="323" x2="341" y2="339" stroke="#f0a33c" stroke-opacity=".6" stroke-dasharray="2 2"/>`;
+
+  const key=(x,sw,lines,org)=>{const y0=lines.length>1?412:420;return `<g>${sw}<text x="${x}" y="${y0}" text-anchor="middle" ${serif} font-size="14" fill="${H(60,90)}">${lines.map((t,i)=>`<tspan x="${x}" dy="${i?15:0}">${t}</tspan>`).join("")}</text><text x="${x}" y="442" text-anchor="middle" ${mono} font-size="7.5" letter-spacing="1.3" fill="${H(40,80,.6)}">${org}</text></g>`};
+
+  return `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet" overflow="visible" xmlns="http://www.w3.org/2000/svg"><defs>
+  <linearGradient id="b${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${H(38,13)}"/><stop offset="1" stop-color="${H(45,4)}"/></linearGradient>
+  <radialGradient id="g${id}" gradientUnits="userSpaceOnUse" cx="200" cy="170" r="250"><stop offset="0" stop-color="${H(95,55,.4)}"/><stop offset=".6" stop-color="${H(95,40,.1)}"/><stop offset="1" stop-color="${H(95,40,0)}"/></radialGradient>
+  <pattern id="l${id}" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#fff" opacity=".035"/></pattern>
+  <filter id="gl${id}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <rect x="-800" y="-400" width="2000" height="1300" fill="url(#b${id})"/><rect x="-800" y="-400" width="2000" height="1300" fill="url(#g${id})"/><rect x="-800" y="-400" width="2000" height="1300" fill="url(#l${id})"/>
+  ${stage(40,"01","COLLECT")}${stage(SY-16,"02","CLEAN")}${stage(206,"03","VISUALIZE")}
+  ${cloud}${lanes}${filt}<g filter="url(#gl${id})">${p1}${p2}${p3}</g>${flow}
+  <line x1="140" y1="386" x2="140" y2="444" stroke="${H(70,70,.15)}"/><line x1="260" y1="386" x2="260" y2="444" stroke="${H(70,70,.15)}"/>
+  ${key(80,`<rect x="74.5" y="386" width="11" height="11" rx="2.5" fill="${C[0]}"/>`,["Assessment","Dashboard"],"PODIUM")}
+  ${key(200,`<path d="M200 398c-5-2.2-5-10 0-12c5 2.2 5 10 0 12z" fill="${C[1]}"/>`,["Plant and Herb","Library"],"HERB GARDEN")}
+  ${key(320,`<polygon points="${[0,1,2,3,4,5].map(i=>`${(320+6*Math.cos(Math.PI/3*i)).toFixed(1)},${(391.5+6*Math.sin(Math.PI/3*i)).toFixed(1)}`).join(" ")}" fill="none" stroke="#f0a33c" stroke-width="1.8"/>`,["Molecular","Docking"],"ASU LAB")}</svg>`;
+}
+
+/* about me: a tree of interests, leaves on one side, neurons on the other */
+function researchArt(hue){
+  const H=(s,l,a=1)=>`hsla(${hue},${s}%,${l}%,${a})`, id="rs"+hue;
+  let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+  const mono='font-family="JetBrains Mono,Menlo,monospace"', serif='font-family="Instrument Serif,Georgia,serif" font-style="italic"';
+  const still=typeof matchMedia!=="undefined"&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const LEAF="hsl(128,42%,62%)", NEU="hsl(196,78%,68%)", HEART="hsl(345,72%,72%)", AMB="#f0a33c";
+  const cx=200, GY=306, TOP=214;
+  const hexP=(x,y,r)=>[0,1,2,3,4,5].map(i=>`${(x+r*Math.cos(Math.PI/3*i)).toFixed(1)},${(y+r*Math.sin(Math.PI/3*i)).toFixed(1)}`).join(" ");
+  const f=n=>n.toFixed(1);
+
+  /* crown: a branching tree; tips on the left grow leaves, tips on the right become neurons */
+  let br="",tips=[],nodes=[];
+  const grow=(x,y,a,len,d,trail)=>{const x2=x+Math.cos(a)*len,y2=y+Math.sin(a)*len,bend=(rnd()-.5)*len*.35,
+      mx=(x+x2)/2+Math.cos(a+Math.PI/2)*bend,my=(y+y2)/2+Math.sin(a+Math.PI/2)*bend,side=x2<cx?-1:1;
+    const col=d>3?H(40,80,.85):side<0?LEAF:NEU;
+    br+=`<path class="draw" style="animation-delay:${(.5+(6-d)*.22).toFixed(2)}s" pathLength="1" d="M${f(x)} ${f(y)}Q${f(mx)} ${f(my)} ${f(x2)} ${f(y2)}" stroke="${col}" stroke-opacity="${d>3?.9:.75}" stroke-width="${(.7+d*.55).toFixed(2)}" fill="none" stroke-linecap="round"/>`;
+    const t=trail+`L${f(x2)} ${f(y2)}`;
+    if(d===0){tips.push({x:x2,y:y2,a,side,t});return}if(d===3)nodes.push({x:x2,y:y2,side});
+    const n=d>4?2:(rnd()<.3?3:2);
+    for(let k=0;k<n;k++){const sp=n===2?(k?1:-1)*(.36+rnd()*.24):(k-1)*.52;grow(x2,y2,a+sp,len*(.74+rnd()*.08),d-1,t)}};
+  grow(cx,TOP,-Math.PI/2,48,6,`M${cx} ${GY}L${cx} ${TOP}`);
+
+  let ends="";
+  tips.forEach((p,k)=>{const dl=(2+k*.02).toFixed(2);
+    if(p.side<0){const ang=(p.a*180/Math.PI+90).toFixed(0);
+      ends+=`<g transform="translate(${f(p.x)} ${f(p.y)}) rotate(${ang})"><path class="pop" style="animation-delay:${dl}s" d="M0 1c-4.6-2.2-4.6-10 0-12c4.6 2.2 4.6 10 0 12z" fill="${LEAF}" fill-opacity="${(.65+rnd()*.35).toFixed(2)}"/></g>`}
+    else{ends+=`<g class="pop" style="animation-delay:${dl}s"><circle cx="${f(p.x)}" cy="${f(p.y)}" r="3.4" fill="${NEU}"/>${[-.8,0,.8].map(o=>`<line x1="${f(p.x)}" y1="${f(p.y)}" x2="${f(p.x+Math.cos(p.a+o)*8)}" y2="${f(p.y+Math.sin(p.a+o)*8)}" stroke="${NEU}" stroke-width=".9"/>`).join("")}</g>`;
+      if(k%3===0)ends+=`<circle class="ring" cx="${f(p.x)}" cy="${f(p.y)}" r="5.5" fill="none" stroke="${NEU}" stroke-opacity=".5" stroke-dasharray="2 2"/>`}});
+
+  /* signals and sap travelling from the roots out to the tips */
+  let flow="";
+  if(!still)tips.filter((_,k)=>k%3===1).forEach((p,k)=>{const dur=(2.6+rnd()*1.4).toFixed(1),beg=(2.4+k*.55).toFixed(1);
+    flow+=`<circle r="${p.side<0?2:2.3}" fill="${p.side<0?LEAF:NEU}" opacity="0"><animateMotion path="${p.t}" dur="${dur}s" begin="${beg}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="${dur}s" begin="${beg}s" repeatCount="indefinite"/></circle>`});
+
+  /* trunk: two strands twisting like DNA */
+  let s1="",s2="",rungs="";const TN=40;
+  for(let i=0;i<=TN;i++){const y=GY-(GY-TOP)*i/TN,ph=i/TN*Math.PI*3,w=6.5-i/TN*3,x1=cx+Math.sin(ph)*w,x2=cx-Math.sin(ph)*w;
+    s1+=(i?"L":"M")+f(x1)+" "+f(y);s2+=(i?"L":"M")+f(x2)+" "+f(y);if(i%4===2)rungs+=`<line x1="${f(x1)}" y1="${f(y)}" x2="${f(x2)}" y2="${f(y)}" stroke="${H(60,85,.35)}" stroke-width="1.2"/>`}
+  const trunk=`${rungs}<path class="draw" style="animation-delay:.2s" pathLength="1" d="${s1}" stroke="${H(85,70)}" stroke-width="2.2" fill="none"/><path class="draw" style="animation-delay:.3s" pathLength="1" d="${s2}" stroke="${H(60,86,.8)}" stroke-width="2.2" fill="none"/>`;
+
+  /* roots, with a heart held in them */
+  let roots="";
+  const root=(x,y,a,len,d)=>{const x2=x+Math.cos(a)*len,y2=y+Math.sin(a)*len*.55;
+    roots+=`<path class="draw" style="animation-delay:${(.2+(4-d)*.15).toFixed(2)}s" pathLength="1" d="M${f(x)} ${f(y)}Q${f((x+x2)/2+(rnd()-.5)*8)} ${f((y+y2)/2+4)} ${f(x2)} ${f(y2)}" stroke="${H(40,70,.45)}" stroke-width="${(.6+d*.45).toFixed(2)}" fill="none" stroke-linecap="round"/>`;
+    if(d>0)for(let k=0;k<2;k++)root(x2,y2,a+(k?1:-1)*(.3+rnd()*.3),len*.72,d-1)};
+  root(cx,GY,Math.PI/2-.9,30,4);root(cx,GY,Math.PI/2+.9,30,4);root(cx,GY,Math.PI/2,22,3);
+  const ground=`<path d="M40 ${GY}Q200 ${GY-6} 360 ${GY}" stroke="${H(60,80,.18)}" fill="none"/>`;
+
+  /* the three roles, placed on the tree */
+  const pn=nodes.filter(n=>n.side<0).reduce((m,n)=>n.x<m.x?n:m,nodes[0]);
+  const minY=Math.min(...tips.map(p=>p.y)),research=`<g transform="translate(${cx} ${f((minY+TOP)/2-8)})"><circle class="ring" r="15" fill="none" stroke="${AMB}" stroke-opacity=".6" stroke-dasharray="3 3"/><g class="pop" style="animation-delay:2.4s"><circle r="10" fill="${H(50,8)}" stroke="${AMB}" stroke-width="1.4"/><polygon points="${hexP(0,0,5.5)}" fill="none" stroke="${AMB}" stroke-width="1.8"/></g></g>`;
+  const pres=`<g transform="translate(${f(pn.x)} ${f(pn.y)})"><g class="pop" style="animation-delay:2.6s"><circle r="13" fill="${H(50,8,.85)}" stroke="${LEAF}" stroke-opacity=".6"/>${[0,1,2,3,4,5].map(i=>{const a=i/6*Math.PI*2;return `<circle cx="${f(Math.cos(a)*9)}" cy="${f(Math.sin(a)*9)}" r="2.6" fill="${LEAF}"/>`}).join("")}<circle r="4" fill="${HEART}" fill-opacity=".9"/></g></g>`;
+  const casa=`<g transform="translate(${cx} 338)"><g class="pop" style="animation-delay:1.4s"><circle r="12" fill="${H(50,8)}" stroke="${HEART}" stroke-opacity=".7"/><path d="M0 5.5l-6-6a3.6 3.6 0 0 1 6-4.4a3.6 3.6 0 0 1 6 4.4z" fill="${HEART}"/></g></g>`;
+
+  const tag=(x,y,lines,anchor,col)=>`<text x="${x}" y="${y}" text-anchor="${anchor}" ${mono} font-size="7.5" letter-spacing="1.4" fill="${col}">${lines.map((t,i)=>`<tspan x="${x}" dy="${i?11:0}">${t}</tspan>`).join("")}</text>`;
+  const tags=tag(22,30,["PLANT &amp;","HEALTH SPAN"],"start",LEAF)+tag(378,30,["COMPUTATIONAL","NEUROSCIENCE"],"end",NEU)+tag(214,262,["DEVELOPMENTAL","BIOLOGY"],"start",H(60,85,.8));
+
+  const key=(x,sw,lines,org)=>{const y0=lines.length>1?412:420;return `<g>${sw}<text x="${x}" y="${y0}" text-anchor="middle" ${serif} font-size="14" fill="${H(60,90)}">${lines.map((t,i)=>`<tspan x="${x}" dy="${i?15:0}">${t}</tspan>`).join("")}</text><text x="${x}" y="442" text-anchor="middle" ${mono} font-size="7.5" letter-spacing="${org.length>16?1:1.3}" fill="${H(40,80,.6)}">${org}</text></g>`};
+
+  return `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet" overflow="visible" xmlns="http://www.w3.org/2000/svg"><defs>
+  <linearGradient id="b${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${H(38,13)}"/><stop offset="1" stop-color="${H(45,4)}"/></linearGradient>
+  <radialGradient id="g${id}" gradientUnits="userSpaceOnUse" cx="200" cy="150" r="250"><stop offset="0" stop-color="${H(95,55,.42)}"/><stop offset=".6" stop-color="${H(95,40,.1)}"/><stop offset="1" stop-color="${H(95,40,0)}"/></radialGradient>
+  <pattern id="l${id}" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#fff" opacity=".035"/></pattern>
+  <filter id="gl${id}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <rect x="-800" y="-400" width="2000" height="1300" fill="url(#b${id})"/><rect x="-800" y="-400" width="2000" height="1300" fill="url(#g${id})"/><rect x="-800" y="-400" width="2000" height="1300" fill="url(#l${id})"/>
+  ${tags}${ground}<g filter="url(#gl${id})">${roots}${trunk}${br}${ends}${research}${pres}${casa}</g>${flow}
+  <line x1="140" y1="386" x2="140" y2="444" stroke="${H(70,70,.15)}"/><line x1="260" y1="386" x2="260" y2="444" stroke="${H(70,70,.15)}"/>
+  ${key(80,`<polygon points="${hexP(80,391.5,6)}" fill="none" stroke="${AMB}" stroke-width="1.8"/>`,["Researcher"],"ASU LAB")}
+  ${key(200,`<g transform="translate(200 391.5)">${[0,1,2,3,4,5].map(i=>{const a=i/6*Math.PI*2;return `<circle cx="${f(Math.cos(a)*6)}" cy="${f(Math.sin(a)*6)}" r="1.7" fill="${LEAF}"/>`}).join("")}<circle r="2.4" fill="${HEART}"/></g>`,["President"],"PRE-HEALTH CLUB")}
+  ${key(320,`<path d="M320 397l-6-6a3.6 3.6 0 0 1 6-4.4a3.6 3.6 0 0 1 6 4.4z" fill="${HEART}"/>`,["Court Appointed","Special Advocate"],"VOICES FOR CHILDREN")}</svg>`;
+}
+
+/* content creation: imagine, write, share -------------------------- */
+function authorArt(hue){
+  const H=(s,l,a=1)=>`hsla(${hue},${s}%,${l}%,${a})`, id="au"+hue;
+  let seed=19;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+  const mono='font-family="JetBrains Mono,Menlo,monospace"', serif='font-family="Instrument Serif,Georgia,serif" font-style="italic"';
+  const still=typeof matchMedia!=="undefined"&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const C=[H(85,62),H(45,86),"hsl(190,62%,66%)"], CX=[80,200,320], SY=150;
+  const stage=(y,n,t)=>`<text x="22" y="${y}" ${mono} font-size="8" letter-spacing="1.6" fill="${H(40,80,.55)}">${n}</text><text x="22" y="${y+14}" ${mono} font-size="10" letter-spacing="1.8" fill="${H(60,88,.9)}">${t}</text>`;
+
+  /* 01 imagine: loose letters and sparks drifting like ideas */
+  const abc="abcdefghijklmnopqrstuvwxyz";let cloud="",flow="";
+  for(let k=0;k<40;k++){const x=100+rnd()*256,y=48+rnd()*72,spark=rnd()<.28,d=(.3+rnd()*.9).toFixed(2),f=["",' f2',' f3'][k%3];
+    const g=spark?`<path d="M${x.toFixed(1)} ${(y-4).toFixed(1)}l1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2 2.8-1.2z" fill="${H(90,78,.8)}"/>`
+      :`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" ${serif} font-size="${(10+rnd()*9).toFixed(0)}" fill="${H(30,82,(.35+rnd()*.4).toFixed(2))}" text-anchor="middle">${abc[Math.floor(rnd()*26)]}</text>`;
+    cloud+=`<g class="pop" style="animation-delay:${d}s"><g class="float${f}">${g}</g></g>`;
+    if(!still&&k<27){const L=k%3,sx=150+L*50,dur=(3.6+rnd()*1.6).toFixed(1),beg=(1.6+rnd()*4).toFixed(1);
+      const path=`M${x.toFixed(1)} ${y.toFixed(1)}L${sx} ${SY-6}L${sx} ${SY+8}C${sx} ${SY+46} ${CX[L]} ${SY+40} ${CX[L]} 236`;
+      flow+=`<circle r="2.5" fill="${C[L]}" opacity="0"><animateMotion path="${path}" dur="${dur}s" begin="${beg}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="${dur}s" begin="${beg}s" repeatCount="indefinite"/></circle>`}}
+
+  /* 02 write: a handwritten line, with a nib that keeps writing */
+  const hand=`M58 ${SY+6}`+Array.from({length:17},(_,i)=>i%4===3?"c4 -1 8 -4 10 -6c2 -2 4 0 6 6":"c6 -2 10 -10 8 -16c-2 -4 -8 -2 -6 6c1 6 6 10 14 10").join("");
+  const write=`<g filter="url(#gl${id})"><path class="draw" style="animation-delay:.9s" pathLength="1" d="${hand}" stroke="${H(70,74,.85)}" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+    ${still?"":`<g><animateMotion path="${hand}" dur="7s" begin="1s" repeatCount="indefinite"/><path d="M0 0l4-12 3 1-4 12z" fill="${H(60,90)}" transform="rotate(30)"/><circle r="2" fill="${H(90,80)}"/></g>`}`;
+  const lanes=[0,1,2].map(L=>{const sx=150+L*50;return `<path class="hb" d="M${sx} ${SY+10}C${sx} ${SY+46} ${CX[L]} ${SY+40} ${CX[L]} 236" stroke="${C[L]}" stroke-opacity=".45" stroke-width="1.2" stroke-dasharray="2 4" fill="none"/>`}).join("");
+
+  /* 03 share: one small piece per body of work */
+  const card=(x)=>`<rect x="${x-54}" y="240" width="108" height="124" rx="9" fill="${H(50,7,.82)}" stroke="${H(70,70,.18)}"/>`;
+  /* creator: a walk route on a little map, paws along it, a play badge */
+  const route="M40 344C46 316 70 330 76 306S104 290 98 266";
+  const paw=(x,y,a,k)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(.7)"><g class="pop" style="animation-delay:${(1.4+k*.12).toFixed(2)}s"><ellipse cx="0" cy="3" rx="5" ry="4.2" fill="${C[0]}"/>${[[-5,-3.2],[-1.8,-6],[1.8,-6],[5,-3.2]].map(([a,b])=>`<ellipse cx="${a}" cy="${b}" rx="1.7" ry="2.2" fill="${C[0]}"/>`).join("")}</g></g>`;
+  let p1=card(80)+[0,1,2,3].map(i=>`<line x1="26" y1="${262+i*26}" x2="134" y2="${262+i*26}" stroke="${H(60,80,.07)}"/><line x1="${44+i*26}" y1="240" x2="${44+i*26}" y2="364" stroke="${H(60,80,.07)}"/>`).join("");
+  p1+=`<path class="draw" style="animation-delay:1.1s" pathLength="1" d="${route}" stroke="${C[0]}" stroke-opacity=".55" stroke-width="1.4" stroke-dasharray="3 3" fill="none"/>`;
+  p1+=[[46,328,-20],[62,322,40],[80,300,-10],[94,280,-30]].map(([x,y,a],k)=>paw(x,y,a,k)).join("");
+  p1+=`<g transform="translate(98 262)"><circle class="ring" r="8" fill="none" stroke="${C[0]}" stroke-dasharray="3 3"/><circle r="3" fill="${C[0]}"/></g>`;
+  p1+=`<g transform="translate(116 344)"><circle r="10" fill="${H(60,90,.12)}" stroke="${H(60,90,.5)}"/><path d="M-3 -5l8 5-8 5z" fill="${H(60,92)}"/></g>`;
+  /* author: the book, standing */
+  let p2=card(200)+`<g class="bcard" style="animation-delay:1.1s"><g class="float f2"><rect x="176" y="256" width="52" height="90" rx="2" fill="${H(40,14)}" stroke="${C[1]}" stroke-opacity=".8"/><rect x="172" y="256" width="6" height="90" rx="1.5" fill="${C[1]}" fill-opacity=".55"/>
+    <text x="203" y="285" text-anchor="middle" ${serif} font-size="9.5" fill="${C[1]}">The</text><text x="203" y="297" text-anchor="middle" ${serif} font-size="9.5" fill="${C[1]}">Reparations</text><text x="203" y="309" text-anchor="middle" ${serif} font-size="9.5" fill="${C[1]}">Handbook</text>
+    <line x1="190" y1="320" x2="216" y2="320" stroke="${C[1]}" stroke-opacity=".5"/><circle cx="203" cy="332" r="3" fill="none" stroke="${C[1]}" stroke-opacity=".6"/></g></g>`;
+  /* co-author: two papers with a peer-review seal */
+  const paper=(x,y,r,d)=>`<g class="bcard" style="animation-delay:${d}s"><g transform="rotate(${r} ${x+24} ${y+34})"><rect x="${x}" y="${y}" width="48" height="66" rx="2" fill="${H(20,90)}"/><rect x="${x+6}" y="${y+7}" width="28" height="3" rx="1.5" fill="${H(20,35)}"/>${[0,1,2,3,4,5].map(k=>`<rect x="${x+6}" y="${y+16+k*7}" width="${k%3===2?24:36}" height="2" rx="1" fill="${H(10,65)}"/>`).join("")}</g></g>`;
+  let p3=card(320)+paper(306,262,8,1.2)+paper(290,270,-6,1.35);
+  p3+=`<g transform="translate(340 332)"><circle class="pop" style="animation-delay:1.8s" r="10" fill="${H(50,8)}" stroke="${C[2]}" stroke-width="1.6"/><path d="M-4.5 0l3 3 6-6" fill="none" stroke="${C[2]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+
+  const key=(x,sw,lines,org)=>{const y0=lines.length>1?412:420;return `<g>${sw}<text x="${x}" y="${y0}" text-anchor="middle" ${serif} font-size="14" fill="${H(60,90)}">${lines.map((t,i)=>`<tspan x="${x}" dy="${i?15:0}">${t}</tspan>`).join("")}</text><text x="${x}" y="442" text-anchor="middle" ${mono} font-size="7.5" letter-spacing="1.3" fill="${H(40,80,.6)}">${org}</text></g>`};
+
+  return `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet" overflow="visible" xmlns="http://www.w3.org/2000/svg"><defs>
+  <linearGradient id="b${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${H(38,13)}"/><stop offset="1" stop-color="${H(45,4)}"/></linearGradient>
+  <radialGradient id="g${id}" gradientUnits="userSpaceOnUse" cx="200" cy="170" r="250"><stop offset="0" stop-color="${H(95,55,.4)}"/><stop offset=".6" stop-color="${H(95,40,.1)}"/><stop offset="1" stop-color="${H(95,40,0)}"/></radialGradient>
+  <pattern id="l${id}" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#fff" opacity=".035"/></pattern>
+  <filter id="gl${id}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <rect x="-800" y="-400" width="2000" height="1300" fill="url(#b${id})"/><rect x="-800" y="-400" width="2000" height="1300" fill="url(#g${id})"/><rect x="-800" y="-400" width="2000" height="1300" fill="url(#l${id})"/>
+  ${stage(40,"01","IMAGINE")}${stage(SY-30,"02","WRITE")}${stage(206,"03","SHARE")}
+  ${cloud}${lanes}${write}<g filter="url(#gl${id})">${p1}${p2}${p3}</g>${flow}
+  <line x1="140" y1="386" x2="140" y2="444" stroke="${H(70,70,.15)}"/><line x1="260" y1="386" x2="260" y2="444" stroke="${H(70,70,.15)}"/>
+  ${key(80,`<g transform="translate(80 392) scale(.75)"><ellipse cx="0" cy="3" rx="5" ry="4.2" fill="${C[0]}"/>${[[-5,-3.2],[-1.8,-6],[1.8,-6],[5,-3.2]].map(([a,b])=>`<ellipse cx="${a}" cy="${b}" rx="1.7" ry="2.2" fill="${C[0]}"/>`).join("")}</g>`,["Adventure","Dog Walks"],"CREATOR")}
+  ${key(200,`<rect x="195" y="385" width="10" height="13" rx="1.5" fill="none" stroke="${C[1]}" stroke-width="1.5"/>`,["The Reparations","Handbook"],"AUTHOR")}
+  ${key(320,`<circle cx="320" cy="391.5" r="6" fill="none" stroke="${C[2]}" stroke-width="1.5"/><path d="M317.2 391.5l2 2 3.8-3.8" fill="none" stroke="${C[2]}" stroke-width="1.5" stroke-linecap="round"/>`,["2 Peer-Reviewed","Publications"],"CO-AUTHOR")}</svg>`;
+}
+
+function countUp(root){root.querySelectorAll("[data-to]").forEach(t=>{const to=+t.dataset.to,pre=t.dataset.pre||"",t0=performance.now(),d=1600;
+  const step=n=>{const p=Math.min(1,(n-t0)/d),e=1-Math.pow(1-p,3);t.textContent=pre+Math.round(to*e).toLocaleString("en-US");if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
 /* what each scene's frame shows: a stats sheet, or the real work itself */
 function frameArt(a){
+  const V={lead:leadArt,builds:buildArt,data:dataArt,research:researchArt,author:authorArt}[a.visual];if(V)return V(a.hue);
   if(a.stats)return `<div class="sheet"><div class="hd">SELECTED TOTALS</div>${a.stats.map(([n,l])=>`<div class="st"><b>${n}</b><span>${l}</span></div>`).join("")}</div>`;
   const ws=(a.works||[]).map(t=>STORY.works.findIndex(w=>w.title===t)).filter(i=>i>=0&&(STORY.works[i].img||STORY.works[i].imgs));
   if(!ws.length)return "";
@@ -401,7 +694,7 @@ function sceneHTML(a,i){
       <button class="cta fade" style="transition-delay:.75s" data-jump="${i}">${a.btn||(hasW?"See this work":"See all the work")}${ARROW}</button>
       ${a.mail?`<a class="cta fade" style="transition-delay:.85s;text-decoration:none;color:inherit;margin-left:8px" href="#" data-mail>Send me an email${ARROW}</a>`:""}
     </div>
-    <div class="frame">${frameArt(a)}<div class="cap"><div><b class="capt">${a.stats?"":(hasW?a.works[0]:"")}</b></div><div>${a.stats?"":(a.tag||a.year)}</div></div><div class="clip"></div></div>
+    <div class="frame">${frameArt(a)}<div class="cap"><div><b class="${a.visual?"":"capt"}">${a.visual?(a.cap!==undefined?a.cap:(hasW?a.works[0]:"")):a.stats?"":(hasW?a.works[0]:"")}</b></div><div>${a.stats&&!a.visual?"":(a.tag||a.year)}</div></div><div class="clip"></div></div>
   </div>`;
 }
 const sv=$("#storyView");
@@ -410,7 +703,7 @@ function show(i,dir=1){
   all.forEach(x=>{if(x!==prev)x.remove()});
   const tmp=document.createElement("div"); tmp.innerHTML=sceneHTML(A[i],i); const el=tmp.firstElementChild;
   if(prev){prev.classList.remove("in");prev.classList.add("leaving");prev.style.pointerEvents="none";prev.style.transition="opacity .6s var(--ease),transform .9s var(--ease)";prev.style.opacity=0;prev.style.transform=`translateX(${-dir*6}vw)`;setTimeout(()=>prev.remove(),900)}
-  el.style.opacity=0;el.style.transform=`translateX(${dir*6}vw)`;sv.appendChild(el);fitFrame(el);document.fonts.ready.then(()=>fitFrame(el));setTimeout(()=>fitFrame(el),1300);
+  el.style.opacity=0;el.style.transform=`translateX(${dir*6}vw)`;sv.appendChild(el);fitFrame(el);document.fonts.ready.then(()=>fitFrame(el));setTimeout(()=>fitFrame(el),1300);if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setTimeout(()=>countUp(el),400);
   el.querySelectorAll(".ghost span").forEach(s=>{s.style.transform=`translateY(${40*dir}%)`;s.style.opacity=0});
   requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.transition="opacity .9s var(--out) .15s,transform 1.2s var(--out) .1s";el.style.opacity=1;el.style.transform="none";el.classList.add("in");
     el.querySelectorAll(".ghost span").forEach(s=>{s.style.transform="none";s.style.opacity=1})}));
@@ -506,7 +799,7 @@ sv.addEventListener("touchend",e=>{if(tx===null)return;const d=e.changedTouches[
 })();
 
 /* intro ------------------------------------------------------------- */
-$("#who").innerHTML=STORY.name.replace(" ",`<span class="ln"> `)+`</span><span class="tag"> | ${STORY.tagline}</span>`;$("#mtag").textContent=STORY.tagline;
+$("#who").innerHTML=STORY.headerName.replace(" ",`<span class="ln"> `)+`</span><span class="tag"> | ${STORY.tagline}</span>`;$("#mtag").textContent=STORY.tagline;
 $("#introPre").textContent=STORY.name;$("#introTitle").textContent=STORY.introTitle;$("#introSub").innerHTML=(STORY.introSub||"").split(" · ").map((t,i,A)=>i===Math.ceil(A.length/2)?`<span class="sep"> · </span><br>${t}`:(i?" · ":"")+t).join("");
 $("#play").innerHTML=ICON.play;
 {const fs=$("#fs"),framed=window.self!==window.top,de=document.documentElement;
